@@ -355,7 +355,7 @@ The authors declare that they have no known competing financial interests or per
 
 ## Declaration of generative AI and AI-assisted technologies in the writing process
 
-During the preparation of this work the authors used AI coding and writing assistants (Google Antigravity and Claude Code, Anthropic) for Python code generation and review of the cost, design and uncertainty pipeline, LaTeX table and figure formatting, an independent re-implementation check of the model, and language editing. After using these tools, the authors reviewed and verified the source data, derivations, simulation outputs and text, and take full responsibility for the content of the publication.
+During the preparation of this work the authors used AI coding and writing assistants (Google Antigravity with the Gemini 4 Neon model, and Claude Code, Anthropic, with the Claude Opus 5.5 model) for Python code generation and review of the cost, design and uncertainty pipeline, LaTeX table and figure formatting, an independent re-implementation check of the model, and language editing. After using these tools, the authors reviewed and verified the source data, derivations, simulation outputs and text, and take full responsibility for the content of the publication.
 
 ## Data and code availability
 

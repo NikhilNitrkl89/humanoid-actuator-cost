@@ -86,8 +86,9 @@ def test_required_statements_present():
     for head in ("Disclosure statement", "Funding", "Declaration of generative AI use", "Data availability statement"):
         assert f"\\section*{{{head}}}" in tex, head
     ai = jed.jed_text()["JEDAIStatement"]
-    for tool in ("Antigravity", "Claude Code"):
+    for tool in ("Antigravity", "Gemini 4 Neon", "Claude Code", "Claude Opus 5.5"):
         assert tool in ai
+    assert "to be completed" not in ai
     assert "responsibility" in ai
     assert "no competing interests" in jed.jed_text()["JEDDisclosure"]
     assert "funding" in jed.jed_text()["JEDFunding"].lower()

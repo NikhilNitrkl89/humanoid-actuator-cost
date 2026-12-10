@@ -633,7 +633,7 @@ authors (updated 7 December 2026).
 ## Before you submit
 
 1. **Funding statement.** Done: "No funding was obtained for this work." (confirmed by the authors, 10 December 2026).
-2. **AI tool versions.** Taylor & Francis asks for the full tool name with version. Replace the two `[version: to be completed]` markers in `paper/jed/declarations.tex`.
+2. **AI tool versions.** Done: Google Antigravity with the Gemini 4 Neon model, and Claude Code (Anthropic) with the Claude Opus 5.5 model (given by the authors, 10 December 2026).
 3. **ORCID iDs (optional).** Add them in `paper/jed/authors.tex` (used by the copy with author details and the title page) or in the portal.
 4. **Data deposit and anonymity.** Code and data are archived on Zenodo under `10.5281/zenodo.25072089` (covers all releases, resolves to the latest) and public on GitHub under your names; give this DOI in the portal's data-sharing step. The anonymised manuscript, supplement and code archive withhold the link, but a reviewer who searches could find the public repository (your decision of 10 December 2026). If the code changes during review, publish a new GitHub release; the DOI stays the same.
 5. **Preprints.** Posting a preprint means the journal cannot guarantee anonymity.

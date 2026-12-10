@@ -164,7 +164,7 @@ DOCUMENTED_LITERALS = {
     "2,000": "rounded BS cut-over (macros BSCrossMin/Max)", "15": "speed level of the structural tree (rad/s)",
     "8": "speed level of the structural tree (rad/s)", "0.5": "cont./peak ratio level / exponent",
     "20": "upper-body torque range (N m)", "10": "QDD ratio cap / percent", "5": "program horizon (yr)",
-    "4": "number of manufacturers / quotes", "7075": "aluminium alloy designation",
+    "4": "number of manufacturers / quotes / AI model name (Gemini 4 Neon)", "5.5": "AI model name (Claude Opus 5.5)", "7075": "aluminium alloy designation",
     "0.00083": "NdFeB derating from baseline motor hot/cold Kt (S04)", "0.00393": "copper resistivity coefficient",
     "0.90": "voltage margin m_V (config/design_space.yaml)", "400": "requirement-map torque range (src/design_optimizer.py)",
     "3408": "ISO 3408 standard number", "08526": "Kollmorgen TBM2G-08526D model number", "1.5": "brake safety factor (config/design_space.yaml)",
