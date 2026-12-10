@@ -29,7 +29,7 @@ PAPER = REPO / "paper"
 RES = REPO / "results"
 # Journal of Engineering Design version (src/build_jed_package.py)
 JED_PROSE = ("jed/front.tex", "jed/introduction.tex", "jed/discussion.tex", "jed/declarations.tex")
-JED_FILES = ("manuscript_jed.tex", "jed/title_page.tex")
+JED_FILES = ("manuscript_jed.tex", "manuscript_jed_named.tex", "jed/title_page.tex")
 
 
 def load_json(p: Path) -> Any:
@@ -60,7 +60,7 @@ def audit_macro_integrity() -> list[dict[str, Any]]:
     names = re.findall(r"\\newcommand\{\\([A-Za-z]+)\}", txt)
     dup = sorted({n for n in names if names.count(n) > 1})
     defined = set(names)
-    for extra in ("jed/front.tex", "jed/declarations.tex", "jed_counts.tex"):  # JED-only text macros
+    for extra in ("jed/front.tex", "jed/declarations.tex", "jed/authors.tex", "jed_counts.tex"):  # JED-only text macros
         if (PAPER / extra).exists():
             defined |= set(re.findall(r"\\newcommand\{\\([A-Za-z]+)\}", (PAPER / extra).read_text(encoding="utf-8")))
     rows = [{"check": "no duplicate macro definitions", "pass": not dup, "detail": ", ".join(dup) or "-"}]
@@ -73,8 +73,8 @@ def audit_macro_integrity() -> list[dict[str, Any]]:
         used = set(re.findall(r"\\([A-Z][A-Za-z]+)(?![A-Za-z])", tex)) - builtin
         missing = sorted(used - defined)
         rows.append({"check": f"all macros in {fname} defined", "pass": not missing, "detail": ", ".join(missing) or f"{len(used)} used"})
-    for log in ("manuscript.log", "supplementary_material.log", "manuscript_jed.log", "title_page_jed.log",
-                "supplementary_material_anonymised.log"):
+    for log in ("manuscript.log", "supplementary_material.log", "manuscript_jed.log", "manuscript_jed_named.log",
+                "title_page_jed.log", "supplementary_material_anonymised.log"):
         p = PAPER / log
         if not p.exists():
             rows.append({"check": f"{log} present", "pass": False, "detail": "compile first"})

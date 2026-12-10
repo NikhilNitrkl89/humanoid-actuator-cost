@@ -138,3 +138,30 @@ def test_review_archives_are_anonymous():
                 names = z.namelist()
                 assert any(n.endswith("run_review.sh") for n in names)
                 assert not any("datasheets/" in n or "literature_pdfs/" in n for n in names)
+
+
+NAMED = PAPER / "manuscript_jed_named.tex"
+
+
+@pytest.mark.skipif(not NAMED.exists(), reason="run src/build_jed_package.py first")
+def test_named_manuscript_in_sync_and_carries_author_details():
+    named = NAMED.read_text(encoding="utf-8")
+    assert named == jed.build_manuscript_tex(named=True), "manuscript_jed_named.tex is stale"
+    for s in ("Nikhil Kumar", "Nilesh Kumar", "Sunnyvale", "San Jose", "Author contributions (CRediT)",
+              "10.5281/zenodo.25072089", "github.com/NikhilNitrkl89/humanoid-actuator-cost"):
+        assert s in named, s
+    assert "Anonymised manuscript" not in named
+
+
+@pytest.mark.skipif(not NAMED.exists(), reason="run src/build_jed_package.py first")
+def test_named_and_anonymous_copies_differ_only_in_author_details():
+    anon, named = MS.read_text(encoding="utf-8"), NAMED.read_text(encoding="utf-8")
+
+    def cut(s: str, a: str, b: str) -> str:
+        return s[s.index(a): s.index(b)]
+
+    assert cut(anon, "\\begin{abstract}", "\\section*{Disclosure statement}") == \
+        cut(named, "\\begin{abstract}", "\\section*{Author contributions (CRediT)}")
+    assert cut(anon, "\\section*{Disclosure statement}", "\\section*{Data availability statement}") == \
+        cut(named, "\\section*{Disclosure statement}", "\\section*{Data availability statement}")
+    assert anon[anon.index("{\\singlespacing"):] == named[named.index("{\\singlespacing"):]
