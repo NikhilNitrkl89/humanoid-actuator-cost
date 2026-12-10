@@ -166,3 +166,13 @@ def test_named_and_anonymous_copies_differ_only_in_author_details():
     assert cut(anon, "\\section*{Disclosure statement}", "\\section*{Data availability statement}") == \
         cut(named, "\\section*{Disclosure statement}", "\\section*{Data availability statement}")
     assert anon[anon.index("{\\singlespacing"):] == named[named.index("{\\singlespacing"):]
+
+
+def test_portal_fields_fit_the_portal_limits():
+    s = jed.portal_fields(macros())  # raises if a limit is exceeded
+    blocks = re.findall(r"```text\n(.*?)\n```", s, re.S)
+    title, head, abstract = blocks
+    assert max(jed.portal_word_counts(title)) <= jed.PORTAL_TITLE_WORDS
+    assert len(head) <= jed.PORTAL_RUNNING_HEAD_CHARS
+    assert max(jed.portal_word_counts(abstract)) <= jed.ABSTRACT_LIMIT
+    assert not re.search(r"[\\{}$]", title + head + abstract)
