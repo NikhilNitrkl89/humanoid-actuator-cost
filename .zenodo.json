@@ -1,0 +1,21 @@
+{
+  "title": "humanoid-actuator-cost: design-to-cost model of humanoid robot knee actuators",
+  "upload_type": "software",
+  "description": "<p>Code, data and results of a design-to-cost study of adult humanoid robot knee actuators. A constraint-based design optimizer sizes strain-wave (harmonic), ball-screw, planetary-roller-screw and quasi-direct-drive actuators to one common requirement (250 N m peak, 350 N m impact, 12 rad/s, 48 V, 10,000 h life), and an open process-based cost model costs the selected designs from 100 to 1,000,000 units per year.</p><p>Included: validation against market prices with leave-one-out errors, Monte Carlo uncertainty, grouped Sobol indices, a structural scenario tree with break-even prices, requirement maps, cost levers and make-versus-buy. One script (run_all.sh) regenerates every result, table, figure and manuscript PDF and runs the tests.</p><p>Licences: code under MIT; configuration, specifications, results and figures under CC BY 4.0; manuscript sources are shared for transparency and are not licensed for redistribution (see LICENSE-DATA.md). Third-party datasheets and papers are not included; specs/sources.csv lists every source.</p>",
+  "creators": [
+    {"name": "Kumar, Nikhil", "affiliation": "Independent Researcher, Sunnyvale, CA, USA"},
+    {"name": "Kumar, Nilesh", "affiliation": "Independent Researcher, San Jose, CA, USA"}
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "design to cost",
+    "process-based cost modelling",
+    "cost estimation",
+    "humanoid robot",
+    "robot actuators",
+    "design optimization",
+    "uncertainty quantification",
+    "Sobol sensitivity analysis"
+  ]
+}

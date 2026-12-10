@@ -1,6 +1,6 @@
 # Should-cost of humanoid knee actuators across production volume
 
-Reproducible design-to-cost study of adult humanoid knee actuators, prepared for submission to *Mechatronics* (Elsevier). It compares a frameless motor with strain-wave reducer (RH), a ball screw with slider-crank linkage (BS), a planetary roller screw variant (PRS) and a quasi-direct drive (QDD) from 100 to 1,000,000 actuators/yr.
+Reproducible design-to-cost study of adult humanoid knee actuators, with the code, data and manuscript sources of the accompanying journal article. It compares a frameless motor with strain-wave reducer (RH), a ball screw with slider-crank linkage (BS), a planetary roller screw variant (PRS) and a quasi-direct drive (QDD) from 100 to 1,000,000 actuators/yr.
 
 - **Authors:** Nikhil Kumar (Sunnyvale, CA, USA) and Nilesh Kumar (San Jose, CA, USA)
 - **Requirement imposed on every design:** 250 N·m repeated peak, 350 N·m impact, 90 N·m continuous at a 100 °C winding rise, 12 rad/s, 130° range of motion, 48 V bus, 10,000 h L10 at a common duty, holding brake.
@@ -43,6 +43,10 @@ The script runs the scaling validation, the design optimization and requirement 
 
 ## Data and code availability
 
-Code and data: https://github.com/NikhilNitrkl89/humanoid-actuator-cost. The repository will be archived on Zenodo before publication; the DOI in the manuscript (`10.5281/zenodo.XXXXXXX`) is a placeholder until then.
+Code and data: https://github.com/NikhilNitrkl89/humanoid-actuator-cost, archived on Zenodo with each GitHub release. To cite it, use `CITATION.cff` or the Zenodo record.
 
 Archived third-party datasheets (`datasheets/`) and literature (`literature_pdfs/`) are not redistributed in the repository (copyright). `specs/sources.csv` lists every source with its URL; the tests and the audit skip the local-archive check when these folders are absent.
+
+## Licence
+
+Code and tests are under the MIT licence (`LICENSE`). Configuration, specifications, results, figures and CAD benchmarks are under CC BY 4.0. Manuscript sources, PDFs and review notes (`paper/`, `review/`) are shared for transparency and are not licensed for redistribution while the article is under review. Details: `LICENSE-DATA.md`.
