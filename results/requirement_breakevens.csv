@@ -1,0 +1,9 @@
+annual_volume,max_speed_rad_s,between_peak_torque_nm,cheapest_below,cheapest_above
+1000,6.0,300-350,linear_ballscrew,rotary_harmonic
+1000,18.0,300-350,linear_ballscrew,qdd_planetary
+10000,12.0,100-150,qdd_planetary,rotary_harmonic
+10000,15.0,150-200,qdd_planetary,rotary_harmonic
+10000,15.0,200-250,rotary_harmonic,qdd_planetary
+100000,9.0,100-150,qdd_planetary,rotary_harmonic
+100000,12.0,250-300,qdd_planetary,rotary_harmonic
+1000000,12.0,200-250,qdd_planetary,rotary_harmonic

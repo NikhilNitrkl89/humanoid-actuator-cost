@@ -1,0 +1,603 @@
+# Process-Based Cost Modeling (PBCM) Equipment, Routes, Cycle Times, Tooling, and Yields
+# All equipment CapEx/life/space/power anchored to Hemsen et al. (2023, L22 Table 12, EUR->USD @ 1.08)
+# and precision gear/thread-grinding industrial benchmarks. Every ASSUMED input has low/high bounds for Phase 6.
+
+equipment:
+  cnc_5axis_mill:
+    capex_usd: {value: 380000.0, units: "USD", tag: "DERIVED", formula: "350 kEUR * 1.08 (L22 Table 12 #2)", inputs: {capex_keur: 350, fx: 1.08}}
+    life_years: {value: 6.0, units: "years", tag: "SOURCED", source_id: "L22", page_or_table: "Table 12 #2, p. 124", exact_printed_value: "6"}
+    maint_rate_yr: {value: 0.10, units: "fraction/yr", tag: "SOURCED", source_id: "L22", page_or_table: "Table 12 #2 (35/350 kEUR)", exact_printed_value: "35 kEUR / 350 kEUR"}
+    power_kw: {value: 40.0, units: "kW", tag: "SOURCED", source_id: "L22", page_or_table: "Table 12 #2", exact_printed_value: "40 kW"}
+    area_m2: {value: 12.0, units: "m^2", tag: "SOURCED", source_id: "L22", page_or_table: "Table 12 #2", exact_printed_value: "12"}
+    operator_ratio: {value: 0.50, units: "operators/machine", tag: "ASSUMED", low: 0.33, high: 0.75, rationale: "One CNC operator tends 2 machining centers in steady production."}
+    labor_role: "cnc_operator"
+    shared_at_low_vol: true
+
+  cnc_lathe_millturn:
+    capex_usd: {value: 540000.0, units: "USD", tag: "DERIVED", formula: "500 kEUR * 1.08 (L22 Table 12 #22)", inputs: {capex_keur: 500, fx: 1.08}}
+    life_years: {value: 5.0, units: "years", tag: "SOURCED", source_id: "L22", page_or_table: "Table 12 #22, p. 124", exact_printed_value: "5"}
+    maint_rate_yr: {value: 0.10, units: "fraction/yr", tag: "ASSUMED", low: 0.08, high: 0.15, rationale: "Standard 10% annual maintenance on precision CNC turning center."}
+    power_kw: {value: 40.0, units: "kW", tag: "SOURCED", source_id: "L22", page_or_table: "Table 12 #22", exact_printed_value: "40 kW"}
+    area_m2: {value: 12.0, units: "m^2", tag: "SOURCED", source_id: "L22", page_or_table: "Table 12 #22", exact_printed_value: "12"}
+    operator_ratio: {value: 0.50, units: "operators/machine", tag: "ASSUMED", low: 0.33, high: 0.75, rationale: "One operator tends 2 CNC lathes."}
+    labor_role: "cnc_operator"
+    shared_at_low_vol: true
+
+  hpdc_cell:
+    capex_usd: {value: 972000.0, units: "USD", tag: "DERIVED", formula: "900 kEUR * 1.08 (L22 Table 12 #1)", inputs: {capex_keur: 900, fx: 1.08}}
+    life_years: {value: 6.0, units: "years", tag: "SOURCED", source_id: "L22", page_or_table: "Table 12 #1, p. 124", exact_printed_value: "6"}
+    maint_rate_yr: {value: 0.10, units: "fraction/yr", tag: "SOURCED", source_id: "L22", page_or_table: "Table 12 #1 (90/900 kEUR)", exact_printed_value: "90 kEUR / 900 kEUR"}
+    power_kw: {value: 40.0, units: "kW", tag: "SOURCED", source_id: "L22", page_or_table: "Table 12 #1", exact_printed_value: "40 kW"}
+    area_m2: {value: 18.0, units: "m^2", tag: "ASSUMED", low: 12.0, high: 28.0, rationale: "Die-casting press plus furnace and trim press footprint."}
+    operator_ratio: {value: 0.50, units: "operators/machine", tag: "ASSUMED", low: 0.33, high: 1.0, rationale: "Automated ladle/extractor HPDC cell."}
+    labor_role: "cnc_operator"
+    shared_at_low_vol: true
+
+  forging_press:
+    capex_usd: {value: 1100000.0, units: "USD", tag: "ASSUMED", low: 750000.0, high: 1600000.0, rationale: "Precision closed-die warm/cold forging press for steel gear/flexspline blanks and aluminum clevises."}
+    life_years: {value: 8.0, units: "years", tag: "ASSUMED", low: 6.0, high: 12.0, rationale: "Industrial forging press depreciation life."}
+    maint_rate_yr: {value: 0.10, units: "fraction/yr", tag: "ASSUMED", low: 0.08, high: 0.14, rationale: "Standard 10% annual maintenance."}
+    power_kw: {value: 60.0, units: "kW", tag: "ASSUMED", low: 40.0, high: 90.0, rationale: "Press + billet induction heater."}
+    area_m2: {value: 20.0, units: "m^2", tag: "ASSUMED", low: 14.0, high: 30.0, rationale: "Press + heater + quench footprint."}
+    operator_ratio: {value: 0.50, units: "operators/machine", tag: "ASSUMED", low: 0.33, high: 1.0, rationale: "Semi-automated forging press."}
+    labor_role: "cnc_operator"
+    shared_at_low_vol: true
+
+  precision_gear_hob_skive:
+    capex_usd: {value: 650000.0, units: "USD", tag: "ASSUMED", low: 450000.0, high: 950000.0, rationale: "High-precision CNC gear hobbing / power-skiving machine (e.g., Gleason/Liebherr/Kashifuji class) for flexsplines & planetary gears."}
+    life_years: {value: 7.0, units: "years", tag: "ASSUMED", low: 5.0, high: 10.0, rationale: "Precision gear-cutting machine tool life."}
+    maint_rate_yr: {value: 0.10, units: "fraction/yr", tag: "ASSUMED", low: 0.08, high: 0.14, rationale: "Precision spindle/coolant maintenance."}
+    power_kw: {value: 30.0, units: "kW", tag: "ASSUMED", low: 20.0, high: 45.0, rationale: "Gear hobber/skiver average power."}
+    area_m2: {value: 14.0, units: "m^2", tag: "ASSUMED", low: 10.0, high: 20.0, rationale: "Machine + mist collector footprint."}
+    operator_ratio: {value: 0.50, units: "operators/machine", tag: "ASSUMED", low: 0.25, high: 0.75, rationale: "Machinist tending 2 gear cutters."}
+    labor_role: "machinist"
+    shared_at_low_vol: true
+
+  precision_thread_cam_grinder:
+    capex_usd: {value: 950000.0, units: "USD", tag: "ASSUMED", low: 650000.0, high: 1400000.0, rationale: "Ultra-precision internal/external CNC thread & cam grinder (Reishauer/Drake/EMAG/Klingelnberg class) for ball screws, roller screw nuts/rollers, and elliptical wave generators."}
+    life_years: {value: 7.0, units: "years", tag: "ASSUMED", low: 5.0, high: 10.0, rationale: "Precision grinding center depreciation life."}
+    maint_rate_yr: {value: 0.12, units: "fraction/yr", tag: "ASSUMED", low: 0.08, high: 0.16, rationale: "Higher maintenance due to dressing wheels, thermal chillers, and micron-level calibration."}
+    power_kw: {value: 35.0, units: "kW", tag: "ASSUMED", low: 25.0, high: 55.0, rationale: "Grinding spindle + precision oil chiller."}
+    area_m2: {value: 16.0, units: "m^2", tag: "ASSUMED", low: 12.0, high: 24.0, rationale: "Temperature-stabilized grinding cell."}
+    operator_ratio: {value: 0.65, units: "operators/machine", tag: "ASSUMED", low: 0.35, high: 1.0, rationale: "Skilled grinding machinist with in-process metrology checks."}
+    labor_role: "machinist"
+    shared_at_low_vol: true
+
+  thread_rolling_machine:
+    capex_usd: {value: 320000.0, units: "USD", tag: "ASSUMED", low: 220000.0, high: 480000.0, rationale: "Precision CNC hydraulic thread-rolling machine for high-volume ball screw shafts."}
+    life_years: {value: 8.0, units: "years", tag: "ASSUMED", low: 6.0, high: 10.0, rationale: "Industrial rolling machine life."}
+    maint_rate_yr: {value: 0.08, units: "fraction/yr", tag: "ASSUMED", low: 0.06, high: 0.12, rationale: "Standard mechanical press/roller maintenance."}
+    power_kw: {value: 25.0, units: "kW", tag: "ASSUMED", low: 15.0, high: 40.0, rationale: "Hydraulic drive motor."}
+    area_m2: {value: 10.0, units: "m^2", tag: "ASSUMED", low: 8.0, high: 15.0, rationale: "Rolling cell footprint."}
+    operator_ratio: {value: 0.40, units: "operators/machine", tag: "ASSUMED", low: 0.25, high: 0.65, rationale: "Automated bar-fed thread rolling."}
+    labor_role: "cnc_operator"
+    shared_at_low_vol: true
+
+  heat_treat_furnace:
+    capex_usd: {value: 450000.0, units: "USD", tag: "ASSUMED", low: 300000.0, high: 750000.0, rationale: "Batch vacuum carburizing / induction hardening furnace (shared/outsourced at low volume; cf. L22 Table 12 #24)."}
+    life_years: {value: 8.0, units: "years", tag: "SOURCED", source_id: "L22", page_or_table: "Table 12 #24, p. 124", exact_printed_value: "8"}
+    maint_rate_yr: {value: 0.10, units: "fraction/yr", tag: "SOURCED", source_id: "L22", page_or_table: "Table 12 #24 (150/1500 kEUR)", exact_printed_value: "150 / 1500"}
+    power_kw: {value: 50.0, units: "kW", tag: "ASSUMED", low: 30.0, high: 80.0, rationale: "Furnace/induction average electrical load."}
+    area_m2: {value: 14.0, units: "m^2", tag: "ASSUMED", low: 8.0, high: 22.0, rationale: "Furnace + quench tank footprint."}
+    operator_ratio: {value: 0.25, units: "operators/machine", tag: "ASSUMED", low: 0.15, high: 0.50, rationale: "Batch-loaded thermal treatment."}
+    labor_role: "cnc_operator"
+    shared_at_low_vol: true
+
+  laser_lamination_cutter:
+    capex_usd: {value: 420000.0, units: "USD", tag: "ASSUMED", low: 300000.0, high: 600000.0, rationale: "Fiber laser sheet cutter for low-volume electrical-steel lamination prototyping without stamping dies."}
+    life_years: {value: 6.0, units: "years", tag: "ASSUMED", low: 5.0, high: 8.0, rationale: "Industrial fiber laser life."}
+    maint_rate_yr: {value: 0.10, units: "fraction/yr", tag: "ASSUMED", low: 0.07, high: 0.14, rationale: "Optics/assist gas/chiller maintenance."}
+    power_kw: {value: 20.0, units: "kW", tag: "ASSUMED", low: 12.0, high: 35.0, rationale: "Fiber laser + chiller."}
+    area_m2: {value: 15.0, units: "m^2", tag: "ASSUMED", low: 10.0, high: 22.0, rationale: "Sheet-fed laser table."}
+    operator_ratio: {value: 0.50, units: "operators/machine", tag: "ASSUMED", low: 0.30, high: 0.75, rationale: "Sheet loading + manual stack bonding."}
+    labor_role: "cnc_operator"
+    shared_at_low_vol: true
+
+  progressive_stamp_press:
+    capex_usd: {value: 2160000.0, units: "USD", tag: "DERIVED", formula: "2000 kEUR * 1.08 (L22 Table 12 #5)", inputs: {capex_keur: 2000, fx: 1.08}}
+    life_years: {value: 8.0, units: "years", tag: "SOURCED", source_id: "L22", page_or_table: "Table 12 #5, p. 124", exact_printed_value: "8"}
+    maint_rate_yr: {value: 0.10, units: "fraction/yr", tag: "SOURCED", source_id: "L22", page_or_table: "Table 12 #5 (200/2000 kEUR)", exact_printed_value: "200 / 2000"}
+    power_kw: {value: 40.0, units: "kW", tag: "SOURCED", source_id: "L22", page_or_table: "Table 12 #5", exact_printed_value: "40 kW"}
+    area_m2: {value: 16.0, units: "m^2", tag: "ASSUMED", low: 12.0, high: 24.0, rationale: "High-speed Bruderer-class press + decoiler."}
+    operator_ratio: {value: 0.25, units: "operators/machine", tag: "ASSUMED", low: 0.15, high: 0.50, rationale: "Automated coil-fed interlocking press."}
+    labor_role: "cnc_operator"
+    shared_at_low_vol: true
+
+  needle_winding_machine:
+    capex_usd: {value: 540000.0, units: "USD", tag: "DERIVED", formula: "500 kEUR * 1.08 (L22 Table 12 #10)", inputs: {capex_keur: 500, fx: 1.08}}
+    life_years: {value: 6.0, units: "years", tag: "SOURCED", source_id: "L22", page_or_table: "Table 12 #10, p. 124", exact_printed_value: "6"}
+    maint_rate_yr: {value: 0.10, units: "fraction/yr", tag: "SOURCED", source_id: "L22", page_or_table: "Table 12 #10 (50/500 kEUR)", exact_printed_value: "50 / 500"}
+    power_kw: {value: 11.0, units: "kW", tag: "SOURCED", source_id: "L22", page_or_table: "Table 12 #10", exact_printed_value: "11 kW"}
+    area_m2: {value: 6.0, units: "m^2", tag: "ASSUMED", low: 4.8, high: 10.0, rationale: "Needle winder + trickle impregnation station (cf. 4.8 m^2 in L22 Table 12 #10)."}
+    operator_ratio: {value: 0.35, units: "operators/machine", tag: "ASSUMED", low: 0.20, high: 0.60, rationale: "Automated multi-spindle needle winder supervision."}
+    labor_role: "assembler"
+    shared_at_low_vol: true
+
+  sls_3d_printer:
+    capex_usd: {value: 250000.0, units: "USD", tag: "ASSUMED", low: 150000.0, high: 400000.0, rationale: "Industrial SLS/MJF polymer printer (EOS/HP class) for low-volume endcaps and wipers."}
+    life_years: {value: 5.0, units: "years", tag: "ASSUMED", low: 4.0, high: 7.0, rationale: "Industrial AM printer depreciation life."}
+    maint_rate_yr: {value: 0.12, units: "fraction/yr", tag: "ASSUMED", low: 0.08, high: 0.16, rationale: "Laser/powder handling service contract."}
+    power_kw: {value: 12.0, units: "kW", tag: "ASSUMED", low: 8.0, high: 18.0, rationale: "Heated powder bed + laser."}
+    area_m2: {value: 8.0, units: "m^2", tag: "ASSUMED", low: 5.0, high: 12.0, rationale: "Printer + depowdering station."}
+    operator_ratio: {value: 0.20, units: "operators/machine", tag: "ASSUMED", low: 0.10, high: 0.40, rationale: "Unattended batch build + post-processing."}
+    labor_role: "assembler"
+    shared_at_low_vol: true
+
+  injection_molder:
+    capex_usd: {value: 180000.0, units: "USD", tag: "ASSUMED", low: 120000.0, high: 280000.0, rationale: "Small-tonnage (80-150 T) electric injection molding press."}
+    life_years: {value: 8.0, units: "years", tag: "ASSUMED", low: 6.0, high: 10.0, rationale: "Standard electric molding press life."}
+    maint_rate_yr: {value: 0.08, units: "fraction/yr", tag: "ASSUMED", low: 0.06, high: 0.12, rationale: "Standard press maintenance."}
+    power_kw: {value: 18.0, units: "kW", tag: "ASSUMED", low: 12.0, high: 28.0, rationale: "Barrel heater + servo clamping."}
+    area_m2: {value: 10.0, units: "m^2", tag: "ASSUMED", low: 7.0, high: 15.0, rationale: "Press + hopper dryer."}
+    operator_ratio: {value: 0.20, units: "operators/machine", tag: "ASSUMED", low: 0.10, high: 0.35, rationale: "Automated robot part removal."}
+    labor_role: "cnc_operator"
+    shared_at_low_vol: true
+
+  assembly_eol_bench:
+    capex_usd: {value: 120000.0, units: "USD", tag: "ASSUMED", low: 70000.0, high: 200000.0, rationale: "Clean-bench precision assembly tools + single-station servo dynamometer EOL torque/backlash/hipot tester."}
+    life_years: {value: 5.0, units: "years", tag: "ASSUMED", low: 4.0, high: 7.0, rationale: "Test rig depreciation life."}
+    maint_rate_yr: {value: 0.08, units: "fraction/yr", tag: "ASSUMED", low: 0.05, high: 0.12, rationale: "Torque sensor calibration & fixtures."}
+    power_kw: {value: 6.0, units: "kW", tag: "ASSUMED", low: 3.0, high: 12.0, rationale: "48 V dyno supply + instrumentation."}
+    area_m2: {value: 10.0, units: "m^2", tag: "ASSUMED", low: 6.0, high: 16.0, rationale: "Assembly + dyno bench."}
+    operator_ratio: {value: 1.00, units: "operators/machine", tag: "ASSUMED", low: 0.80, high: 1.20, rationale: "Manual/technician-attended low-volume bench."}
+    labor_role: "assembler"
+    shared_at_low_vol: true
+
+  assembly_eol_auto_cell:
+    capex_usd: {value: 650000.0, units: "USD", tag: "ASSUMED", low: 450000.0, high: 950000.0, rationale: "Semi-automated actuator assembly + magnetizer + multi-spindle automated EOL dynamometer & NVH test cell."}
+    life_years: {value: 6.0, units: "years", tag: "ASSUMED", low: 5.0, high: 8.0, rationale: "Automated assembly/EOL cell life."}
+    maint_rate_yr: {value: 0.10, units: "fraction/yr", tag: "ASSUMED", low: 0.07, high: 0.14, rationale: "Automation & dyno calibration."}
+    power_kw: {value: 18.0, units: "kW", tag: "ASSUMED", low: 12.0, high: 28.0, rationale: "Multi-station automated cell."}
+    area_m2: {value: 25.0, units: "m^2", tag: "ASSUMED", low: 18.0, high: 36.0, rationale: "Automated assembly & EOL line footprint."}
+    operator_ratio: {value: 0.40, units: "operators/machine", tag: "ASSUMED", low: 0.25, high: 0.65, rationale: "Automated transfer with operator supervision."}
+    labor_role: "test_technician"
+    shared_at_low_vol: false
+
+# Competing manufacturing route pairs (model automatically solves minimum-cost route & exact switch-over V*)
+# Cycle times scale weakly with part mass as (m / m_ref)^0.35 inside src/cost_model.py.
+route_templates:
+  al_structural_complex:
+    # Housings, output flanges, planet carriers, linear cylinder, clevises
+    low_vol:
+      name: "Billet 5-Axis CNC"
+      material_override: null
+      btf: {value: 4.5, units: "ratio", tag: "ASSUMED", low: 3.5, high: 6.0, rationale: "Solid 7075 billet chip removal for thin-walled actuator housing."}
+      tooling_usd: {value: 2500.0, units: "USD", tag: "ASSUMED", low: 1500.0, high: 4500.0, rationale: "Soft jaws, custom fixtures, and CAM programming."}
+      die_life_units: 50000
+      yield_rate: {value: 0.97, units: "fraction", tag: "ASSUMED", low: 0.94, high: 0.99, rationale: "Precision CNC bore tolerance scrap (~3%)."}
+      steps:
+        - {equip: "cnc_5axis_mill", cycle_min: {value: 28.0, units: "min", tag: "ASSUMED", low: 18.0, high: 42.0, rationale: "5-axis roughing + bearing-bore finish machining of 0.3-0.6 kg Al housing."}, setup_min: 90.0}
+    high_vol:
+      name: "HPDC / Forging + Finish CNC"
+      material_override: "aluminum_a380_diecast"
+      btf: {value: 1.18, units: "ratio", tag: "ASSUMED", low: 1.10, high: 1.30, rationale: "Near-net high-pressure die casting runner/biscuit + finish allowance."}
+      tooling_usd: {value: 68000.0, units: "USD", tag: "ASSUMED", low: 42000.0, high: 105000.0, rationale: "Multi-slide H13 steel HPDC mold + trim die + dedicated CNC tombstone fixture."}
+      die_life_units: 120000
+      yield_rate: {value: 0.96, units: "fraction", tag: "ASSUMED", low: 0.92, high: 0.98, rationale: "Die-casting porosity + finish CNC bore scrap (~4%)."}
+      steps:
+        - {equip: "hpdc_cell", cycle_min: {value: 1.2, units: "min", tag: "ASSUMED", low: 0.8, high: 2.0, rationale: "High-pressure die casting cycle."}, setup_min: 360.0}
+        - {equip: "cnc_5axis_mill", cycle_min: {value: 4.5, units: "min", tag: "ASSUMED", low: 3.0, high: 7.0, rationale: "Finish machining bearing seats and mounting faces only."}, setup_min: 90.0}
+
+  al_simple_cover_tube:
+    # Rear covers, pushrod tubes
+    low_vol:
+      name: "Billet CNC Turn/Mill"
+      material_override: null
+      btf: {value: 2.8, units: "ratio", tag: "ASSUMED", low: 2.0, high: 3.8, rationale: "Machined aluminum cover or heavy-wall tube from bar."}
+      tooling_usd: {value: 1200.0, units: "USD", tag: "ASSUMED", low: 600.0, high: 2200.0, rationale: "Collet/jaw fixture and CAM setup."}
+      die_life_units: 50000
+      yield_rate: {value: 0.98, units: "fraction", tag: "ASSUMED", low: 0.96, high: 0.995, rationale: "Simple turning/milling yield."}
+      steps:
+        - {equip: "cnc_lathe_millturn", cycle_min: {value: 10.0, units: "min", tag: "ASSUMED", low: 6.0, high: 16.0, rationale: "CNC turning & bolt-hole drilling."}, setup_min: 60.0}
+    high_vol:
+      name: "Die Cast / Drawn Tube + Finish CNC"
+      material_override: "aluminum_6061_t6"
+      btf: {value: 1.15, units: "ratio", tag: "ASSUMED", low: 1.08, high: 1.25, rationale: "Near-net drawn tube or cast cover."}
+      tooling_usd: {value: 28000.0, units: "USD", tag: "ASSUMED", low: 16000.0, high: 45000.0, rationale: "Die/extrusion tooling + multi-part fixture."}
+      die_life_units: 150000
+      yield_rate: {value: 0.985, units: "fraction", tag: "ASSUMED", low: 0.96, high: 0.995, rationale: "High-volume finish turning yield."}
+      steps:
+        - {equip: "hpdc_cell", cycle_min: {value: 0.8, units: "min", tag: "ASSUMED", low: 0.5, high: 1.4, rationale: "High-volume blank forming."}, setup_min: 120.0}
+        - {equip: "cnc_lathe_millturn", cycle_min: {value: 1.8, units: "min", tag: "ASSUMED", low: 1.0, high: 3.0, rationale: "Fast automated finish turn/drill."}, setup_min: 45.0}
+
+  steel_shaft_or_rotor_bell:
+    # Hollow input shaft, motor rotor back-iron ring, outrunner rotor bell
+    low_vol:
+      name: "Bar-Stock CNC Turning"
+      material_override: null
+      btf: {value: 3.2, units: "ratio", tag: "ASSUMED", low: 2.2, high: 4.5, rationale: "Hollow steel shaft / rotor bell turned from solid bar."}
+      tooling_usd: {value: 1800.0, units: "USD", tag: "ASSUMED", low: 1000.0, high: 3200.0, rationale: "Mandrel/collet tooling."}
+      die_life_units: 50000
+      yield_rate: {value: 0.97, units: "fraction", tag: "ASSUMED", low: 0.95, high: 0.99, rationale: "Precision journal grinding yield."}
+      steps:
+        - {equip: "cnc_lathe_millturn", cycle_min: {value: 14.0, units: "min", tag: "ASSUMED", low: 9.0, high: 22.0, rationale: "Hollow boring, turning, and bearing journal finish."}, setup_min: 75.0}
+    high_vol:
+      name: "Deep-Draw / Seamless Tube + Finish Turn"
+      material_override: null
+      btf: {value: 1.25, units: "ratio", tag: "ASSUMED", low: 1.12, high: 1.40, rationale: "Near-net DOM tube or deep-drawn cup blank."}
+      tooling_usd: {value: 38000.0, units: "USD", tag: "ASSUMED", low: 22000.0, high: 60000.0, rationale: "Deep-draw / cold-forming die set."}
+      die_life_units: 200000
+      yield_rate: {value: 0.98, units: "fraction", tag: "ASSUMED", low: 0.96, high: 0.995, rationale: "Automated finish turn."}
+      steps:
+        - {equip: "forging_press", cycle_min: {value: 0.6, units: "min", tag: "ASSUMED", low: 0.4, high: 1.1, rationale: "Cold-formed blank."}, setup_min: 120.0}
+        - {equip: "cnc_lathe_millturn", cycle_min: {value: 2.8, units: "min", tag: "ASSUMED", low: 1.8, high: 4.5, rationale: "Automated finish turning."}, setup_min: 45.0}
+
+  strain_wave_flexspline:
+    # Critical precision bottleneck of Topology 1 (thin-walled 4340/SNCM439 silk-hat cup)
+    low_vol:
+      name: "Billet Deep-Bore CNC + Precision Hob + Vacuum HT + Grind"
+      material_override: null
+      btf: {value: 5.5, units: "ratio", tag: "ASSUMED", low: 4.0, high: 7.5, rationale: "Thin-walled silk-hat flexspline cup turned from solid vacuum-degassed 4340 bar."}
+      tooling_usd: {value: 12000.0, units: "USD", tag: "ASSUMED", low: 7000.0, high: 22000.0, rationale: "Custom thin-wall expanding mandrels, S-tooth micro-hob, and CMM inspection gage."}
+      die_life_units: 25000
+      yield_rate: {value: 0.88, units: "fraction", tag: "ASSUMED", low: 0.80, high: 0.94, rationale: "Thin-wall chatter, heat-treat distortion, and micron tooth-profile scrap (~12% at low vol)."}
+      steps:
+        - {equip: "cnc_lathe_millturn", cycle_min: {value: 32.0, units: "min", tag: "ASSUMED", low: 22.0, high: 48.0, rationale: "Multi-stage stress-relieved thin-wall cup turning."}, setup_min: 150.0}
+        - {equip: "precision_gear_hob_skive", cycle_min: {value: 18.0, units: "min", tag: "ASSUMED", low: 12.0, high: 28.0, rationale: "Fine-module external S-tooth hobbing on flexible thin wall."}, setup_min: 120.0}
+        - {equip: "heat_treat_furnace", cycle_min: {value: 4.0, units: "min", tag: "ASSUMED", low: 2.5, high: 6.5, rationale: "Batch-allocated vacuum quench/temper + cryo stress relief."}, setup_min: 60.0}
+        - {equip: "precision_thread_cam_grinder", cycle_min: {value: 12.0, units: "min", tag: "ASSUMED", low: 8.0, high: 20.0, rationale: "Post-HT bore/diaphragm finish grind & gear-roll inspection."}, setup_min: 90.0}
+    high_vol:
+      name: "Precision Warm-Forge Cup + Auto CNC + Dedicated Hob + HT + Grind"
+      material_override: null
+      btf: {value: 1.50, units: "ratio", tag: "ASSUMED", low: 1.30, high: 1.80, rationale: "Precision closed-die forged cup blank slashes raw stock removal."}
+      tooling_usd: {value: 115000.0, units: "USD", tag: "ASSUMED", low: 75000.0, high: 180000.0, rationale: "Precision cup forging dies + dedicated hydraulic mandrels + carbide multi-start hobs + automated optical tooth metrology."}
+      die_life_units: 60000
+      yield_rate: {value: 0.94, units: "fraction", tag: "ASSUMED", low: 0.88, high: 0.97, rationale: "SPC-controlled high-volume flexspline line (~6% residual scrap on thin-wall fatigue spec)."}
+      steps:
+        - {equip: "forging_press", cycle_min: {value: 1.0, units: "min", tag: "ASSUMED", low: 0.6, high: 1.8, rationale: "Precision forged cup blank."}, setup_min: 360.0}
+        - {equip: "cnc_lathe_millturn", cycle_min: {value: 8.5, units: "min", tag: "ASSUMED", low: 5.5, high: 13.0, rationale: "Dedicated finish turning of thin wall & diaphragm."}, setup_min: 90.0}
+        - {equip: "precision_gear_hob_skive", cycle_min: {value: 5.5, units: "min", tag: "ASSUMED", low: 3.5, high: 9.0, rationale: "High-speed carbide dry hobbing."}, setup_min: 90.0}
+        - {equip: "heat_treat_furnace", cycle_min: {value: 1.5, units: "min", tag: "ASSUMED", low: 1.0, high: 2.5, rationale: "Continuous fixture-quenched heat treat."}, setup_min: 45.0}
+        - {equip: "precision_thread_cam_grinder", cycle_min: {value: 4.5, units: "min", tag: "ASSUMED", low: 3.0, high: 7.5, rationale: "Automated bore & datum finish grind."}, setup_min: 60.0}
+
+  strain_wave_circular_spline:
+    low_vol:
+      name: "Billet Turn + Internal Gear Shaping + HT + Grind"
+      material_override: null
+      btf: {value: 3.5, units: "ratio", tag: "ASSUMED", low: 2.5, high: 4.8, rationale: "Rigid internal ring turned from alloy steel/ductile iron bar."}
+      tooling_usd: {value: 8500.0, units: "USD", tag: "ASSUMED", low: 5000.0, high: 15000.0, rationale: "Internal shaping cutter + ring clamping fixture."}
+      die_life_units: 30000
+      yield_rate: {value: 0.94, units: "fraction", tag: "ASSUMED", low: 0.88, high: 0.97, rationale: "Internal gear pitch tolerance scrap."}
+      steps:
+        - {equip: "cnc_lathe_millturn", cycle_min: {value: 14.0, units: "min", tag: "ASSUMED", low: 9.0, high: 22.0, rationale: "Ring blank turning & bolt circle."}, setup_min: 90.0}
+        - {equip: "precision_gear_hob_skive", cycle_min: {value: 16.0, units: "min", tag: "ASSUMED", low: 10.0, high: 24.0, rationale: "Internal fine-module gear shaping."}, setup_min: 120.0}
+        - {equip: "heat_treat_furnace", cycle_min: {value: 2.5, units: "min", tag: "ASSUMED", low: 1.5, high: 4.0, rationale: "Nitriding / induction hardening."}, setup_min: 45.0}
+    high_vol:
+      name: "Forged Ring + Power Skiving + HT"
+      material_override: null
+      btf: {value: 1.35, units: "ratio", tag: "ASSUMED", low: 1.20, high: 1.55, rationale: "Near-net forged steel ring."}
+      tooling_usd: {value: 68000.0, units: "USD", tag: "ASSUMED", low: 45000.0, high: 105000.0, rationale: "Ring forging dies + high-speed carbide power-skiving cutters."}
+      die_life_units: 80000
+      yield_rate: {value: 0.96, units: "fraction", tag: "ASSUMED", low: 0.92, high: 0.98, rationale: "Automated skiving SPC yield."}
+      steps:
+        - {equip: "forging_press", cycle_min: {value: 0.8, units: "min", tag: "ASSUMED", low: 0.5, high: 1.4, rationale: "Forged ring blank."}, setup_min: 150.0}
+        - {equip: "cnc_lathe_millturn", cycle_min: {value: 3.5, units: "min", tag: "ASSUMED", low: 2.0, high: 5.5, rationale: "Finish turn datums."}, setup_min: 60.0}
+        - {equip: "precision_gear_hob_skive", cycle_min: {value: 3.8, units: "min", tag: "ASSUMED", low: 2.2, high: 6.0, rationale: "High-speed internal power skiving."}, setup_min: 60.0}
+        - {equip: "heat_treat_furnace", cycle_min: {value: 1.2, units: "min", tag: "ASSUMED", low: 0.8, high: 2.0, rationale: "Continuous nitriding."}, setup_min: 30.0}
+
+  strain_wave_wg_cam:
+    low_vol:
+      name: "Billet Turn + HT + CNC Elliptical Cam Grind"
+      material_override: null
+      btf: {value: 2.6, units: "ratio", tag: "ASSUMED", low: 2.0, high: 3.5, rationale: "52100/4140 cam plug from bar."}
+      tooling_usd: {value: 4500.0, units: "USD", tag: "ASSUMED", low: 2500.0, high: 8000.0, rationale: "Cam grinding arbor & elliptical profile gage."}
+      die_life_units: 40000
+      yield_rate: {value: 0.95, units: "fraction", tag: "ASSUMED", low: 0.90, high: 0.98, rationale: "Elliptical profile accuracy yield."}
+      steps:
+        - {equip: "cnc_lathe_millturn", cycle_min: {value: 10.0, units: "min", tag: "ASSUMED", low: 6.0, high: 15.0, rationale: "Pre-grind turning."}, setup_min: 60.0}
+        - {equip: "heat_treat_furnace", cycle_min: {value: 2.0, units: "min", tag: "ASSUMED", low: 1.0, high: 3.5, rationale: "Hardening."}, setup_min: 30.0}
+        - {equip: "precision_thread_cam_grinder", cycle_min: {value: 11.0, units: "min", tag: "ASSUMED", low: 7.0, high: 18.0, rationale: "CNC non-circular elliptical cam grinding."}, setup_min: 90.0}
+    high_vol:
+      name: "Cold Forge + HT + Auto CBN Cam Grind"
+      material_override: null
+      btf: {value: 1.25, units: "ratio", tag: "ASSUMED", low: 1.15, high: 1.40, rationale: "Cold-forged elliptical plug blank."}
+      tooling_usd: {value: 42000.0, units: "USD", tag: "ASSUMED", low: 28000.0, high: 65000.0, rationale: "Cold-forging die + dedicated CBN cam grinding fixture."}
+      die_life_units: 100000
+      yield_rate: {value: 0.97, units: "fraction", tag: "ASSUMED", low: 0.94, high: 0.99, rationale: "Automated CBN cam grind yield."}
+      steps:
+        - {equip: "forging_press", cycle_min: {value: 0.6, units: "min", tag: "ASSUMED", low: 0.4, high: 1.1, rationale: "Cold-forged blank."}, setup_min: 120.0}
+        - {equip: "heat_treat_furnace", cycle_min: {value: 1.0, units: "min", tag: "ASSUMED", low: 0.6, high: 1.8, rationale: "Continuous hardening."}, setup_min: 30.0}
+        - {equip: "precision_thread_cam_grinder", cycle_min: {value: 3.2, units: "min", tag: "ASSUMED", low: 2.0, high: 5.0, rationale: "Automated CBN non-circular grind."}, setup_min: 45.0}
+
+  planetary_qdd_gear:
+    # Sun, planet (x3), and internal ring gear for 9:1 QDD (coarser module & looser tolerance than flexspline!)
+    low_vol:
+      name: "Billet Turn + Hob/Shape + Carburize + Finish Grind"
+      material_override: null
+      btf: {value: 2.8, units: "ratio", tag: "ASSUMED", low: 2.0, high: 3.8, rationale: "Alloy steel gear blank from bar."}
+      tooling_usd: {value: 3500.0, units: "USD", tag: "ASSUMED", low: 2000.0, high: 6500.0, rationale: "Standard involute hob/shaper cutter + arbor."}
+      die_life_units: 40000
+      yield_rate: {value: 0.96, units: "fraction", tag: "ASSUMED", low: 0.92, high: 0.985, rationale: "AGMA Q9-Q10 planetary gear yield."}
+      steps:
+        - {equip: "cnc_lathe_millturn", cycle_min: {value: 8.0, units: "min", tag: "ASSUMED", low: 5.0, high: 13.0, rationale: "Gear blank turning."}, setup_min: 60.0}
+        - {equip: "precision_gear_hob_skive", cycle_min: {value: 8.5, units: "min", tag: "ASSUMED", low: 5.0, high: 14.0, rationale: "Involute tooth hobbing/shaping (per gear assembly unit)."}, setup_min: 75.0}
+        - {equip: "heat_treat_furnace", cycle_min: {value: 2.0, units: "min", tag: "ASSUMED", low: 1.2, high: 3.5, rationale: "Case carburizing/hardening."}, setup_min: 30.0}
+        - {equip: "precision_thread_cam_grinder", cycle_min: {value: 4.5, units: "min", tag: "ASSUMED", low: 2.5, high: 7.5, rationale: "Tooth flank / bore finish grinding."}, setup_min: 60.0}
+    high_vol:
+      name: "Cold Forge + Auto Bore Turn + High-Speed Hob/Skive + HT + Shave"
+      material_override: null
+      btf: {value: 1.25, units: "ratio", tag: "ASSUMED", low: 1.12, high: 1.40, rationale: "Near-net forged steel gear blank."}
+      tooling_usd: {value: 48000.0, units: "USD", tag: "ASSUMED", low: 30000.0, high: 75000.0, rationale: "Multi-cavity forging die + high-speed hobbing/skiving & shaving cutters."}
+      die_life_units: 120000
+      yield_rate: {value: 0.985, units: "fraction", tag: "ASSUMED", low: 0.96, high: 0.995, rationale: "Automotive-grade AGMA Q9-Q10 planetary gear line yield."}
+      steps:
+        - {equip: "forging_press", cycle_min: {value: 0.45, units: "min", tag: "ASSUMED", low: 0.25, high: 0.80, rationale: "Near-net cold-forged gear blank."}, setup_min: 360.0}
+        - {equip: "cnc_lathe_millturn", cycle_min: {value: 0.80, units: "min", tag: "ASSUMED", low: 0.50, high: 1.40, rationale: "Automated bore and face finish turning before tooth cutting."}, setup_min: 60.0}
+        - {equip: "precision_gear_hob_skive", cycle_min: {value: 1.40, units: "min", tag: "ASSUMED", low: 0.80, high: 2.40, rationale: "Automated high-speed dry hobbing/power-skiving + gear shaving (no slow micron thread grinding needed for 19.8 arcmin QDD)."}, setup_min: 90.0}
+        - {equip: "heat_treat_furnace", cycle_min: {value: 0.60, units: "min", tag: "ASSUMED", low: 0.35, high: 1.10, rationale: "Continuous belt carburizing & press quench."}, setup_min: 30.0}
+
+  ball_screw_shaft:
+    low_vol:
+      name: "CNC Turn + Induction HT + Multi-Pass Thread Grind"
+      material_override: null
+      btf: {value: 1.65, units: "ratio", tag: "ASSUMED", low: 1.35, high: 2.00, rationale: "Bar stock turned & ground for Ø20-25 mm x ~240 mm shaft."}
+      tooling_usd: {value: 4500.0, units: "USD", tag: "ASSUMED", low: 2500.0, high: 8000.0, rationale: "Gothic-arch wheel dresser + centers/steady rest."}
+      die_life_units: 40000
+      yield_rate: {value: 0.95, units: "fraction", tag: "ASSUMED", low: 0.90, high: 0.98, rationale: "C5 lead-accuracy thread grinding yield."}
+      steps:
+        - {equip: "cnc_lathe_millturn", cycle_min: {value: 9.0, units: "min", tag: "ASSUMED", low: 6.0, high: 14.0, rationale: "End journals, M15x1 thread & blank turn."}, setup_min: 60.0}
+        - {equip: "heat_treat_furnace", cycle_min: {value: 2.0, units: "min", tag: "ASSUMED", low: 1.0, high: 3.5, rationale: "Induction surface hardening to HRC 58-62."}, setup_min: 30.0}
+        - {equip: "precision_thread_cam_grinder", cycle_min: {value: 18.0, units: "min", tag: "ASSUMED", low: 12.0, high: 28.0, rationale: "Multi-pass gothic-arch external ball-track grinding."}, setup_min: 90.0}
+    high_vol:
+      name: "Precision Thread Roll + Induction HT + Fast Finish Grind"
+      material_override: null
+      btf: {value: 1.15, units: "ratio", tag: "ASSUMED", low: 1.08, high: 1.25, rationale: "Near-zero chip loss on cold-rolled ball track."}
+      tooling_usd: {value: 52000.0, units: "USD", tag: "ASSUMED", low: 32000.0, high: 80000.0, rationale: "Precision gothic-arch thread rolling dies + automated induction coil & CBN finish dresser."}
+      die_life_units: 100000
+      yield_rate: {value: 0.97, units: "fraction", tag: "ASSUMED", low: 0.94, high: 0.99, rationale: "High-volume rolled + finish-ground C5/C7 ball screw yield."}
+      steps:
+        - {equip: "thread_rolling_machine", cycle_min: {value: 1.2, units: "min", tag: "ASSUMED", low: 0.7, high: 2.2, rationale: "Cold precision thread rolling."}, setup_min: 120.0}
+        - {equip: "cnc_lathe_millturn", cycle_min: {value: 2.5, units: "min", tag: "ASSUMED", low: 1.5, high: 4.0, rationale: "Automated end-journal turning."}, setup_min: 45.0}
+        - {equip: "heat_treat_furnace", cycle_min: {value: 0.8, units: "min", tag: "ASSUMED", low: 0.5, high: 1.5, rationale: "Inline induction hardening."}, setup_min: 20.0}
+        - {equip: "precision_thread_cam_grinder", cycle_min: {value: 3.5, units: "min", tag: "ASSUMED", low: 2.0, high: 6.0, rationale: "Single-pass finish grind to C5 tolerance."}, setup_min: 45.0}
+
+  ball_screw_nut:
+    low_vol:
+      name: "Billet Turn + Carburize + Internal Thread Grind"
+      material_override: null
+      btf: {value: 3.2, units: "ratio", tag: "ASSUMED", low: 2.4, high: 4.4, rationale: "Flanged ball-screw nut machined from solid alloy steel bar."}
+      tooling_usd: {value: 5500.0, units: "USD", tag: "ASSUMED", low: 3000.0, high: 9500.0, rationale: "Small-bore internal grinding quill & chuck."}
+      die_life_units: 35000
+      yield_rate: {value: 0.94, units: "fraction", tag: "ASSUMED", low: 0.89, high: 0.97, rationale: "Internal ball-track profile scrap."}
+      steps:
+        - {equip: "cnc_lathe_millturn", cycle_min: {value: 14.0, units: "min", tag: "ASSUMED", low: 9.0, high: 22.0, rationale: "Flange, OD, return-pipe slots, and pre-grind internal bore."}, setup_min: 90.0}
+        - {equip: "heat_treat_furnace", cycle_min: {value: 2.5, units: "min", tag: "ASSUMED", low: 1.5, high: 4.0, rationale: "Carburizing + quench."}, setup_min: 30.0}
+        - {equip: "precision_thread_cam_grinder", cycle_min: {value: 16.0, units: "min", tag: "ASSUMED", low: 10.0, high: 25.0, rationale: "Internal gothic-arch ball-track grinding."}, setup_min: 90.0}
+    high_vol:
+      name: "Forged Nut Blank + Auto CNC + High-Speed Internal Grind"
+      material_override: null
+      btf: {value: 1.35, units: "ratio", tag: "ASSUMED", low: 1.20, high: 1.55, rationale: "Near-net forged flanged nut blank."}
+      tooling_usd: {value: 58000.0, units: "USD", tag: "ASSUMED", low: 38000.0, high: 90000.0, rationale: "Nut forging die + dedicated internal CBN grinding spindles & return-slot fixture."}
+      die_life_units: 90000
+      yield_rate: {value: 0.96, units: "fraction", tag: "ASSUMED", low: 0.92, high: 0.98, rationale: "High-volume ball nut yield."}
+      steps:
+        - {equip: "forging_press", cycle_min: {value: 0.7, units: "min", tag: "ASSUMED", low: 0.4, high: 1.2, rationale: "Forged flanged blank."}, setup_min: 120.0}
+        - {equip: "cnc_lathe_millturn", cycle_min: {value: 3.8, units: "min", tag: "ASSUMED", low: 2.5, high: 6.0, rationale: "Finish flange/OD/recirculation ports."}, setup_min: 45.0}
+        - {equip: "heat_treat_furnace", cycle_min: {value: 1.0, units: "min", tag: "ASSUMED", low: 0.6, high: 1.8, rationale: "Continuous carburizing."}, setup_min: 25.0}
+        - {equip: "precision_thread_cam_grinder", cycle_min: {value: 5.5, units: "min", tag: "ASSUMED", low: 3.5, high: 9.0, rationale: "High-speed CBN internal ball-track grind."}, setup_min: 45.0}
+
+  prs_screw_shaft:
+    # Multi-start precision planetary roller screw shaft (cannot be cold-rolled to micron multi-start pitch tolerance!)
+    low_vol:
+      name: "CNC Turn + HT + Multi-Start Precision Thread Grind"
+      material_override: null
+      btf: {value: 1.80, units: "ratio", tag: "ASSUMED", low: 1.45, high: 2.25, rationale: "52100/100Cr6 bar stock for multi-start roller screw shaft."}
+      tooling_usd: {value: 9000.0, units: "USD", tag: "ASSUMED", low: 5500.0, high: 15000.0, rationale: "5-start 90-deg triangular profile wheel dresser & pitch-error gage."}
+      die_life_units: 30000
+      yield_rate: {value: 0.91, units: "fraction", tag: "ASSUMED", low: 0.84, high: 0.96, rationale: "Multi-start cumulative pitch-error scrap (~9%)."}
+      steps:
+        - {equip: "cnc_lathe_millturn", cycle_min: {value: 12.0, units: "min", tag: "ASSUMED", low: 8.0, high: 18.0, rationale: "Blank turning & thread roughing."}, setup_min: 90.0}
+        - {equip: "heat_treat_furnace", cycle_min: {value: 2.5, units: "min", tag: "ASSUMED", low: 1.5, high: 4.0, rationale: "Deep hardening to HRC 60+."}, setup_min: 30.0}
+        - {equip: "precision_thread_cam_grinder", cycle_min: {value: 34.0, units: "min", tag: "ASSUMED", low: 22.0, high: 52.0, rationale: "Multi-start precision triangular-profile external thread grinding (5 starts)."}, setup_min: 120.0}
+    high_vol:
+      name: "Hard Thread Whirling + Dedicated Auto CBN Multi-Start Grind"
+      material_override: null
+      btf: {value: 1.45, units: "ratio", tag: "ASSUMED", low: 1.25, high: 1.75, rationale: "Precision ground bar stock + thread whirling."}
+      tooling_usd: {value: 85000.0, units: "USD", tag: "ASSUMED", low: 55000.0, high: 130000.0, rationale: "Dedicated carbide thread-whirling head + multi-rib CBN grinding wheels + inline laser pitch inspection."}
+      die_life_units: 50000
+      yield_rate: {value: 0.95, units: "fraction", tag: "ASSUMED", low: 0.90, high: 0.98, rationale: "Automated SPC multi-start grinding yield."}
+      steps:
+        - {equip: "cnc_lathe_millturn", cycle_min: {value: 5.5, units: "min", tag: "ASSUMED", low: 3.5, high: 8.5, rationale: "High-speed thread whirling + journal finish."}, setup_min: 60.0}
+        - {equip: "heat_treat_furnace", cycle_min: {value: 1.2, units: "min", tag: "ASSUMED", low: 0.8, high: 2.0, rationale: "Continuous hardening."}, setup_min: 25.0}
+        - {equip: "precision_thread_cam_grinder", cycle_min: {value: 12.5, units: "min", tag: "ASSUMED", low: 8.0, high: 19.0, rationale: "Dedicated multi-rib CBN finish thread grinding."}, setup_min: 60.0}
+
+  prs_nut_and_rollers:
+    # Long internal-threaded nut + 5x matched threaded planetary rollers with end timing gear teeth (Qiao et al. 2026 L17 p. 12 bottleneck!)
+    low_vol:
+      name: "Billet Turn + Internal Multi-Start Thread Grind + 5x Roller Grind + Gear Hob + Selective Match"
+      material_override: null
+      btf: {value: 3.4, units: "ratio", tag: "ASSUMED", low: 2.5, high: 4.6, rationale: "Internal-threaded nut + 5x planetary rollers + timing rings machined from 52100/100Cr6 bar."}
+      tooling_usd: {value: 18000.0, units: "USD", tag: "ASSUMED", low: 11000.0, high: 30000.0, rationale: "Long cantilevered internal thread-grinding quill, micro-gear hob for roller ends, and selective roller-matching gage."}
+      die_life_units: 20000
+      yield_rate: {value: 0.85, units: "fraction", tag: "ASSUMED", low: 0.76, high: 0.92, rationale: "Long internal nut thread accuracy + 5-roller uniform load-sharing match scrap (~15% at low vol; L17 p. 12)."}
+      steps:
+        - {equip: "cnc_lathe_millturn", cycle_min: {value: 24.0, units: "min", tag: "ASSUMED", low: 16.0, high: 36.0, rationale: "Nut blank + 5x roller blanks + 2x timing gear ring blanks."}, setup_min: 150.0}
+        - {equip: "precision_gear_hob_skive", cycle_min: {value: 20.0, units: "min", tag: "ASSUMED", low: 13.0, high: 32.0, rationale: "Synchronizing spur gear teeth on 5x roller ends (10 ends) + 2x internal nut timing rings."}, setup_min: 120.0}
+        - {equip: "heat_treat_furnace", cycle_min: {value: 4.5, units: "min", tag: "ASSUMED", low: 3.0, high: 7.0, rationale: "Hardening of nut + 5x rollers."}, setup_min: 45.0}
+        - {equip: "precision_thread_cam_grinder", cycle_min: {value: 62.0, units: "min", tag: "ASSUMED", low: 40.0, high: 95.0, rationale: "Long internal multi-start nut thread grind (~30 min) + crowned-profile thread grind on 5x rollers (~32 min)."}, setup_min: 180.0}
+    high_vol:
+      name: "Forged Nut + Dedicated Auto Internal/Roller CBN Thread Grinding + Auto Match"
+      material_override: null
+      btf: {value: 1.55, units: "ratio", tag: "ASSUMED", low: 1.35, high: 1.85, rationale: "Forged nut blank + precision bar for 5x rollers."}
+      tooling_usd: {value: 165000.0, units: "USD", tag: "ASSUMED", low: 110000.0, high: 250000.0, rationale: "Forging die + high-stiffness carbide internal grinding quills + twin-spindle roller grinders + automated optical roller-sorting & matching cell."}
+      die_life_units: 50000
+      yield_rate: {value: 0.92, units: "fraction", tag: "ASSUMED", low: 0.86, high: 0.96, rationale: "SPC-controlled high-volume PRS line (~8% residual precision/matching scrap)."}
+      steps:
+        - {equip: "forging_press", cycle_min: {value: 1.0, units: "min", tag: "ASSUMED", low: 0.6, high: 1.8, rationale: "Forged nut blank."}, setup_min: 360.0}
+        - {equip: "cnc_lathe_millturn", cycle_min: {value: 7.5, units: "min", tag: "ASSUMED", low: 5.0, high: 12.0, rationale: "Finish blanks + internal thread whirling rough."}, setup_min: 120.0}
+        - {equip: "precision_gear_hob_skive", cycle_min: {value: 6.5, units: "min", tag: "ASSUMED", low: 4.0, high: 10.5, rationale: "Automated high-speed roller timing gear cutting."}, setup_min: 90.0}
+        - {equip: "heat_treat_furnace", cycle_min: {value: 1.8, units: "min", tag: "ASSUMED", low: 1.0, high: 3.0, rationale: "Continuous furnace."}, setup_min: 30.0}
+        - {equip: "precision_thread_cam_grinder", cycle_min: {value: 22.0, units: "min", tag: "ASSUMED", low: 14.0, high: 34.0, rationale: "Dedicated automated internal CBN nut grind (~11 min) + 5x crowned roller CBN grind (~11 min)."}, setup_min: 180.0}
+
+  stator_laminations:
+    low_vol:
+      name: "Fiber Laser Cut + Manual Adhesive Stack"
+      material_override: null
+      btf: {value: 2.35, units: "ratio", tag: "ASSUMED", low: 1.90, high: 2.90, rationale: "Annular stator sheet nesting + slot cutout skeleton scrap."}
+      tooling_usd: {value: 2000.0, units: "USD", tag: "ASSUMED", low: 1000.0, high: 4000.0, rationale: "Stacking alignment arbor & bonding fixture."}
+      die_life_units: 50000
+      yield_rate: {value: 0.97, units: "fraction", tag: "ASSUMED", low: 0.94, high: 0.99, rationale: "Laser-cut lamination stack yield."}
+      steps:
+        - {equip: "laser_lamination_cutter", cycle_min: {value: 11.0, units: "min", tag: "ASSUMED", low: 7.0, high: 17.0, rationale: "~100-130 thin 0.20 mm sheets laser cut + manual glue-stack per stator."}, setup_min: 45.0}
+    high_vol:
+      name: "Carbide Progressive Stamping + Automated Interlock Stack"
+      material_override: null
+      btf: {value: 2.15, units: "ratio", tag: "ASSUMED", low: 1.80, high: 2.60, rationale: "Coil-fed stator stamping skeleton scrap (can nest rotor center disc where matched)."}
+      tooling_usd: {value: 240000.0, units: "USD", tag: "ASSUMED", low: 160000.0, high: 360000.0, rationale: "Multi-stage tungsten-carbide progressive lamination stamping die (cf. 500 kEUR EV stator/rotor die in L22 Table 12 #5, scaled for Ø90-150 mm robotics motor)."}
+      die_life_units: 300000
+      yield_rate: {value: 0.99, units: "fraction", tag: "ASSUMED", low: 0.97, high: 0.996, rationale: "High-speed automated stamping yield."}
+      steps:
+        - {equip: "progressive_stamp_press", cycle_min: {value: 0.35, units: "min", tag: "ASSUMED", low: 0.20, high: 0.65, rationale: "~120 strokes at 350 spm with inline interlocking."}, setup_min: 180.0}
+
+  copper_stator_winding:
+    low_vol:
+      name: "Semi-Auto Needle Winding + Manual Termination & Varnish"
+      material_override: null
+      btf: {value: 1.12, units: "ratio", tag: "ASSUMED", low: 1.06, high: 1.20, rationale: "Lead-tail trim & winding start/finish copper scrap."}
+      tooling_usd: {value: 8000.0, units: "USD", tag: "ASSUMED", low: 4500.0, high: 14000.0, rationale: "Stator holding chuck, winding nozzle, and dip-impregnation rack."}
+      die_life_units: 50000
+      yield_rate: {value: 0.96, units: "fraction", tag: "ASSUMED", low: 0.92, high: 0.985, rationale: "Hipot/turn-to-turn insulation test yield."}
+      steps:
+        - {equip: "needle_winding_machine", cycle_min: {value: 16.0, units: "min", tag: "ASSUMED", low: 10.0, high: 25.0, rationale: "Single-spindle needle winding + manual lead routing/soldering + varnish bake."}, setup_min: 60.0}
+    high_vol:
+      name: "Automated Multi-Spindle Needle Winding + Laser Terminate + Trickle Impregnate"
+      material_override: null
+      btf: {value: 1.06, units: "ratio", tag: "ASSUMED", low: 1.03, high: 1.12, rationale: "Tighter automated lead-trim control."}
+      tooling_usd: {value: 120000.0, units: "USD", tag: "ASSUMED", low: 80000.0, high: 180000.0, rationale: "Multi-spindle automated needle tooling + termination pallets (cf. 150 kEUR in L22 Table 12 #10)."}
+      die_life_units: 250000
+      yield_rate: {value: 0.985, units: "fraction", tag: "ASSUMED", low: 0.96, high: 0.995, rationale: "Automated tension/hipot monitored winding line."}
+      steps:
+        - {equip: "needle_winding_machine", cycle_min: {value: 2.2, units: "min", tag: "ASSUMED", low: 1.4, high: 3.8, rationale: "Automated parallel multi-tooth winding & trickle resin cure."}, setup_min: 120.0}
+
+  finished_magnet_segments:
+    # Finished coated sintered NdFeB SH-grade arc segments (material price in materials.yaml already reflects finished sintered/coated magnets; PBCM adds grinding/tooling + rotor bonding/magnetizing)
+    low_vol:
+      name: "Wire-Cut / Custom-Ground NdFeB Arcs + Manual Rotor Bonding"
+      material_override: null
+      btf: {value: 1.12, units: "ratio", tag: "ASSUMED", low: 1.05, high: 1.22, rationale: "Kerf/grinding allowance on low-volume wire-sliced NdFeB block segments."}
+      tooling_usd: {value: 3500.0, units: "USD", tag: "ASSUMED", low: 1500.0, high: 7000.0, rationale: "Magnet bonding comb jig & pulse magnetizing coil."}
+      die_life_units: 50000
+      yield_rate: {value: 0.97, units: "fraction", tag: "ASSUMED", low: 0.93, high: 0.99, rationale: "Brittle sintered NdFeB chipping/flux-grade rejection (~3%)."}
+      steps:
+        - {equip: "assembly_eol_bench", cycle_min: {value: 5.5, units: "min", tag: "ASSUMED", low: 3.0, high: 9.0, rationale: "Manual adhesive dispensing, 20-42 pole magnet placement, cure & flux check."}, setup_min: 30.0}
+    high_vol:
+      name: "Near-Net Pressed NdFeB Arcs + Automated Magnet Insertion & Pulse Magnetize"
+      material_override: null
+      btf: {value: 1.03, units: "ratio", tag: "ASSUMED", low: 1.01, high: 1.07, rationale: "Dedicated near-net pressing die minimizes NdFeB grinding loss."}
+      tooling_usd: {value: 26000.0, units: "USD", tag: "ASSUMED", low: 15000.0, high: 45000.0, rationale: "Near-net magnet pressing die + automated multi-pole insertion & magnetizing head."}
+      die_life_units: 250000
+      yield_rate: {value: 0.99, units: "fraction", tag: "ASSUMED", low: 0.97, high: 0.996, rationale: "Automated magnet handling yield."}
+      steps:
+        - {equip: "assembly_eol_auto_cell", cycle_min: {value: 0.85, units: "min", tag: "ASSUMED", low: 0.50, high: 1.50, rationale: "Automated rotor magnet insertion, UV/induction cure, and inline magnetizing."}, setup_min: 45.0}
+
+  polymer_cap_and_guides:
+    low_vol:
+      name: "Industrial SLS 3D Printing"
+      material_override: "sls_pa12_powder"
+      btf: {value: 1.35, units: "ratio", tag: "ASSUMED", low: 1.20, high: 1.60, rationale: "Unrecyclable cake-powder refresh ratio in SLS PA12."}
+      tooling_usd: {value: 0.0, units: "USD", tag: "ASSUMED", low: 0.0, high: 500.0, rationale: "Tool-less additive manufacturing."}
+      die_life_units: 1000000
+      yield_rate: {value: 0.96, units: "fraction", tag: "ASSUMED", low: 0.92, high: 0.99, rationale: "Build-warp/depowdering scrap."}
+      steps:
+        - {equip: "sls_3d_printer", cycle_min: {value: 18.0, units: "min", tag: "ASSUMED", low: 10.0, high: 30.0, rationale: "Nested build-box time per part set + depowdering."}, setup_min: 30.0}
+    high_vol:
+      name: "Multi-Cavity Injection Molding"
+      material_override: "polymer_pa66_gf30"
+      btf: {value: 1.08, units: "ratio", tag: "ASSUMED", low: 1.03, high: 1.15, rationale: "Hot/cold runner sprue loss."}
+      tooling_usd: {value: 28000.0, units: "USD", tag: "ASSUMED", low: 16000.0, high: 45000.0, rationale: "Hardened P20/H13 2-to-4 cavity injection mold for endcap, slot insulators, and wipers."}
+      die_life_units: 300000
+      yield_rate: {value: 0.99, units: "fraction", tag: "ASSUMED", low: 0.97, high: 0.997, rationale: "High-volume injection molding yield."}
+      steps:
+        - {equip: "injection_molder", cycle_min: {value: 0.55, units: "min", tag: "ASSUMED", low: 0.30, high: 1.00, rationale: "Automated multi-cavity cycle."}, setup_min: 90.0}
+
+# Assembly and End-of-Line (EOL) Testing routes by topology (explicitly itemized in breakdown!)
+  bearing_ring_raceway:
+    # Inner/outer rings of an output (crossed-roller / angular-contact) bearing; used only for make-vs-buy and supplier should-price
+    low_vol:
+      name: "Bar/Tube Turning + Through-Hardening + Raceway Grinding"
+      material_override: "steel_52100_bearing"
+      btf: {value: 2.6, units: "ratio", tag: "ASSUMED", low: 2.0, high: 3.4, rationale: "Rings turned from 52100 tube/bar."}
+      tooling_usd: {value: 3000.0, units: "USD", tag: "ASSUMED", low: 1800.0, high: 5500.0, rationale: "Soft jaws, raceway dressers and ring gauges."}
+      die_life_units: 40000
+      yield_rate: {value: 0.95, units: "fraction", tag: "ASSUMED", low: 0.90, high: 0.98, rationale: "Raceway grinding and hardness scrap."}
+      steps:
+        - {equip: "cnc_lathe_millturn", cycle_min: {value: 9.0, units: "min", tag: "ASSUMED", low: 6.0, high: 14.0, rationale: "Soft turning of inner + outer ring, raceway pre-form, bolt holes."}, setup_min: 60.0}
+        - {equip: "heat_treat_furnace", cycle_min: {value: 1.5, units: "min", tag: "ASSUMED", low: 1.0, high: 2.5, rationale: "Through-hardening + temper."}, setup_min: 30.0}
+        - {equip: "precision_thread_cam_grinder", cycle_min: {value: 10.0, units: "min", tag: "ASSUMED", low: 6.0, high: 16.0, rationale: "V-groove / ball-track raceway and bore/OD grinding of two rings."}, setup_min: 60.0}
+    high_vol:
+      name: "Ring Rolling + Automated Turning + Continuous HT + Automated Raceway Grind & Superfinish"
+      material_override: "steel_52100_bearing"
+      btf: {value: 1.30, units: "ratio", tag: "ASSUMED", low: 1.15, high: 1.55, rationale: "Near-net rolled ring blanks."}
+      tooling_usd: {value: 60000.0, units: "USD", tag: "ASSUMED", low: 35000.0, high: 100000.0, rationale: "Ring-rolling tools, dedicated grinding/superfinishing fixtures and in-line gauging."}
+      die_life_units: 200000
+      yield_rate: {value: 0.98, units: "fraction", tag: "ASSUMED", low: 0.95, high: 0.99, rationale: "Mature bearing-ring line yield."}
+      steps:
+        - {equip: "forging_press", cycle_min: {value: 0.5, units: "min", tag: "ASSUMED", low: 0.3, high: 0.9, rationale: "Hot ring rolling of two blanks."}, setup_min: 120.0}
+        - {equip: "cnc_lathe_millturn", cycle_min: {value: 1.6, units: "min", tag: "ASSUMED", low: 1.0, high: 2.6, rationale: "Automated soft turning."}, setup_min: 45.0}
+        - {equip: "heat_treat_furnace", cycle_min: {value: 0.5, units: "min", tag: "ASSUMED", low: 0.3, high: 0.9, rationale: "Continuous belt hardening."}, setup_min: 25.0}
+        - {equip: "precision_thread_cam_grinder", cycle_min: {value: 2.2, units: "min", tag: "ASSUMED", low: 1.4, high: 3.6, rationale: "Automated raceway grinding + superfinishing."}, setup_min: 45.0}
+
+assembly_and_test:
+  rotary_harmonic:
+    low_vol:
+      name: "Clean-Bench Manual Assembly + Single-Station Dyno EOL"
+      tooling_usd: {value: 15000.0, units: "USD", tag: "ASSUMED", low: 8000.0, high: 28000.0, rationale: "Stator shrink-fit arbor, flexspline alignment jig, dual-encoder phasing fixture, and dyno adapter."}
+      die_life_units: 50000
+      yield_rate: {value: 0.97, units: "fraction", tag: "ASSUMED", low: 0.94, high: 0.99, rationale: "EOL backlash/NVH/torque-ripple pass rate."}
+      steps:
+        - {equip: "assembly_eol_bench", cycle_min: {value: 52.0, units: "min", tag: "ASSUMED", low: 35.0, high: 75.0, rationale: "Cleanroom SHG+CRB+TBM2G+dual-encoder assembly (~34 min) + full torque/backlash/thermal EOL test (~18 min)."}, setup_min: 60.0}
+    high_vol:
+      name: "Semi-Automated Assembly Line + Multi-Station Automated EOL"
+      tooling_usd: {value: 140000.0, units: "USD", tag: "ASSUMED", low: 90000.0, high: 220000.0, rationale: "Dedicated automated assembly pallets, press-fit force-monitoring stations, and automated EOL dyno fixtures."}
+      die_life_units: 250000
+      yield_rate: {value: 0.985, units: "fraction", tag: "ASSUMED", low: 0.96, high: 0.995, rationale: "Automated force-monitored assembly + EOL test yield."}
+      steps:
+        - {equip: "assembly_eol_auto_cell", cycle_min: {value: 8.5, units: "min", tag: "ASSUMED", low: 5.5, high: 13.0, rationale: "Automated assembly + parallel automated EOL dyno cycle."}, setup_min: 90.0}
+
+  linear_ballscrew:
+    low_vol:
+      name: "Clean-Bench Manual Assembly + Linear Thrust EOL"
+      tooling_usd: {value: 16000.0, units: "USD", tag: "ASSUMED", low: 9000.0, high: 30000.0, rationale: "Ball loading/preload jig, thrust-bearing locknut torque fixture, linkage press jig, linear thrust dyno adapter."}
+      die_life_units: 50000
+      yield_rate: {value: 0.97, units: "fraction", tag: "ASSUMED", low: 0.94, high: 0.99, rationale: "EOL thrust/backlash/preload drag pass rate."}
+      steps:
+        - {equip: "assembly_eol_bench", cycle_min: {value: 58.0, units: "min", tag: "ASSUMED", low: 38.0, high: 85.0, rationale: "Ball-screw preload + thrust bearing + motor + pushrod + clevis linkage assembly (~38 min) + linear EOL test (~20 min)."}, setup_min: 60.0}
+    high_vol:
+      name: "Semi-Automated Linear Assembly + Auto Thrust EOL"
+      tooling_usd: {value: 150000.0, units: "USD", tag: "ASSUMED", low: 95000.0, high: 230000.0, rationale: "Automated nut ball-loading, bearing preload station, and parallel linear thrust EOL rigs."}
+      die_life_units: 250000
+      yield_rate: {value: 0.985, units: "fraction", tag: "ASSUMED", low: 0.96, high: 0.995, rationale: "Automated linear assembly & EOL yield."}
+      steps:
+        - {equip: "assembly_eol_auto_cell", cycle_min: {value: 9.5, units: "min", tag: "ASSUMED", low: 6.0, high: 14.5, rationale: "Automated linear actuator + linkage assembly & EOL cycle."}, setup_min: 90.0}
+
+  linear_roller_screw:
+    low_vol:
+      name: "Precision PRS Phasing Assembly + Linear Thrust EOL"
+      tooling_usd: {value: 24000.0, units: "USD", tag: "ASSUMED", low: 14000.0, high: 40000.0, rationale: "5-roller planetary phasing/preload matching fixtures + linear thrust EOL rig."}
+      die_life_units: 50000
+      yield_rate: {value: 0.95, units: "fraction", tag: "ASSUMED", low: 0.90, high: 0.98, rationale: "Higher rework/scrap risk on 5-roller timing-gear phasing and preload drag."}
+      steps:
+        - {equip: "assembly_eol_bench", cycle_min: {value: 74.0, units: "min", tag: "ASSUMED", low: 50.0, high: 105.0, rationale: "Precision 5-roller phasing/preload assembly + motor/linkage integration (~50 min) + thrust/drag EOL (~24 min)."}, setup_min: 75.0}
+    high_vol:
+      name: "Semi-Automated PRS Assembly + Auto Thrust EOL"
+      tooling_usd: {value: 195000.0, units: "USD", tag: "ASSUMED", low: 130000.0, high: 300000.0, rationale: "Automated roller-phasing assembly fixtures + parallel thrust/friction EOL rigs."}
+      die_life_units: 250000
+      yield_rate: {value: 0.975, units: "fraction", tag: "ASSUMED", low: 0.94, high: 0.99, rationale: "Automated PRS assembly yield."}
+      steps:
+        - {equip: "assembly_eol_auto_cell", cycle_min: {value: 12.5, units: "min", tag: "ASSUMED", low: 8.0, high: 19.0, rationale: "Automated PRS phasing + actuator integration + EOL cycle."}, setup_min: 100.0}
+
+  qdd_planetary:
+    low_vol:
+      name: "Bench QDD Assembly + Single-Station Dyno EOL"
+      tooling_usd: {value: 11000.0, units: "USD", tag: "ASSUMED", low: 6000.0, high: 20000.0, rationale: "Magnet bonding fixture, single-stage planetary press jig, and dyno adapter."}
+      die_life_units: 50000
+      yield_rate: {value: 0.98, units: "fraction", tag: "ASSUMED", low: 0.95, high: 0.992, rationale: "Simpler single-stage 9:1 planetary + single/dual encoder assembly yield."}
+      steps:
+        - {equip: "assembly_eol_bench", cycle_min: {value: 36.0, units: "min", tag: "ASSUMED", low: 24.0, high: 55.0, rationale: "Simpler 3-planet single-stage gearbox + outrunner magnet bonding + PCB assembly (~22 min) + EOL test (~14 min)."}, setup_min: 45.0}
+    high_vol:
+      name: "Semi-Automated QDD Line + Auto Dyno EOL"
+      tooling_usd: {value: 115000.0, units: "USD", tag: "ASSUMED", low: 75000.0, high: 180000.0, rationale: "Automated magnetizer/insertion pallets + automated EOL dyno."}
+      die_life_units: 250000
+      yield_rate: {value: 0.99, units: "fraction", tag: "ASSUMED", low: 0.97, high: 0.996, rationale: "High-volume QDD automated assembly yield."}
+      steps:
+        - {equip: "assembly_eol_auto_cell", cycle_min: {value: 6.0, units: "min", tag: "ASSUMED", low: 3.8, high: 9.5, rationale: "Fast modular QDD automated assembly + EOL dyno cycle."}, setup_min: 75.0}

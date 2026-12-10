@@ -1,0 +1,470 @@
+# Baseline Specification: Quasi-Direct Drive (QDD) Planetary Actuator
+# Commercial Baseline: CubeMars / T-Motor AK10-9 V2.0 KV60
+# Every numerical field carries tag: SOURCED | DERIVED | ASSUMED per Ground Rule 2.
+
+metadata:
+  topology: qdd_planetary
+  baseline_name: "CubeMars AK10-9 V2.0 KV60"
+  architecture: "Outrunner BLDC + single-stage 9:1 planetary reducer + integrated 48 V FOC driver & dual/magnetic encoder"
+  system_boundary: "Complete integrated rotary joint module (motor, planetary gearbox, output/support bearings, housing, FOC PCB, encoder, connectors); excludes robot battery/compute/harness."
+  normalization_status: "unscaled_commercial_baseline"
+  reference_price_usd:
+    value: 698.90
+    units: "USD"
+    tag: "SOURCED"
+    source_id: "S12"
+    page_or_table: "Official product page header & price block"
+    exact_printed_value: "$698.90"
+    note: "Low-volume retail selling price (qty=1); NOT manufacturing cost. Used only for Phase 5 markup/validation calibration."
+
+performance:
+  rated_voltage_v:
+    value: 48.0
+    units: "V"
+    tag: "SOURCED"
+    source_id: "S12"
+    page_or_table: "Specifications table"
+    exact_printed_value: "24/48"
+  rated_power_w:
+    value: 430.0
+    units: "W"
+    tag: "SOURCED"
+    source_id: "S12"
+    page_or_table: "AK Family comparison table"
+    exact_printed_value: "430"
+  rated_continuous_torque_nm:
+    value: 18.0
+    units: "N*m"
+    tag: "SOURCED"
+    source_id: "S12"
+    page_or_table: "Specifications table"
+    exact_printed_value: "18"
+  peak_torque_nm:
+    value: 48.0
+    units: "N*m"
+    tag: "SOURCED"
+    source_id: "S12"
+    page_or_table: "Specifications table"
+    exact_printed_value: "48"
+  rated_current_a:
+    value: 10.6
+    units: "A"
+    tag: "SOURCED"
+    source_id: "S12"
+    page_or_table: "AK Family comparison table"
+    exact_printed_value: "10.6"
+  peak_current_a:
+    value: 29.8
+    units: "A"
+    tag: "SOURCED"
+    source_id: "S12"
+    page_or_table: "AK Family comparison table"
+    exact_printed_value: "29.8"
+  gear_ratio:
+    value: 9.0
+    units: "ratio"
+    tag: "SOURCED"
+    source_id: "S12"
+    page_or_table: "Specifications table"
+    exact_printed_value: "9:1"
+  rated_output_speed_rpm:
+    value: 228.0
+    units: "rpm"
+    tag: "SOURCED"
+    source_id: "S12"
+    page_or_table: "AK Family comparison table (48 V)"
+    exact_printed_value: "109/228"
+  no_load_output_speed_rpm:
+    value: 320.0
+    units: "rpm"
+    tag: "SOURCED"
+    source_id: "S12"
+    page_or_table: "AK Family comparison table (48 V)"
+    exact_printed_value: "160/320"
+  max_joint_speed_rad_s:
+    value: 26.0
+    units: "rad/s"
+    tag: "SOURCED"
+    source_id: "S12"
+    page_or_table: "Product highlight bullet"
+    exact_printed_value: "26rad/s"
+  phase_to_phase_resistance_ohm:
+    value: 0.195
+    units: "ohm"
+    tag: "SOURCED"
+    source_id: "S12"
+    page_or_table: "Specifications table"
+    exact_printed_value: "195 mOhm"
+  motor_torque_constant_nm_per_a:
+    value: 0.189
+    units: "N*m/A"
+    tag: "DERIVED"
+    formula: "rated_continuous_torque_nm / (gear_ratio * rated_current_a * forward_efficiency)"
+    inputs:
+      rated_continuous_torque_nm: 18.0
+      gear_ratio: 9.0
+      rated_current_a: 10.6
+      forward_efficiency: 0.94
+    note: "Cross-check: 48.0 / (9 * 29.8 * 0.94) = 0.190 N*m/A; consistent with KV60 outrunner (~0.16-0.19 N*m/A depending on sinusoidal vs phase convention)."
+  forward_efficiency:
+    value: 0.94
+    units: "fraction"
+    tag: "ASSUMED"
+    low: 0.90
+    high: 0.96
+    rationale: "Single-stage spur/helical planetary gearset (9:1) mesh + bearing efficiency typically 90-96% in QDD actuators; not explicitly printed on AK10-9 product page."
+  reverse_efficiency:
+    value: 0.91
+    units: "fraction"
+    tag: "ASSUMED"
+    low: 0.86
+    high: 0.94
+    rationale: "Low-ratio 9:1 single-stage planetary retains high backdrive efficiency (~86-94%)."
+  backlash_deg:
+    value: 0.33
+    units: "deg"
+    tag: "SOURCED"
+    source_id: "S12"
+    page_or_table: "Specifications table"
+    exact_printed_value: "0.33"
+  backlash_arcmin:
+    value: 19.8
+    units: "arcmin"
+    tag: "DERIVED"
+    formula: "backlash_deg * 60"
+    inputs:
+      backlash_deg: 0.33
+  rotor_inertia_kg_m2:
+    value: 1.80e-4
+    units: "kg*m^2"
+    tag: "ASSUMED"
+    low: 1.20e-4
+    high: 2.50e-4
+    rationale: "Not printed in AK10-9 datasheet; estimated for Ø~88 mm outrunner rotor bell + NdFeB magnets (~0.14 kg at mean radius ~0.036 m: I ≈ m*r^2 = 1.8e-4 kg*m^2)."
+  reflected_inertia_kg_m2:
+    value: 0.0146
+    units: "kg*m^2"
+    tag: "DERIVED"
+    formula: "rotor_inertia_kg_m2 * (gear_ratio ** 2)"
+    inputs:
+      rotor_inertia_kg_m2: 1.80e-4
+      gear_ratio: 9.0
+  thermal_resistance_c_per_w:
+    value: 3.33
+    units: "C/W"
+    tag: "ASSUMED"
+    low: 1.5
+    high: 4.0
+    rationale: "Not printed by CubeMars; anchored to Gealy et al. (2019, L07 p. 7) measured passive QDD thermal conductance (0.30 W/C => 3.33 C/W; fan-cooled 0.93 W/C => 1.08 C/W). Cross-check: reproduces S12 AK10-9 printed 18.0 Nm continuous rating within 2% at dT=100 C."
+  max_winding_temp_c:
+    value: 130.0
+    units: "C"
+    tag: "ASSUMED"
+    low: 110.0
+    high: 155.0
+    rationale: "Standard Class F/H QDD winding thermal foldback ceiling (typically 120-155 C)."
+  total_published_mass_kg:
+    value: 0.960
+    units: "kg"
+    tag: "SOURCED"
+    source_id: "S12"
+    page_or_table: "Specifications table"
+    exact_printed_value: "960 g"
+  torque_density_peak_nm_per_kg:
+    value: 50.0
+    units: "N*m/kg"
+    tag: "SOURCED"
+    source_id: "S12"
+    page_or_table: "Specifications table"
+    exact_printed_value: "50"
+  holding_brake_required:
+    value: 1
+    units: "boolean_int"
+    tag: "ASSUMED"
+    low: 0
+    high: 1
+    rationale: "QDD 9:1 is freely backdrivable (~0.5-1.5 Nm backdrive torque); unpowered standing/safety hold at humanoid knee requires an optional brake (evaluated in Phase 3/6 sensitivity; baseline AK10-9 has no built-in brake)."
+
+dimensions:
+  outer_diameter_mm:
+    value: 98.0
+    units: "mm"
+    tag: "SOURCED"
+    source_id: "S11"
+    page_or_table: "AK10-9 V2.0 2D Drawing"
+    exact_printed_value: "98"
+  overall_length_mm:
+    value: 61.7
+    units: "mm"
+    tag: "SOURCED"
+    source_id: "S11"
+    page_or_table: "AK10-9 V2.0 2D Drawing"
+    exact_printed_value: "61.7"
+  mounting_bolt_circle_mm:
+    value: 90.0
+    units: "mm"
+    tag: "SOURCED"
+    source_id: "S11"
+    page_or_table: "AK10-9 V2.0 2D Drawing"
+    exact_printed_value: "6-M4 on 90"
+  output_flange_bolt_circle_mm:
+    value: 24.0
+    units: "mm"
+    tag: "SOURCED"
+    source_id: "S11"
+    page_or_table: "AK10-9 V2.0 2D Drawing"
+    exact_printed_value: "6-M4 on 24"
+
+# Full BOM reconciled to total_published_mass_kg = 0.960 kg
+bom:
+  precision_machined:
+    - part_id: "qdd_housing_shell"
+      name: "Main stator/gearbox housing & front flange"
+      material: "7075-T6 Aluminum"
+      qty: 1
+      mass_kg:
+        value: 0.165
+        units: "kg"
+        tag: "ASSUMED"
+        low: 0.135
+        high: 0.200
+        rationale: "Estimated from Ø98 x 61.7 mm outer envelope (S11) with ~3.5 mm wall thickness and anodized 7075-T6 density (2.81 g/cm^3); reconciled to 0.960 kg total mass."
+      process_low_vol: "cnc_5axis_billet"
+      process_high_vol: "hpdc_plus_cnc_finish"
+      buy_to_fly_low_vol:
+        value: 4.5
+        units: "ratio"
+        tag: "ASSUMED"
+        low: 3.5
+        high: 6.0
+        rationale: "Thin-walled cylindrical actuator housing machined from solid 7075 bar/billet."
+    - part_id: "qdd_rear_cover"
+      name: "Rear driver enclosure / heatsink cover"
+      material: "6061-T6 Aluminum"
+      qty: 1
+      mass_kg:
+        value: 0.045
+        units: "kg"
+        tag: "ASSUMED"
+        low: 0.035
+        high: 0.060
+        rationale: "Thin Ø98 mm rear cap enclosing FOC PCB."
+      process_low_vol: "cnc_3axis_billet"
+      process_high_vol: "hpdc_plus_cnc_finish"
+    - part_id: "qdd_sun_gear"
+      name: "Sun gear (integrated with rotor shaft)"
+      material: "4340 / 20MnCr5 Alloy Steel (case hardened)"
+      qty: 1
+      mass_kg:
+        value: 0.025
+        units: "kg"
+        tag: "ASSUMED"
+        low: 0.018
+        high: 0.035
+        rationale: "Small Ø~16 mm hardened steel pinion for 9:1 single-stage planetary."
+      process_low_vol: "cnc_turn_hob_grind"
+      process_high_vol: "cold_forge_hob_grind"
+    - part_id: "qdd_planet_gears"
+      name: "Planet gears (3x)"
+      material: "4340 / 20MnCr5 Alloy Steel (case hardened)"
+      qty: 3
+      mass_kg:
+        value: 0.075
+        units: "kg"
+        tag: "ASSUMED"
+        low: 0.055
+        high: 0.095
+        rationale: "3x planet gears (~25 g each) sized for 48 Nm peak output torque."
+      process_low_vol: "cnc_turn_hob_grind"
+      process_high_vol: "powder_metal_or_forge_hob_grind"
+    - part_id: "qdd_ring_gear"
+      name: "Internal ring gear"
+      material: "4140 / 20MnCr5 Alloy Steel (hardened)"
+      qty: 1
+      mass_kg:
+        value: 0.095
+        units: "kg"
+        tag: "ASSUMED"
+        low: 0.075
+        high: 0.120
+        rationale: "Internal-tooth steel ring gear (~Ø82 mm OD, ~12 mm face width) fitted into Ø98 mm housing."
+      process_low_vol: "cnc_turn_shaper_grind"
+      process_high_vol: "forge_broach_or_skive_grind"
+    - part_id: "qdd_planet_carrier"
+      name: "Planet carrier & output flange"
+      material: "7075-T6 Aluminum / 4140 Steel hybrid"
+      qty: 1
+      mass_kg:
+        value: 0.070
+        units: "kg"
+        tag: "ASSUMED"
+        low: 0.055
+        high: 0.090
+        rationale: "Output carrier carrying 3x planet pins and Ø24 mm 6-M4 output pattern (S11)."
+      process_low_vol: "cnc_5axis_billet"
+      process_high_vol: "forge_plus_cnc_finish"
+    - part_id: "qdd_rotor_bell"
+      name: "Outrunner rotor bell / magnetic back-iron"
+      material: "1018 Low-Carbon Steel"
+      qty: 1
+      mass_kg:
+        value: 0.090
+        units: "kg"
+        tag: "ASSUMED"
+        low: 0.070
+        high: 0.115
+        rationale: "Thin-walled ferromagnetic outrunner rotor cup holding arc NdFeB magnets."
+      process_low_vol: "cnc_lathe_turn"
+      process_high_vol: "deep_draw_plus_turn"
+
+  extruded_sheet_laminations:
+    - part_id: "qdd_stator_laminations"
+      name: "Outrunner stator electrical-steel lamination stack"
+      material: "M19 / NO20 Silicon Electrical Steel (0.20-0.35 mm)"
+      qty: 1
+      mass_kg:
+        value: 0.135
+        units: "kg"
+        tag: "ASSUMED"
+        low: 0.110
+        high: 0.165
+        rationale: "Stator core inside Ø88 mm outrunner rotor (~35% of bare electromagnetic mass, cross-checked against Cuenca 1995 Table 7 L23 and Hemsen 2023 L22)."
+      process_low_vol: "laser_cut_stack"
+      process_high_vol: "progressive_stamping_stack"
+    - part_id: "qdd_copper_winding"
+      name: "Stator copper magnet-wire windings (Class H)"
+      material: "Enameled Copper Wire (AWG ~18-20)"
+      qty: 1
+      mass_kg:
+        value: 0.085
+        units: "kg"
+        tag: "ASSUMED"
+        low: 0.065
+        high: 0.110
+        rationale: "Concentrated copper windings consistent with 195 mOhm phase-to-phase resistance (S12) and ~25% of bare motor active mass."
+      process_low_vol: "manual_needle_wind"
+      process_high_vol: "automated_needle_wind"
+    - part_id: "qdd_ndfeb_magnets"
+      name: "Sintered NdFeB permanent magnet arc segments (N48SH/N52H)"
+      material: "NdFeB Sintered Magnet (High-Temp SH/H grade)"
+      qty: 1
+      mass_kg:
+        value: 0.050
+        units: "kg"
+        tag: "ASSUMED"
+        low: 0.038
+        high: 0.068
+        rationale: "High-pole-count outrunner magnet ring (~3 mm thick x ~14 mm stack x ~Ø82 mm ID, density 7.5 g/cm^3 -> ~0.050 kg)."
+      process_low_vol: "cots_custom_sintered"
+      process_high_vol: "cots_custom_sintered"
+
+  molded_additive:
+    - part_id: "qdd_insulation_potting"
+      name: "Stator slot liners, end-turn insulators, PCB potting & wire grommets"
+      material: "Nomex/PA66 + Thermal Epoxy Potting"
+      qty: 1
+      mass_kg:
+        value: 0.015
+        units: "kg"
+        tag: "ASSUMED"
+        low: 0.010
+        high: 0.025
+        rationale: "Slot insulation, connector strain relief, and thermal potting compound."
+      process_low_vol: "sla_or_cast_urethane"
+      process_high_vol: "injection_molding"
+
+  cots:
+    - part_id: "qdd_output_bearing"
+      name: "Thin-section output support bearing (crossed-roller or 6812/6813 class)"
+      material: "52100 Bearing Steel"
+      qty: 1
+      mass_kg:
+        value: 0.045
+        units: "kg"
+        tag: "ASSUMED"
+        low: 0.035
+        high: 0.065
+        rationale: "Thin-section main output bearing inside Ø98 mm housing."
+    - part_id: "qdd_planet_and_rotor_bearings"
+      name: "3x planet needle bearings + pins + 2x rotor support ball bearings"
+      material: "52100 Bearing Steel"
+      qty: 5
+      mass_kg:
+        value: 0.030
+        units: "kg"
+        tag: "ASSUMED"
+        low: 0.020
+        high: 0.045
+        rationale: "Standard miniature needle rollers and deep-groove rotor bearings."
+    - part_id: "qdd_foc_pcb_bom"
+      name: "Integrated 48 V FOC Driver PCB (12x Infineon BSC026N08NS5 MOSFETs, 3-ph gate driver, STM32 MCU, 2x 120uF 63V caps, 2x MF51B103F3950 thermistors, 14-bit magnetic encoder, CAN transceiver, XT30/JST connectors)"
+      material: "FR4 4-6L 2oz Cu PCB + Silicon ICs + Silicone/Teflon leads"
+      qty: 1
+      mass_kg:
+        value: 0.025
+        units: "kg"
+        tag: "ASSUMED"
+        low: 0.018
+        high: 0.035
+        rationale: "BOM electronics verified from S10 p. 15 (12x BSC026N08NS5, 2x 120uF 63V, 2x MF51B103F3950, XT30UPB, A1257H-4P, 16AWG/30AWG leads); total PCB+wire mass ~25 g."
+      verified_subcomponents_source: "S10 p. 15"
+    - part_id: "qdd_fasteners_seals"
+      name: "Socket head cap screws, retaining rings, shaft O-rings/seals, grease"
+      material: "12.9 Alloy Steel / NBR"
+      qty: 1
+      mass_kg:
+        value: 0.010
+        units: "kg"
+        tag: "ASSUMED"
+        low: 0.008
+        high: 0.018
+        rationale: "Assembly fasteners, seals, and planetary grease charge."
+
+  reconciled_bom_mass_kg:
+    value: 0.960
+    units: "kg"
+    tag: "DERIVED"
+    formula: "sum(all bom part masses)"
+    inputs:
+      precision_machined_kg: 0.565
+      extruded_sheet_laminations_kg: 0.270
+      molded_additive_kg: 0.015
+      cots_kg: 0.110
+    note: "Matches S12 published AK10-9 V2.0 total mass (0.960 kg) exactly."
+
+# Sibling catalog sizes for Phase 3 scaling-law verification (all SOURCED from S12)
+catalog_siblings:
+  - model: "AK70-9 V3.0 KV60"
+    source_id: "S12"
+    gear_ratio: {value: 9.0, units: "ratio", tag: "SOURCED", source_id: "S12", page_or_table: "AK Family table", exact_printed_value: "9:1"}
+    rated_torque_nm: {value: 8.5, units: "N*m", tag: "SOURCED", source_id: "S12", page_or_table: "AK Family table", exact_printed_value: "8.5"}
+    peak_torque_nm: {value: 29.2, units: "N*m", tag: "SOURCED", source_id: "S12", page_or_table: "AK Family table", exact_printed_value: "29.2"}
+    mass_kg: {value: 0.540, units: "kg", tag: "SOURCED", source_id: "S12", page_or_table: "AK Family table", exact_printed_value: "540"}
+    outer_diameter_mm: {value: 89.0, units: "mm", tag: "SOURCED", source_id: "S12", page_or_table: "AK Family table", exact_printed_value: "89*49"}
+    length_mm: {value: 49.0, units: "mm", tag: "SOURCED", source_id: "S12", page_or_table: "AK Family table", exact_printed_value: "89*49"}
+  - model: "AK80-9 V3.0 KV100"
+    source_id: "S12"
+    gear_ratio: {value: 9.0, units: "ratio", tag: "SOURCED", source_id: "S12", page_or_table: "AK Family table", exact_printed_value: "9:1"}
+    rated_torque_nm: {value: 9.0, units: "N*m", tag: "SOURCED", source_id: "S12", page_or_table: "AK Family table", exact_printed_value: "9"}
+    peak_torque_nm: {value: 22.0, units: "N*m", tag: "SOURCED", source_id: "S12", page_or_table: "AK Family table", exact_printed_value: "22"}
+    mass_kg: {value: 0.490, units: "kg", tag: "SOURCED", source_id: "S12", page_or_table: "AK Family table", exact_printed_value: "490"}
+    outer_diameter_mm: {value: 98.0, units: "mm", tag: "SOURCED", source_id: "S12", page_or_table: "AK Family table", exact_printed_value: "98*38.5"}
+    length_mm: {value: 38.5, units: "mm", tag: "SOURCED", source_id: "S12", page_or_table: "AK Family table", exact_printed_value: "98*38.5"}
+  - model: "AK10-9 V3.0 KV60"
+    source_id: "S12"
+    gear_ratio: {value: 9.0, units: "ratio", tag: "SOURCED", source_id: "S12", page_or_table: "AK Family table", exact_printed_value: "9:1"}
+    rated_torque_nm: {value: 18.0, units: "N*m", tag: "SOURCED", source_id: "S12", page_or_table: "AK Family table", exact_printed_value: "18"}
+    peak_torque_nm: {value: 53.0, units: "N*m", tag: "SOURCED", source_id: "S12", page_or_table: "AK Family table", exact_printed_value: "53"}
+    mass_kg: {value: 0.940, units: "kg", tag: "SOURCED", source_id: "S12", page_or_table: "AK Family table", exact_printed_value: "940"}
+    outer_diameter_mm: {value: 98.0, units: "mm", tag: "SOURCED", source_id: "S12", page_or_table: "AK Family table", exact_printed_value: "98*61.7"}
+    length_mm: {value: 61.7, units: "mm", tag: "SOURCED", source_id: "S12", page_or_table: "AK Family table", exact_printed_value: "98*61.7"}
+
+bom_gaps:
+  - gap: "Internal sub-part mass breakdown (housing vs. gears vs. stator/copper/magnets) is not published by CubeMars."
+    proposed_fill: "Geometrically constrained mass allocation summing strictly to the published 0.960 kg total mass, cross-checked against Cuenca (1995) PM motor active-mass fractions (L23) and 2D envelope (S11); every sub-part mass is tagged ASSUMED with +/-20-30% Monte Carlo ranges."
+  - gap: "Exact rotor moment of inertia and housing-to-ambient thermal resistance (Rth) are not published."
+    proposed_fill: "Rotor inertia derived from outrunner cylinder geometry; Rth anchored to Kollmorgen TBM2G (S04) and Gealy et al. (2019, L07) QDD measurements; both tagged ASSUMED with wide sensitivity ranges."
+  - gap: "Exact gear steel alloy grade and planet bearing part numbers are undisclosed."
+    proposed_fill: "Modeled as standard case-hardened 20MnCr5 / 4340 alloy gear steel and 52100 needle/thin-section bearings with range propagation in Phase 4/6."
+  - gap: "AK10-9 peak torque (48 Nm) is below full-size adult humanoid knee torque (~250-350 Nm)."
+    proposed_fill: "Scaled analytically in Phase 3 using geometric/electromagnetic scaling laws verified against AK70-9, AK80-9, AK10-9, and MIT U10/U12 (Chignoli et al. 2021, L02) + Zhu et al. (2025, L11)."

@@ -1,0 +1,110 @@
+# Primary Manufacturing Region Rates: United States (Phase 0 Lock)
+# Base wages anchored to US BLS OEWS (2025/2026); benefits burden to BLS ECEC; electricity to US EIA.
+
+region:
+  name: "United States"
+  code: "US"
+  currency: "USD"
+
+labor:
+  burden_multiplier:
+    value: 1.48
+    units: "multiplier"
+    tag: "DERIVED"
+    formula: "1 / (1 - benefits_share_of_total_comp)"
+    inputs:
+      benefits_share_of_total_comp: 0.325
+    note: "BLS ECEC manufacturing benefits average 32-35% of total compensation (S14); 1/(1-0.325) = 1.48x loaded labor multiplier."
+  machinist_base_usd_hr:
+    value: 26.25
+    units: "USD/hr"
+    tag: "SOURCED"
+    source_id: "S14"
+    page_or_table: "BLS OEWS SOC 51-4041 Machinists national mean/median range"
+    exact_printed_value: "$24.00-$26.25+/hr (median ~$28.24 in latest OEWS)"
+  cnc_operator_base_usd_hr:
+    value: 24.50
+    units: "USD/hr"
+    tag: "SOURCED"
+    source_id: "S14"
+    page_or_table: "BLS OEWS SOC 51-9161 CNC Tool Operators"
+    exact_printed_value: "$23.00-$24.54+/hr"
+  assembler_base_usd_hr:
+    value: 20.50
+    units: "USD/hr"
+    tag: "SOURCED"
+    source_id: "S14"
+    page_or_table: "BLS OEWS SOC 51-2022 Electrical and Electronic Equipment Assemblers"
+    exact_printed_value: "$18.00-$21.00+/hr"
+  test_technician_base_usd_hr:
+    value: 29.00
+    units: "USD/hr"
+    tag: "ASSUMED"
+    low: 24.00
+    high: 36.00
+    rationale: "Skilled mechatronics/EOL dynamometer test & metrology technician (~10% above machinist mean)."
+
+facility_and_capital:
+  hours_per_shift_year:
+    value: 1820.0
+    units: "hr/yr"
+    tag: "SOURCED"
+    source_id: "L22"
+    page_or_table: "Hemsen et al. (2023) Table 11, p. 124"
+    exact_printed_value: "1820 h"
+  max_equipment_utilization:
+    value: 0.85
+    units: "fraction"
+    tag: "ASSUMED"
+    low: 0.75
+    high: 0.90
+    rationale: "Effective uptime accounting for preventive maintenance, tool changes, and unplanned downtime."
+  shared_jobshop_utilization:
+    value: 0.70
+    units: "fraction"
+    tag: "ASSUMED"
+    low: 0.55
+    high: 0.80
+    rationale: "Effective utilization for general-purpose CNC/lathe equipment shared across jobs at low volume (V <= 1,000)."
+  imputed_interest_rate:
+    value: 0.065
+    units: "fraction/yr"
+    tag: "ASSUMED"
+    low: 0.045
+    high: 0.095
+    rationale: "US industrial WACC / cost of capital (vs 5.242% German municipal rate in Hemsen et al. 2023 L22 p. 111)."
+  electricity_usd_kwh:
+    value: 0.092
+    units: "USD/kWh"
+    tag: "SOURCED"
+    source_id: "S15"
+    page_or_table: "US EIA industrial retail electricity national average 2025-2026"
+    exact_printed_value: "8.89 to 9.52 cents/kWh"
+  floor_space_usd_m2_yr:
+    value: 320.0
+    units: "USD/m^2/yr"
+    tag: "ASSUMED"
+    low: 200.0
+    high: 450.0
+    rationale: "US precision industrial manufacturing floor space incl. HVAC/clean-zone utilities (cf. 400 EUR/m^2/yr in Hemsen et al. 2023 L22 Table 11)."
+  equipment_capex_regional_factor:
+    value: 1.00
+    units: "multiplier"
+    tag: "ASSUMED"
+    low: 0.90
+    high: 1.15
+    rationale: "Baseline US industrial capital equipment acquisition cost multiplier (1.0x reference)."
+  tooling_cost_regional_factor:
+    value: 1.00
+    units: "multiplier"
+    tag: "ASSUMED"
+    low: 0.85
+    high: 1.20
+    rationale: "Baseline US domestic die/mold/fixture fabrication multiplier."
+  cots_regional_factor:
+    value: 1.00
+    units: "multiplier"
+    tag: "ASSUMED"
+    low: 0.95
+    high: 1.05
+    rationale: "Baseline US distributor pricing (DigiKey/Mouser/Misumi US)."

@@ -1,0 +1,5 @@
+shop_id,bucket,part_id,mfg_region,eval_vol_yr,pbcm_should_cost_usd,markup_mult,predicted_price_usd,quoted_unit_usd,quoted_range_usd,signed_error_pct,quote_ref,source_id
+SHOP_CNC_HOUSING_US_Q100,precision_machined,rh_main_housing,US,100,76.99,1.61,123.93,123.68,$122.28-$136.30,0.2,"Xometry Q06-1812-1879 (USA Standard, Qty 100, 7075-T6, 0.455 kg)",S34
+SHOP_CNC_HOUSING_CN_Q100,precision_machined,rh_main_housing,CN,100,49.02,1.61,78.91,70.02,$41.83-$70.02,12.69,"Xometry Q06-1812-1879 (Global Standard, Qty 100, 7075-T6, 0.455 kg)",S34
+SHOP_SLS_ENDCAP_US_Q100,molded_additive,rh_endcap_and_insulators,US,100,30.47,1.61,49.05,23.09,$7.82-$23.09,112.44,"Xometry Q32-0609-5435 (Standard, Qty 100, SLS PA12, 25.8 g)",S33
+SHOP_PCBA_6L_CN_Q100,cots,foc_pcb_fab_passives_connectors,CN,20,20.8,1.0,20.8,16.17,$12.17-$20.17,28.63,JLCPCB 6L 2oz ENIG Bare PCB ($3.18 @ 100) + Published Standard PCBA ($0.99/bd) + Passives/Harness (~$12),S35

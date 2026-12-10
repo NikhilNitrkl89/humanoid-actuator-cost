@@ -1,0 +1,421 @@
+# Explicit Part-to-Process / Material / COTS Cost Mapping (Zero Hardcoded Mappings in src/cost_model.py)
+# Maps every normalized BOM part_id in results/normalized_actuators.json to its PBCM route_template & material
+# or its COTS line item(s) in config/cots_pricing.yaml.
+
+pbcm_model_params:
+  cycle_time_mass_exponent:
+    value: 0.35
+    units: "exponent"
+    tag: "ASSUMED"
+    low: 0.20
+    high: 0.50
+    rationale: "Sub-linear cycle-time scaling with part mass (t ~ (m/m_ref)^alpha); reflects ~linear surface/length machining growth (~m^(1/3)) plus fixed load/unload/tool-change overhead."
+  min_cycle_mass_scale:
+    value: 0.60
+    units: "multiplier"
+    tag: "ASSUMED"
+    low: 0.45
+    high: 0.75
+    rationale: "Lower floor on cycle-time mass scaling for small parts due to fixed clamp/probe/tool-change overhead."
+  max_cycle_mass_scale:
+    value: 1.80
+    units: "multiplier"
+    tag: "ASSUMED"
+    low: 1.40
+    high: 2.20
+    rationale: "Upper bound on cycle-time mass scaling for large housings or multi-gear blanks."
+  eol_reject_bom_loss_fraction:
+    value: 0.35
+    units: "fraction"
+    tag: "ASSUMED"
+    low: 0.15
+    high: 0.60
+    rationale: "Fraction of assembled actuator BOM cost irrecoverably lost per EOL-rejected unit after teardown/salvage of reusable sub-assemblies; full assembly/test conversion is re-run."
+
+topologies:
+  rotary_harmonic:
+    brake_cots_key: "holding_brake_light_3nm"
+    parts:
+      # Bucket 1: precision_machined
+      rh_flexspline:
+        kind: "custom"
+        route_template: "strain_wave_flexspline"
+        material: "steel_4340_sncm439"
+        ref_mass_kg: 0.285
+        subpart_count: 1
+      rh_circular_spline:
+        kind: "custom"
+        route_template: "strain_wave_circular_spline"
+        material: "steel_4140_20mncr5"
+        ref_mass_kg: 0.384
+        subpart_count: 1
+      rh_wave_generator_plug:
+        kind: "custom"
+        route_template: "strain_wave_wg_cam"
+        material: "steel_52100_bearing"
+        ref_mass_kg: 0.167
+        subpart_count: 1
+      rh_main_housing:
+        kind: "custom"
+        route_template: "al_structural_complex"
+        material: "aluminum_7075_t6"
+        ref_mass_kg: 0.462
+        subpart_count: 1
+      rh_output_flange:
+        kind: "custom"
+        route_template: "al_structural_complex"
+        material: "aluminum_7075_t6"
+        ref_mass_kg: 0.462
+        subpart_count: 1
+      rh_hollow_rotor_shaft:
+        kind: "custom"
+        route_template: "steel_shaft_or_rotor_bell"
+        material: "steel_4140_20mncr5"
+        ref_mass_kg: 0.150
+        subpart_count: 1
+      # Bucket 2: extruded_sheet_laminations
+      rh_stator_laminations:
+        kind: "custom"
+        route_template: "stator_laminations"
+        material: "electrical_steel_no20"
+        ref_mass_kg: 0.353
+        subpart_count: 1
+      rh_copper_winding:
+        kind: "custom"
+        route_template: "copper_stator_winding"
+        material: "copper_magnet_wire"
+        ref_mass_kg: 0.189
+        subpart_count: 1
+      rh_rotor_back_iron:
+        kind: "custom"
+        route_template: "steel_shaft_or_rotor_bell"
+        material: "steel_1018_backiron"
+        ref_mass_kg: 0.158
+        subpart_count: 1
+      rh_ndfeb_magnets:
+        kind: "custom"
+        route_template: "finished_magnet_segments"
+        material: "ndfeb_sintered_sh"
+        ref_mass_kg: 0.086
+        subpart_count: 1
+      # Bucket 3: molded_additive
+      rh_endcap_and_insulators:
+        kind: "custom"
+        route_template: "polymer_cap_and_guides"
+        material: "polymer_pa66_gf30"
+        ref_mass_kg: 0.035
+        subpart_count: 1
+      # Bucket 4: cots
+      rh_wg_elliptical_bearing:
+        kind: "cots"
+        items:
+          - {cots_key: "bearing_wg_elliptical", qty_mult: 1.0}
+      rh_output_crossed_roller_bearing:
+        kind: "cots"
+        items:
+          - {cots_key: "bearing_crossed_roller_output", qty_mult: 1.0}
+      rh_rotor_support_bearings:
+        kind: "cots"
+        items:
+          - {cots_key: "bearing_thin_section_pair", qty_mult: 1.0}
+      rh_dual_encoders:
+        kind: "cots"
+        items:
+          - {cots_key: "encoder_motor_14bit_magnetic", qty_mult: 1.0}
+          - {cots_key: "encoder_output_19bit_offaxis", qty_mult: 1.0}
+      rh_foc_pcb_bom:
+        kind: "cots"
+        items:
+          - {cots_key: "foc_mosfets_12x", qty_mult: 1.0}
+          - {cots_key: "foc_gate_driver_and_mcu", qty_mult: 1.0}
+          - {cots_key: "foc_pcb_fab_passives_connectors", qty_mult: 1.0}
+      rh_fasteners_seals_grease:
+        kind: "cots"
+        items:
+          - {cots_key: "fasteners_seals_grease_kit", qty_mult: 1.0}
+
+  linear_ballscrew:
+    brake_cots_key: "holding_brake_light_3nm"
+    parts:
+      # Bucket 1: precision_machined
+      lin_ball_screw_shaft:
+        kind: "custom"
+        route_template: "ball_screw_shaft"
+        material: "steel_52100_bearing"
+        ref_mass_kg: 0.470
+        subpart_count: 1
+      lin_ball_screw_nut_body:
+        kind: "custom"
+        route_template: "ball_screw_nut"
+        material: "steel_4140_20mncr5"
+        ref_mass_kg: 0.609
+        subpart_count: 1
+      lin_cylinder_housing:
+        kind: "custom"
+        route_template: "al_structural_complex"
+        material: "aluminum_7075_t6"
+        ref_mass_kg: 0.462
+        subpart_count: 1
+      lin_pushrod_tube:
+        kind: "custom"
+        route_template: "al_simple_cover_tube"
+        material: "aluminum_7075_t6"
+        ref_mass_kg: 0.200
+        subpart_count: 1
+      lin_linkage_clevises_and_pins:
+        kind: "custom"
+        route_template: "al_structural_complex"
+        material: "aluminum_7075_t6"
+        ref_mass_kg: 0.462
+        subpart_count: 1
+      # Bucket 2: extruded_sheet_laminations
+      lin_stator_laminations:
+        kind: "custom"
+        route_template: "stator_laminations"
+        material: "electrical_steel_no20"
+        ref_mass_kg: 0.353
+        subpart_count: 1
+      lin_copper_winding:
+        kind: "custom"
+        route_template: "copper_stator_winding"
+        material: "copper_magnet_wire"
+        ref_mass_kg: 0.189
+        subpart_count: 1
+      lin_rotor_back_iron:
+        kind: "custom"
+        route_template: "steel_shaft_or_rotor_bell"
+        material: "steel_1018_backiron"
+        ref_mass_kg: 0.158
+        subpart_count: 1
+      lin_ndfeb_magnets:
+        kind: "custom"
+        route_template: "finished_magnet_segments"
+        material: "ndfeb_sintered_sh"
+        ref_mass_kg: 0.086
+        subpart_count: 1
+      # Bucket 3: molded_additive
+      lin_wipers_endcap_guides:
+        kind: "custom"
+        route_template: "polymer_cap_and_guides"
+        material: "polymer_pa66_gf30"
+        ref_mass_kg: 0.045
+        subpart_count: 1
+      # Bucket 4: cots
+      lin_precision_balls_return_pipe:
+        kind: "cots"
+        items:
+          - {cots_key: "precision_steel_balls_and_return", qty_mult: 1.0}
+      lin_thrust_bearings_pair:
+        kind: "cots"
+        items:
+          - {cots_key: "bearing_angular_contact_thrust_pair", qty_mult: 1.0}
+      lin_linkage_rod_end_bearings:
+        kind: "cots"
+        items:
+          - {cots_key: "bearing_spherical_rod_ends_pair", qty_mult: 1.0}
+      lin_dual_encoders:
+        kind: "cots"
+        items:
+          - {cots_key: "encoder_motor_14bit_magnetic", qty_mult: 1.0}
+          - {cots_key: "encoder_output_19bit_offaxis", qty_mult: 1.0}
+      lin_foc_pcb_bom:
+        kind: "cots"
+        items:
+          - {cots_key: "foc_mosfets_12x", qty_mult: 1.0}
+          - {cots_key: "foc_gate_driver_and_mcu", qty_mult: 1.0}
+          - {cots_key: "foc_pcb_fab_passives_connectors", qty_mult: 1.0}
+      lin_fasteners_locknut_seals:
+        kind: "cots"
+        items:
+          - {cots_key: "fasteners_seals_grease_kit", qty_mult: 1.0}
+
+  linear_roller_screw:
+    brake_cots_key: "holding_brake_light_3nm"
+    parts:
+      # Bucket 1: precision_machined
+      prs_screw_shaft:
+        kind: "custom"
+        route_template: "prs_screw_shaft"
+        material: "steel_52100_bearing"
+        ref_mass_kg: 0.378
+        subpart_count: 1
+      prs_nut_and_rollers:
+        kind: "custom"
+        route_template: "prs_nut_and_rollers"
+        material: "steel_52100_bearing"
+        ref_mass_kg: 0.395
+        subpart_count: 1
+      lin_cylinder_housing:
+        kind: "custom"
+        route_template: "al_structural_complex"
+        material: "aluminum_7075_t6"
+        ref_mass_kg: 0.462
+        subpart_count: 1
+      lin_pushrod_tube:
+        kind: "custom"
+        route_template: "al_simple_cover_tube"
+        material: "aluminum_7075_t6"
+        ref_mass_kg: 0.200
+        subpart_count: 1
+      lin_linkage_clevises_and_pins:
+        kind: "custom"
+        route_template: "al_structural_complex"
+        material: "aluminum_7075_t6"
+        ref_mass_kg: 0.462
+        subpart_count: 1
+      # Bucket 2: extruded_sheet_laminations
+      lin_stator_laminations:
+        kind: "custom"
+        route_template: "stator_laminations"
+        material: "electrical_steel_no20"
+        ref_mass_kg: 0.353
+        subpart_count: 1
+      lin_copper_winding:
+        kind: "custom"
+        route_template: "copper_stator_winding"
+        material: "copper_magnet_wire"
+        ref_mass_kg: 0.189
+        subpart_count: 1
+      lin_rotor_back_iron:
+        kind: "custom"
+        route_template: "steel_shaft_or_rotor_bell"
+        material: "steel_1018_backiron"
+        ref_mass_kg: 0.158
+        subpart_count: 1
+      lin_ndfeb_magnets:
+        kind: "custom"
+        route_template: "finished_magnet_segments"
+        material: "ndfeb_sintered_sh"
+        ref_mass_kg: 0.086
+        subpart_count: 1
+      # Bucket 3: molded_additive
+      lin_wipers_endcap_guides:
+        kind: "custom"
+        route_template: "polymer_cap_and_guides"
+        material: "polymer_pa66_gf30"
+        ref_mass_kg: 0.045
+        subpart_count: 1
+      # Bucket 4: cots
+      prs_retainer_cages:
+        kind: "cots"
+        items:
+          - {cots_key: "prs_retainer_cages_hardware", qty_mult: 1.0}
+      lin_thrust_bearings_pair:
+        kind: "cots"
+        items:
+          - {cots_key: "bearing_angular_contact_thrust_pair", qty_mult: 1.0}
+      lin_linkage_rod_end_bearings:
+        kind: "cots"
+        items:
+          - {cots_key: "bearing_spherical_rod_ends_pair", qty_mult: 1.0}
+      lin_dual_encoders:
+        kind: "cots"
+        items:
+          - {cots_key: "encoder_motor_14bit_magnetic", qty_mult: 1.0}
+          - {cots_key: "encoder_output_19bit_offaxis", qty_mult: 1.0}
+      lin_foc_pcb_bom:
+        kind: "cots"
+        items:
+          - {cots_key: "foc_mosfets_12x", qty_mult: 1.0}
+          - {cots_key: "foc_gate_driver_and_mcu", qty_mult: 1.0}
+          - {cots_key: "foc_pcb_fab_passives_connectors", qty_mult: 1.0}
+      lin_fasteners_locknut_seals:
+        kind: "cots"
+        items:
+          - {cots_key: "fasteners_seals_grease_kit", qty_mult: 1.0}
+
+  qdd_planetary:
+    brake_cots_key: "holding_brake_heavy_10nm"
+    parts:
+      # Bucket 1: precision_machined
+      qdd_housing_shell:
+        kind: "custom"
+        route_template: "al_structural_complex"
+        material: "aluminum_7075_t6"
+        ref_mass_kg: 0.462
+        subpart_count: 1
+      qdd_rear_cover:
+        kind: "custom"
+        route_template: "al_simple_cover_tube"
+        material: "aluminum_6061_t6"
+        ref_mass_kg: 0.200
+        subpart_count: 1
+      qdd_sun_gear:
+        kind: "custom"
+        route_template: "planetary_qdd_gear"
+        material: "steel_4340_sncm439"
+        ref_mass_kg: 0.150
+        subpart_count: 1
+      qdd_planet_gears:
+        kind: "custom"
+        route_template: "planetary_qdd_gear"
+        material: "steel_4340_sncm439"
+        ref_mass_kg: 0.150
+        subpart_count: 3
+      qdd_ring_gear:
+        kind: "custom"
+        route_template: "planetary_qdd_gear"
+        material: "steel_4140_20mncr5"
+        ref_mass_kg: 0.150
+        subpart_count: 1
+      qdd_planet_carrier:
+        kind: "custom"
+        route_template: "al_structural_complex"
+        material: "aluminum_7075_t6"
+        ref_mass_kg: 0.462
+        subpart_count: 1
+      qdd_rotor_bell:
+        kind: "custom"
+        route_template: "steel_shaft_or_rotor_bell"
+        material: "steel_1018_backiron"
+        ref_mass_kg: 0.158
+        subpart_count: 1
+      # Bucket 2: extruded_sheet_laminations
+      qdd_stator_laminations:
+        kind: "custom"
+        route_template: "stator_laminations"
+        material: "electrical_steel_no20"
+        ref_mass_kg: 0.353
+        subpart_count: 1
+      qdd_copper_winding:
+        kind: "custom"
+        route_template: "copper_stator_winding"
+        material: "copper_magnet_wire"
+        ref_mass_kg: 0.189
+        subpart_count: 1
+      qdd_ndfeb_magnets:
+        kind: "custom"
+        route_template: "finished_magnet_segments"
+        material: "ndfeb_sintered_sh"
+        ref_mass_kg: 0.086
+        subpart_count: 1
+      # Bucket 3: molded_additive
+      qdd_insulation_potting:
+        kind: "custom"
+        route_template: "polymer_cap_and_guides"
+        material: "polymer_pa66_gf30"
+        ref_mass_kg: 0.035
+        subpart_count: 1
+      # Bucket 4: cots
+      qdd_output_bearing:
+        kind: "cots"
+        items:
+          - {cots_key: "bearing_qdd_output_large", qty_mult: 1.0}
+      qdd_planet_and_rotor_bearings:
+        kind: "cots"
+        items:
+          - {cots_key: "bearing_qdd_planets_and_rotor", qty_mult: 1.0}
+      qdd_foc_pcb_bom:
+        kind: "cots"
+        # Inverter MOSFET/PCB quantities are scaled by the required peak phase current (identical rule for all
+        # topologies, cost_design.inverter_current_a_rms); dual absolute encoder parity with Rotary & Linear.
+        items:
+          - {cots_key: "foc_mosfets_12x", qty_mult: 1.0}  # current scaling now applied uniformly via cost_design.inverter_current_a_rms
+          - {cots_key: "foc_gate_driver_and_mcu", qty_mult: 1.0}
+          - {cots_key: "foc_pcb_fab_passives_connectors", qty_mult: 1.0}
+          - {cots_key: "encoder_motor_14bit_magnetic", qty_mult: 1.0}
+          - {cots_key: "encoder_output_19bit_offaxis", qty_mult: 1.0}
+      qdd_fasteners_seals:
+        kind: "cots"
+        items:
+          - {cots_key: "fasteners_seals_grease_kit", qty_mult: 1.0}

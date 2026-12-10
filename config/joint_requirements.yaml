@@ -1,0 +1,94 @@
+# Common Adult Humanoid Knee-Pitch Joint Requirement for Phase 3 Normalization
+# Locked with user approval on 2026-12-09 (Phase 2 Gate).
+
+joint_requirement:
+  joint_name: "Adult Humanoid Knee Pitch (Sagittal Flexion/Extension)"
+  reference_humanoid_class: "Full-size adult humanoid (~1.70-1.75 m, ~70-75 kg; e.g., Semasinghe et al. 2025 L03, Qiao et al. 2026 L17)"
+
+  peak_torque_nm:
+    value: 250.0
+    units: "N*m"
+    tag: "ASSUMED"
+    low: 200.0
+    high: 350.0
+    rationale: "Repeated dynamic knee peak torque for walking, squatting, stair climbing, and moderate running in a 70-75 kg adult humanoid (Phase 2 gate locked)."
+
+  momentary_impact_torque_nm:
+    value: 350.0
+    units: "N*m"
+    tag: "ASSUMED"
+    low: 300.0
+    high: 450.0
+    rationale: "Emergency/landing impact torque check (brackets Section 6 unverified 353 Nm starting point)."
+
+  continuous_torque_nm:
+    value: 90.0
+    units: "N*m"
+    tag: "ASSUMED"
+    low: 70.0
+    high: 120.0
+    rationale: "Sustained knee crouch/load-holding continuous thermal torque at steady-state winding rise <= 100 C above 25 C ambient (continuous/peak ratio = 0.36)."
+
+  max_angular_velocity_rad_s:
+    value: 12.0
+    units: "rad/s"
+    tag: "ASSUMED"
+    low: 8.0
+    high: 15.0
+    rationale: "Peak knee swing / dynamic extension angular speed (~115 rpm) for brisk walking and light running."
+
+  rated_angular_velocity_rad_s:
+    value: 6.0
+    units: "rad/s"
+    tag: "ASSUMED"
+    low: 4.0
+    high: 8.0
+    rationale: "Continuous-duty operating angular velocity under rated load."
+
+  range_of_motion_deg:
+    value: 130.0
+    units: "deg"
+    tag: "ASSUMED"
+    low: 120.0
+    high: 140.0
+    rationale: "Anthropomorphic knee flexion ROM from 0 deg (straight leg) to 130 deg (deep squat)."
+
+  active_full_torque_rom_deg:
+    min_deg: 10.0
+    max_deg: 120.0
+    units: "deg"
+    tag: "ASSUMED"
+    low: 100.0
+    high: 130.0
+    rationale: "Active load-bearing flexion window over which the linear linkage must maintain full peak & continuous torque without kinematic singularity."
+
+  thermal_constraints:
+    ambient_temp_c:
+      value: 25.0
+      units: "C"
+      tag: "SOURCED"
+      source_id: "S04"
+      page_or_table: "p. 34 (Kollmorgen standard ambient rating condition)"
+      exact_printed_value: "25 C ambient"
+    max_winding_temp_rise_c:
+      value: 100.0
+      units: "C"
+      tag: "ASSUMED"
+      low: 80.0
+      high: 130.0
+      rationale: "Common continuous-duty thermal ceiling (Tw = 125 C at 25 C ambient; conservative vs 130 C rise / 155 C Class F/H max in S04 p. 34 so all three topologies share an identical thermal margin)."
+    copper_temp_coeff_per_c:
+      value: 0.00393
+      units: "1/C"
+      tag: "ASSUMED"
+      low: 0.00390
+      high: 0.00395
+      rationale: "Standard copper electrical resistivity temperature coefficient alpha_Cu at 20-25 C (IEC 60028)."
+
+  bus_voltage_v:
+    value: 48.0
+    units: "V"
+    tag: "SOURCED"
+    source_id: "S04"
+    page_or_table: "p. 34 (TBM2G 48 Vdc) & S12 (AK10-9 48 V)"
+    exact_printed_value: "48 Vdc"

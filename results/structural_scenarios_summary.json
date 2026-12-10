@@ -1,0 +1,827 @@
+{
+  "baseline": {
+    "joint_bearing": "equal_crb",
+    "qdd_output": "large_crb",
+    "brake": "required",
+    "cots_basis": "cumulative",
+    "requirement": "baseline"
+  },
+  "factors": {
+    "joint_bearing": [
+      "equal_crb",
+      "thin_section",
+      "pivot_excluded"
+    ],
+    "qdd_output": [
+      "large_crb",
+      "compact_crb"
+    ],
+    "brake": [
+      "required",
+      "excluded"
+    ],
+    "cots_basis": [
+      "cumulative",
+      "annual"
+    ],
+    "requirement": [
+      "baseline",
+      "peak_350",
+      "speed_15",
+      "speed_8",
+      "cont_ratio_0.5"
+    ]
+  },
+  "requirement_variant_designs": {
+    "baseline": {
+      "RH": {
+        "ratio": 50,
+        "lubrication": "oil"
+      },
+      "BS": {
+        "lead_mm": 10.0,
+        "crank_radius_m": 0.068,
+        "screw_diameter_mm": 20.96
+      },
+      "QDD": {
+        "ratio": 10.0,
+        "gear_capacity_rule": true
+      }
+    },
+    "peak_350": {
+      "RH": {
+        "ratio": 50,
+        "lubrication": "oil"
+      },
+      "BS": {
+        "lead_mm": 10.0,
+        "crank_radius_m": 0.068,
+        "screw_diameter_mm": 24.81
+      },
+      "QDD": {
+        "ratio": 10.0,
+        "gear_capacity_rule": true
+      }
+    },
+    "speed_15": {
+      "RH": null,
+      "BS": {
+        "lead_mm": 16.0,
+        "crank_radius_m": 0.086,
+        "screw_diameter_mm": 17.97
+      },
+      "QDD": {
+        "ratio": 10.0,
+        "gear_capacity_rule": true
+      }
+    },
+    "speed_8": {
+      "RH": {
+        "ratio": 80,
+        "lubrication": "oil"
+      },
+      "BS": {
+        "lead_mm": 10.0,
+        "crank_radius_m": 0.086,
+        "screw_diameter_mm": 19.44
+      },
+      "QDD": {
+        "ratio": 10.0,
+        "gear_capacity_rule": true
+      }
+    },
+    "cont_ratio_0.5": {
+      "RH": {
+        "ratio": 50,
+        "lubrication": "oil"
+      },
+      "BS": {
+        "lead_mm": 10.0,
+        "crank_radius_m": 0.068,
+        "screw_diameter_mm": 24.71
+      },
+      "QDD": {
+        "ratio": 10.0,
+        "gear_capacity_rule": true
+      }
+    }
+  },
+  "tree_summary": {
+    "winner_share_pct": {
+      "100": {
+        "RH": 0.0,
+        "BS": 100.0,
+        "QDD": 0.0
+      },
+      "1000": {
+        "RH": 9.0,
+        "BS": 69.0,
+        "QDD": 22.0
+      },
+      "10000": {
+        "RH": 21.0,
+        "BS": 40.0,
+        "QDD": 39.0
+      },
+      "100000": {
+        "RH": 10.0,
+        "BS": 29.0,
+        "QDD": 61.0
+      },
+      "1000000": {
+        "RH": 14.0,
+        "BS": 28.0,
+        "QDD": 58.0
+      }
+    },
+    "single_factor_flips": [
+      {
+        "factor": "requirement",
+        "level": "peak_350",
+        "annual_volume": 100,
+        "baseline_ranking": "BS < RH < QDD",
+        "ranking": "BS < RH < QDD",
+        "winner_changes": false,
+        "ranking_changes": false
+      },
+      {
+        "factor": "requirement",
+        "level": "peak_350",
+        "annual_volume": 1000,
+        "baseline_ranking": "BS < RH < QDD",
+        "ranking": "BS < RH < QDD",
+        "winner_changes": false,
+        "ranking_changes": false
+      },
+      {
+        "factor": "requirement",
+        "level": "peak_350",
+        "annual_volume": 10000,
+        "baseline_ranking": "RH < QDD < BS",
+        "ranking": "RH < QDD < BS",
+        "winner_changes": false,
+        "ranking_changes": false
+      },
+      {
+        "factor": "requirement",
+        "level": "peak_350",
+        "annual_volume": 100000,
+        "baseline_ranking": "QDD < RH < BS",
+        "ranking": "RH < QDD < BS",
+        "winner_changes": true,
+        "ranking_changes": true
+      },
+      {
+        "factor": "requirement",
+        "level": "peak_350",
+        "annual_volume": 1000000,
+        "baseline_ranking": "RH < QDD < BS",
+        "ranking": "RH < QDD < BS",
+        "winner_changes": false,
+        "ranking_changes": false
+      },
+      {
+        "factor": "requirement",
+        "level": "speed_15",
+        "annual_volume": 100,
+        "baseline_ranking": "BS < RH < QDD",
+        "ranking": "BS < QDD",
+        "winner_changes": false,
+        "ranking_changes": true
+      },
+      {
+        "factor": "requirement",
+        "level": "speed_15",
+        "annual_volume": 1000,
+        "baseline_ranking": "BS < RH < QDD",
+        "ranking": "BS < QDD",
+        "winner_changes": false,
+        "ranking_changes": true
+      },
+      {
+        "factor": "requirement",
+        "level": "speed_15",
+        "annual_volume": 10000,
+        "baseline_ranking": "RH < QDD < BS",
+        "ranking": "QDD < BS",
+        "winner_changes": true,
+        "ranking_changes": true
+      },
+      {
+        "factor": "requirement",
+        "level": "speed_15",
+        "annual_volume": 100000,
+        "baseline_ranking": "QDD < RH < BS",
+        "ranking": "QDD < BS",
+        "winner_changes": false,
+        "ranking_changes": true
+      },
+      {
+        "factor": "requirement",
+        "level": "speed_15",
+        "annual_volume": 1000000,
+        "baseline_ranking": "RH < QDD < BS",
+        "ranking": "QDD < BS",
+        "winner_changes": true,
+        "ranking_changes": true
+      },
+      {
+        "factor": "requirement",
+        "level": "speed_8",
+        "annual_volume": 100,
+        "baseline_ranking": "BS < RH < QDD",
+        "ranking": "BS < RH < QDD",
+        "winner_changes": false,
+        "ranking_changes": false
+      },
+      {
+        "factor": "requirement",
+        "level": "speed_8",
+        "annual_volume": 1000,
+        "baseline_ranking": "BS < RH < QDD",
+        "ranking": "BS < RH < QDD",
+        "winner_changes": false,
+        "ranking_changes": false
+      },
+      {
+        "factor": "requirement",
+        "level": "speed_8",
+        "annual_volume": 10000,
+        "baseline_ranking": "RH < QDD < BS",
+        "ranking": "RH < BS < QDD",
+        "winner_changes": false,
+        "ranking_changes": true
+      },
+      {
+        "factor": "requirement",
+        "level": "speed_8",
+        "annual_volume": 100000,
+        "baseline_ranking": "QDD < RH < BS",
+        "ranking": "RH < QDD < BS",
+        "winner_changes": true,
+        "ranking_changes": true
+      },
+      {
+        "factor": "requirement",
+        "level": "speed_8",
+        "annual_volume": 1000000,
+        "baseline_ranking": "RH < QDD < BS",
+        "ranking": "RH < QDD < BS",
+        "winner_changes": false,
+        "ranking_changes": false
+      },
+      {
+        "factor": "requirement",
+        "level": "cont_ratio_0.5",
+        "annual_volume": 100,
+        "baseline_ranking": "BS < RH < QDD",
+        "ranking": "BS < RH < QDD",
+        "winner_changes": false,
+        "ranking_changes": false
+      },
+      {
+        "factor": "requirement",
+        "level": "cont_ratio_0.5",
+        "annual_volume": 1000,
+        "baseline_ranking": "BS < RH < QDD",
+        "ranking": "BS < RH < QDD",
+        "winner_changes": false,
+        "ranking_changes": false
+      },
+      {
+        "factor": "requirement",
+        "level": "cont_ratio_0.5",
+        "annual_volume": 10000,
+        "baseline_ranking": "RH < QDD < BS",
+        "ranking": "RH < QDD < BS",
+        "winner_changes": false,
+        "ranking_changes": false
+      },
+      {
+        "factor": "requirement",
+        "level": "cont_ratio_0.5",
+        "annual_volume": 100000,
+        "baseline_ranking": "QDD < RH < BS",
+        "ranking": "RH < QDD < BS",
+        "winner_changes": true,
+        "ranking_changes": true
+      },
+      {
+        "factor": "requirement",
+        "level": "cont_ratio_0.5",
+        "annual_volume": 1000000,
+        "baseline_ranking": "RH < QDD < BS",
+        "ranking": "RH < QDD < BS",
+        "winner_changes": false,
+        "ranking_changes": false
+      },
+      {
+        "factor": "cots_basis",
+        "level": "annual",
+        "annual_volume": 100,
+        "baseline_ranking": "BS < RH < QDD",
+        "ranking": "BS < RH < QDD",
+        "winner_changes": false,
+        "ranking_changes": false
+      },
+      {
+        "factor": "cots_basis",
+        "level": "annual",
+        "annual_volume": 1000,
+        "baseline_ranking": "BS < RH < QDD",
+        "ranking": "BS < RH < QDD",
+        "winner_changes": false,
+        "ranking_changes": false
+      },
+      {
+        "factor": "cots_basis",
+        "level": "annual",
+        "annual_volume": 10000,
+        "baseline_ranking": "RH < QDD < BS",
+        "ranking": "RH < QDD < BS",
+        "winner_changes": false,
+        "ranking_changes": false
+      },
+      {
+        "factor": "cots_basis",
+        "level": "annual",
+        "annual_volume": 100000,
+        "baseline_ranking": "QDD < RH < BS",
+        "ranking": "QDD < RH < BS",
+        "winner_changes": false,
+        "ranking_changes": false
+      },
+      {
+        "factor": "cots_basis",
+        "level": "annual",
+        "annual_volume": 1000000,
+        "baseline_ranking": "RH < QDD < BS",
+        "ranking": "RH < QDD < BS",
+        "winner_changes": false,
+        "ranking_changes": false
+      },
+      {
+        "factor": "brake",
+        "level": "excluded",
+        "annual_volume": 100,
+        "baseline_ranking": "BS < RH < QDD",
+        "ranking": "BS < QDD < RH",
+        "winner_changes": false,
+        "ranking_changes": true
+      },
+      {
+        "factor": "brake",
+        "level": "excluded",
+        "annual_volume": 1000,
+        "baseline_ranking": "BS < RH < QDD",
+        "ranking": "BS < QDD < RH",
+        "winner_changes": false,
+        "ranking_changes": true
+      },
+      {
+        "factor": "brake",
+        "level": "excluded",
+        "annual_volume": 10000,
+        "baseline_ranking": "RH < QDD < BS",
+        "ranking": "QDD < RH < BS",
+        "winner_changes": true,
+        "ranking_changes": true
+      },
+      {
+        "factor": "brake",
+        "level": "excluded",
+        "annual_volume": 100000,
+        "baseline_ranking": "QDD < RH < BS",
+        "ranking": "QDD < RH < BS",
+        "winner_changes": false,
+        "ranking_changes": false
+      },
+      {
+        "factor": "brake",
+        "level": "excluded",
+        "annual_volume": 1000000,
+        "baseline_ranking": "RH < QDD < BS",
+        "ranking": "QDD < RH < BS",
+        "winner_changes": true,
+        "ranking_changes": true
+      },
+      {
+        "factor": "qdd_output",
+        "level": "compact_crb",
+        "annual_volume": 100,
+        "baseline_ranking": "BS < RH < QDD",
+        "ranking": "BS < RH < QDD",
+        "winner_changes": false,
+        "ranking_changes": false
+      },
+      {
+        "factor": "qdd_output",
+        "level": "compact_crb",
+        "annual_volume": 1000,
+        "baseline_ranking": "BS < RH < QDD",
+        "ranking": "BS < QDD < RH",
+        "winner_changes": false,
+        "ranking_changes": true
+      },
+      {
+        "factor": "qdd_output",
+        "level": "compact_crb",
+        "annual_volume": 10000,
+        "baseline_ranking": "RH < QDD < BS",
+        "ranking": "QDD < RH < BS",
+        "winner_changes": true,
+        "ranking_changes": true
+      },
+      {
+        "factor": "qdd_output",
+        "level": "compact_crb",
+        "annual_volume": 100000,
+        "baseline_ranking": "QDD < RH < BS",
+        "ranking": "QDD < RH < BS",
+        "winner_changes": false,
+        "ranking_changes": false
+      },
+      {
+        "factor": "qdd_output",
+        "level": "compact_crb",
+        "annual_volume": 1000000,
+        "baseline_ranking": "RH < QDD < BS",
+        "ranking": "QDD < RH < BS",
+        "winner_changes": true,
+        "ranking_changes": true
+      },
+      {
+        "factor": "joint_bearing",
+        "level": "thin_section",
+        "annual_volume": 100,
+        "baseline_ranking": "BS < RH < QDD",
+        "ranking": "BS < RH < QDD",
+        "winner_changes": false,
+        "ranking_changes": false
+      },
+      {
+        "factor": "joint_bearing",
+        "level": "thin_section",
+        "annual_volume": 1000,
+        "baseline_ranking": "BS < RH < QDD",
+        "ranking": "BS < QDD < RH",
+        "winner_changes": false,
+        "ranking_changes": true
+      },
+      {
+        "factor": "joint_bearing",
+        "level": "thin_section",
+        "annual_volume": 10000,
+        "baseline_ranking": "RH < QDD < BS",
+        "ranking": "QDD < RH < BS",
+        "winner_changes": true,
+        "ranking_changes": true
+      },
+      {
+        "factor": "joint_bearing",
+        "level": "thin_section",
+        "annual_volume": 100000,
+        "baseline_ranking": "QDD < RH < BS",
+        "ranking": "QDD < RH < BS",
+        "winner_changes": false,
+        "ranking_changes": false
+      },
+      {
+        "factor": "joint_bearing",
+        "level": "thin_section",
+        "annual_volume": 1000000,
+        "baseline_ranking": "RH < QDD < BS",
+        "ranking": "QDD < RH < BS",
+        "winner_changes": true,
+        "ranking_changes": true
+      },
+      {
+        "factor": "joint_bearing",
+        "level": "pivot_excluded",
+        "annual_volume": 100,
+        "baseline_ranking": "BS < RH < QDD",
+        "ranking": "BS < RH < QDD",
+        "winner_changes": false,
+        "ranking_changes": false
+      },
+      {
+        "factor": "joint_bearing",
+        "level": "pivot_excluded",
+        "annual_volume": 1000,
+        "baseline_ranking": "BS < RH < QDD",
+        "ranking": "BS < RH < QDD",
+        "winner_changes": false,
+        "ranking_changes": false
+      },
+      {
+        "factor": "joint_bearing",
+        "level": "pivot_excluded",
+        "annual_volume": 10000,
+        "baseline_ranking": "RH < QDD < BS",
+        "ranking": "BS < RH < QDD",
+        "winner_changes": true,
+        "ranking_changes": true
+      },
+      {
+        "factor": "joint_bearing",
+        "level": "pivot_excluded",
+        "annual_volume": 100000,
+        "baseline_ranking": "QDD < RH < BS",
+        "ranking": "BS < QDD < RH",
+        "winner_changes": true,
+        "ranking_changes": true
+      },
+      {
+        "factor": "joint_bearing",
+        "level": "pivot_excluded",
+        "annual_volume": 1000000,
+        "baseline_ranking": "RH < QDD < BS",
+        "ranking": "BS < RH < QDD",
+        "winner_changes": true,
+        "ranking_changes": true
+      }
+    ],
+    "n_combinations": 100
+  },
+  "volume_crossovers": [
+    {
+      "pair": "RH vs BS",
+      "crossover_volume_yr": 1543.0,
+      "cheaper_below": "BS",
+      "cheaper_above": "RH"
+    },
+    {
+      "pair": "RH vs BS",
+      "crossover_volume_yr": 1721.0,
+      "cheaper_below": "RH",
+      "cheaper_above": "BS"
+    },
+    {
+      "pair": "RH vs BS",
+      "crossover_volume_yr": 3094.0,
+      "cheaper_below": "BS",
+      "cheaper_above": "RH"
+    },
+    {
+      "pair": "RH vs QDD",
+      "crossover_volume_yr": 1278.0,
+      "cheaper_below": "RH",
+      "cheaper_above": "QDD"
+    },
+    {
+      "pair": "RH vs QDD",
+      "crossover_volume_yr": 3162.0,
+      "cheaper_below": "QDD",
+      "cheaper_above": "RH"
+    },
+    {
+      "pair": "RH vs QDD",
+      "crossover_volume_yr": 3450.0,
+      "cheaper_below": "RH",
+      "cheaper_above": "QDD"
+    },
+    {
+      "pair": "RH vs QDD",
+      "crossover_volume_yr": 5037.0,
+      "cheaper_below": "QDD",
+      "cheaper_above": "RH"
+    },
+    {
+      "pair": "RH vs QDD",
+      "crossover_volume_yr": 20327.0,
+      "cheaper_below": "RH",
+      "cheaper_above": "QDD"
+    },
+    {
+      "pair": "RH vs QDD",
+      "crossover_volume_yr": 31623.0,
+      "cheaper_below": "QDD",
+      "cheaper_above": "RH"
+    },
+    {
+      "pair": "RH vs QDD",
+      "crossover_volume_yr": 32044.0,
+      "cheaper_below": "RH",
+      "cheaper_above": "QDD"
+    },
+    {
+      "pair": "RH vs QDD",
+      "crossover_volume_yr": 47394.0,
+      "cheaper_below": "QDD",
+      "cheaper_above": "RH"
+    },
+    {
+      "pair": "RH vs QDD",
+      "crossover_volume_yr": 57758.0,
+      "cheaper_below": "RH",
+      "cheaper_above": "QDD"
+    },
+    {
+      "pair": "RH vs QDD",
+      "crossover_volume_yr": 134017.0,
+      "cheaper_below": "QDD",
+      "cheaper_above": "RH"
+    },
+    {
+      "pair": "BS vs QDD",
+      "crossover_volume_yr": 1543.0,
+      "cheaper_below": "BS",
+      "cheaper_above": "QDD"
+    }
+  ],
+  "price_breakevens": [
+    {
+      "condition": "BS cheapest if knee-pivot bearing costs less than",
+      "annual_volume": 100,
+      "baseline_item_price_usd": 118.4,
+      "breakeven_price_usd": 253.4,
+      "breakeven_multiplier": 2.14,
+      "baseline_satisfied": true,
+      "note": ""
+    },
+    {
+      "condition": "QDD cheaper than RH if QDD output bearing costs less than",
+      "annual_volume": 100,
+      "baseline_item_price_usd": 149.32,
+      "breakeven_price_usd": 87.74,
+      "breakeven_multiplier": 0.588,
+      "baseline_satisfied": false,
+      "note": ""
+    },
+    {
+      "condition": "QDD cheaper than RH if brake prices are scaled by less than",
+      "annual_volume": 100,
+      "baseline_item_price_usd": 112.55,
+      "breakeven_price_usd": 4.02,
+      "breakeven_multiplier": 0.036,
+      "baseline_satisfied": false,
+      "note": ""
+    },
+    {
+      "condition": "BS cheapest if knee-pivot bearing costs less than",
+      "annual_volume": 1000,
+      "baseline_item_price_usd": 69.01,
+      "breakeven_price_usd": 94.25,
+      "breakeven_multiplier": 1.366,
+      "baseline_satisfied": true,
+      "note": ""
+    },
+    {
+      "condition": "QDD cheaper than RH if QDD output bearing costs less than",
+      "annual_volume": 1000,
+      "baseline_item_price_usd": 87.03,
+      "breakeven_price_usd": 71.56,
+      "breakeven_multiplier": 0.822,
+      "baseline_satisfied": false,
+      "note": ""
+    },
+    {
+      "condition": "QDD cheaper than RH if brake prices are scaled by less than",
+      "annual_volume": 1000,
+      "baseline_item_price_usd": 66.02,
+      "breakeven_price_usd": 38.82,
+      "breakeven_multiplier": 0.588,
+      "baseline_satisfied": false,
+      "note": ""
+    },
+    {
+      "condition": "BS cheapest if knee-pivot bearing costs less than",
+      "annual_volume": 10000,
+      "baseline_item_price_usd": 40.22,
+      "breakeven_price_usd": 28.76,
+      "breakeven_multiplier": 0.715,
+      "baseline_satisfied": false,
+      "note": ""
+    },
+    {
+      "condition": "QDD cheaper than RH if QDD output bearing costs less than",
+      "annual_volume": 10000,
+      "baseline_item_price_usd": 50.72,
+      "breakeven_price_usd": 42.65,
+      "breakeven_multiplier": 0.841,
+      "baseline_satisfied": false,
+      "note": ""
+    },
+    {
+      "condition": "QDD cheaper than RH if brake prices are scaled by less than",
+      "annual_volume": 10000,
+      "baseline_item_price_usd": 38.48,
+      "breakeven_price_usd": 24.33,
+      "breakeven_multiplier": 0.632,
+      "baseline_satisfied": false,
+      "note": ""
+    },
+    {
+      "condition": "BS cheapest if knee-pivot bearing costs less than",
+      "annual_volume": 100000,
+      "baseline_item_price_usd": 26.67,
+      "breakeven_price_usd": 13.04,
+      "breakeven_multiplier": 0.489,
+      "baseline_satisfied": false,
+      "note": ""
+    },
+    {
+      "condition": "QDD cheaper than RH if QDD output bearing costs less than",
+      "annual_volume": 100000,
+      "baseline_item_price_usd": 35.17,
+      "breakeven_price_usd": 38.02,
+      "breakeven_multiplier": 1.081,
+      "baseline_satisfied": true,
+      "note": ""
+    },
+    {
+      "condition": "QDD cheaper than RH if brake prices are scaled by less than",
+      "annual_volume": 100000,
+      "baseline_item_price_usd": 24.07,
+      "breakeven_price_usd": 29.06,
+      "breakeven_multiplier": 1.207,
+      "baseline_satisfied": true,
+      "note": ""
+    },
+    {
+      "condition": "BS cheapest if knee-pivot bearing costs less than",
+      "annual_volume": 1000000,
+      "baseline_item_price_usd": 26.67,
+      "breakeven_price_usd": 12.67,
+      "breakeven_multiplier": 0.475,
+      "baseline_satisfied": false,
+      "note": ""
+    },
+    {
+      "condition": "QDD cheaper than RH if QDD output bearing costs less than",
+      "annual_volume": 1000000,
+      "baseline_item_price_usd": 35.17,
+      "breakeven_price_usd": 33.67,
+      "breakeven_multiplier": 0.958,
+      "baseline_satisfied": false,
+      "note": ""
+    },
+    {
+      "condition": "QDD cheaper than RH if brake prices are scaled by less than",
+      "annual_volume": 1000000,
+      "baseline_item_price_usd": 24.07,
+      "breakeven_price_usd": 21.45,
+      "breakeven_multiplier": 0.891,
+      "baseline_satisfied": false,
+      "note": ""
+    }
+  ],
+  "requirement_breakevens": [
+    {
+      "annual_volume": 1000,
+      "max_speed_rad_s": 6.0,
+      "between_peak_torque_nm": "300-350",
+      "cheapest_below": "linear_ballscrew",
+      "cheapest_above": "rotary_harmonic"
+    },
+    {
+      "annual_volume": 1000,
+      "max_speed_rad_s": 18.0,
+      "between_peak_torque_nm": "300-350",
+      "cheapest_below": "linear_ballscrew",
+      "cheapest_above": "qdd_planetary"
+    },
+    {
+      "annual_volume": 10000,
+      "max_speed_rad_s": 12.0,
+      "between_peak_torque_nm": "100-150",
+      "cheapest_below": "qdd_planetary",
+      "cheapest_above": "rotary_harmonic"
+    },
+    {
+      "annual_volume": 10000,
+      "max_speed_rad_s": 15.0,
+      "between_peak_torque_nm": "150-200",
+      "cheapest_below": "qdd_planetary",
+      "cheapest_above": "rotary_harmonic"
+    },
+    {
+      "annual_volume": 10000,
+      "max_speed_rad_s": 15.0,
+      "between_peak_torque_nm": "200-250",
+      "cheapest_below": "rotary_harmonic",
+      "cheapest_above": "qdd_planetary"
+    },
+    {
+      "annual_volume": 100000,
+      "max_speed_rad_s": 9.0,
+      "between_peak_torque_nm": "100-150",
+      "cheapest_below": "qdd_planetary",
+      "cheapest_above": "rotary_harmonic"
+    },
+    {
+      "annual_volume": 100000,
+      "max_speed_rad_s": 12.0,
+      "between_peak_torque_nm": "250-300",
+      "cheapest_below": "qdd_planetary",
+      "cheapest_above": "rotary_harmonic"
+    },
+    {
+      "annual_volume": 1000000,
+      "max_speed_rad_s": 12.0,
+      "between_peak_torque_nm": "200-250",
+      "cheapest_below": "qdd_planetary",
+      "cheapest_above": "rotary_harmonic"
+    }
+  ]
+}

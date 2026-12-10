@@ -1,0 +1,291 @@
+# COTS Component Pricing: Published Distributor Price Breaks + Wright's Law ONLY Beyond Published Range
+# Rule: Log-log interpolation between published tiers for N_cum <= max_published_qty.
+# For N_cum > max_published_qty: C(N) = C(Q_max) * (N / Q_max)^log2(b), floored at floor_fraction * C(Q_max).
+
+cots_items:
+  # --- Power Electronics & Integrated 48 V FOC Driver PCB (Verified BOM from S10 p. 15 + DigiKey/Mouser S16) ---
+  foc_mosfets_12x:
+    description: "12x Infineon BSC026N08NS5ATMA1 80V 2.6mOhm N-Ch MOSFETs (verified AK10-9 BOM S10 p. 15); quantity scaled by required phase current for every topology (electronics_scaling)"
+    tag: "SOURCED"
+    source_id: "S16"
+    page_or_table: "DigiKey/Mouser BSC026N08NS5ATMA1 price breaks (qty 1=$3.57, 100=$1.62, 1000=$1.35, 5000=$1.06)"
+    exact_printed_value: "12 x ($3.57 @ 1, $1.62 @ 100, $1.35 @ 1000, $1.06 @ 5000)"
+    tiers:
+      - {qty: 1, unit_usd: 42.84}      # 12 * 3.57
+      - {qty: 100, unit_usd: 19.44}    # 12 * 1.62
+      - {qty: 1000, unit_usd: 16.20}   # 12 * 1.35
+      - {qty: 5000, unit_usd: 12.72}   # 12 * 1.06
+    floor_fraction_of_max_tier: {value: 0.35, units: "fraction", tag: "ASSUMED", low: 0.25, high: 0.50, rationale: "Wafer/package OEM floor for automotive/industrial power MOSFETs."}
+
+  foc_gate_driver_and_mcu:
+    description: "1x TI DRV8353SRTAT 3-ph gate driver + 1x STM32G474RET6 Cortex-M4F MCU"
+    tag: "SOURCED"
+    source_id: "S16"
+    page_or_table: "DigiKey DRV8353SRTAT ($6.23 @ 1, $4.01 @ 100) + STM32G474RET6 ($10.70 @ 1, $7.05 @ 100, $6.55 @ 500+)"
+    exact_printed_value: "$16.93 @ 1, $11.06 @ 100, $10.15 @ 1000"
+    tiers:
+      - {qty: 1, unit_usd: 16.93}
+      - {qty: 100, unit_usd: 11.06}
+      - {qty: 1000, unit_usd: 10.15}
+    floor_fraction_of_max_tier: {value: 0.35, units: "fraction", tag: "ASSUMED", low: 0.25, high: 0.50, rationale: "Direct OEM silicon pricing floor."}
+
+  foc_pcb_fab_passives_connectors:
+    description: "6-layer 2oz Cu ring PCB fab + SMT PCBA + 2x 120uF 63V caps + 2x thermistors + CAN/EtherCAT PHY + current shunts + XT30/JST leads (S10 p. 15)"
+    tag: "ASSUMED"
+    low: 0.75
+    high: 1.35
+    rationale: "Standard US/global PCBA + passives + silicone/Teflon harness cost ladder (range multiplier 0.75x-1.35x in Monte Carlo)."
+    tiers:
+      - {qty: 1, unit_usd: 65.00}
+      - {qty: 100, unit_usd: 26.00}
+      - {qty: 1000, unit_usd: 15.50}
+    floor_fraction_of_max_tier: {value: 0.35, units: "fraction", tag: "ASSUMED", low: 0.25, high: 0.50, rationale: "Copper/FR4/SMT floor."}
+
+  # --- Encoders ---
+  encoder_motor_14bit_magnetic:
+    description: "Motor-side 14-bit magnetic absolute encoder IC + diametric target magnet"
+    tag: "ASSUMED"
+    low: 0.70
+    high: 1.40
+    rationale: "AMS AS5048A / MA732 / MT6825 class IC + NdFeB target magnet ($4-8 @ low qty, scaling down at volume)."
+    tiers:
+      - {qty: 1, unit_usd: 9.50}
+      - {qty: 100, unit_usd: 5.50}
+      - {qty: 1000, unit_usd: 3.80}
+    floor_fraction_of_max_tier: {value: 0.30, units: "fraction", tag: "ASSUMED", low: 0.20, high: 0.45, rationale: "Silicon Hall/AMR sensor floor."}
+
+  encoder_output_19bit_offaxis:
+    description: "Output-side 19-bit off-axis magnetic absolute hollow-shaft encoder (RLS AksIM-2 MB049DCC19BDNT00 readhead $218.58 + MRA049AF025EMH00 ring $171.74, S31)"
+    tag: "SOURCED"
+    source_id: "S31"
+    page_or_table: "RLS Webshop verified cart pricing (MB049DCC19BDNT00 + MRA049AF025EMH00, flat Qty 1-25)"
+    exact_printed_value: "$218.58 + $171.74 = $390.32/set (Qty 1 to 25)"
+    tiers:
+      - {qty: 1, unit_usd: 390.32}
+      - {qty: 25, unit_usd: 390.32}
+    floor_fraction_of_max_tier: {value: 0.055, units: "fraction", tag: "ASSUMED", low: 0.035, high: 0.095, rationale: "At >=100k/yr, transitions from packaged RLS single-unit module ($390.32) to embedded AMR/Hall IC + stamped multipole ring (~$14-$37, nominal ~$21.50)."}
+
+  # --- Precision Bearings ---
+  bearing_crossed_roller_output:
+    description: "Output crossed-roller bearing (THK RB8016UUC0 Ø80x120x16 mm sealed, matching normalized Size-32 knee joint; S17)"
+    tag: "SOURCED"
+    source_id: "S17"
+    page_or_table: "MISUMI USA verified RB8016UUC0 ($296.29 flat 1-11+; Size-25 baseline RB7013UUC0 = $241.20)"
+    exact_printed_value: "$296.29 USD (Qty 1-11+, no online discount)"
+    tiers:
+      - {qty: 1, unit_usd: 296.29}
+      - {qty: 10, unit_usd: 296.29}
+    floor_fraction_of_max_tier: {value: 0.09, units: "fraction", tag: "ASSUMED", low: 0.06, high: 0.14, rationale: "Precision ground 52100 crossed-roller bearing automotive/high-volume OEM floor (~$18-$41, nominal ~$26.70 at 1M/yr)."}
+
+  bearing_wg_elliptical:
+    description: "Harmonic wave-generator thin-section elliptical ball bearing (52100 precision)"
+    tag: "ASSUMED"
+    low: 0.70
+    high: 1.40
+    rationale: "Custom thin-section flexible-race ball bearing for SHG-32 wave generator."
+    tiers:
+      - {qty: 1, unit_usd: 85.00}
+      - {qty: 100, unit_usd: 48.00}
+      - {qty: 1000, unit_usd: 30.00}
+    floor_fraction_of_max_tier: {value: 0.25, units: "fraction", tag: "ASSUMED", low: 0.18, high: 0.38, rationale: "Specialized thin-section bearing steel/grinding floor."}
+
+  bearing_thin_section_pair:
+    description: "2x thin-section deep-groove rotor/output support bearings (6808 / 6816 class)"
+    tag: "ASSUMED"
+    low: 0.70
+    high: 1.35
+    rationale: "Standard thin-section metric ball bearings (Misumi/SKF/NTN class)."
+    tiers:
+      - {qty: 1, unit_usd: 48.00}
+      - {qty: 100, unit_usd: 26.00}
+      - {qty: 1000, unit_usd: 16.00}
+    floor_fraction_of_max_tier: {value: 0.25, units: "fraction", tag: "ASSUMED", low: 0.18, high: 0.38, rationale: "Standard bearing OEM floor."}
+
+  bearing_qdd_output_large:
+    description: "Large-bore thin-section crossed-roller output bearing for Ø157 mm normalized QDD knee (THK RB11015UUC0 Ø110x145x15 mm sealed, S17)"
+    tag: "SOURCED"
+    source_id: "S17"
+    page_or_table: "MISUMI USA verified RB11015UUC0 ($439.59 flat Qty 1-6+)"
+    exact_printed_value: "$439.59 USD (Qty 1-6+, no online discount)"
+    tiers:
+      - {qty: 1, unit_usd: 439.59}
+      - {qty: 5, unit_usd: 439.59}
+    floor_fraction_of_max_tier: {value: 0.08, units: "fraction", tag: "ASSUMED", low: 0.055, high: 0.125, rationale: "Large-diameter precision thin-section bearing high-volume OEM floor (~$24-$55, nominal ~$35.17 at 1M/yr)."}
+
+  bearing_qdd_planets_and_rotor:
+    description: "3x planet needle roller bearings + hardened pins + 2x rotor support bearings"
+    tag: "ASSUMED"
+    low: 0.70
+    high: 1.35
+    rationale: "Standard INA/NTN needle rollers + pins + deep-groove ball bearings."
+    tiers:
+      - {qty: 1, unit_usd: 38.00}
+      - {qty: 100, unit_usd: 20.00}
+      - {qty: 1000, unit_usd: 12.00}
+    floor_fraction_of_max_tier: {value: 0.25, units: "fraction", tag: "ASSUMED", low: 0.18, high: 0.38, rationale: "Standard needle/ball bearing floor."}
+
+  bearing_angular_contact_thrust_pair:
+    description: "Back-to-back 40 deg sealed angular-contact ball-screw thrust bearing pair (2x McMaster-Carr 6680K36 7202-2RS Ø15 mm bore, S30)"
+    tag: "SOURCED"
+    source_id: "S30"
+    page_or_table: "McMaster-Carr 6680K36 (7202-2RS sealed 40-deg) $144.59 ea x 2 = $289.18/pair (open 7302 6680K24 = $144.88/pair; heavy 7302-2RS 6680K44 = $377.86/pair)"
+    exact_printed_value: "2 x $144.59 = $289.18/pair (Qty 1)"
+    tiers:
+      - {qty: 1, unit_usd: 289.18}
+    floor_fraction_of_max_tier: {value: 0.065, units: "fraction", tag: "ASSUMED", low: 0.045, high: 0.11, rationale: "High-volume OEM duplex angular-contact thrust bearing pair floor (~$13-$32, nominal ~$18.80 at 1M/yr)."}
+
+  bearing_spherical_rod_ends_pair:
+    description: "2x spherical plain bearings / linkage pivot bearings (GE15 / PTFE-lined high-load)"
+    tag: "ASSUMED"
+    low: 0.70
+    high: 1.40
+    rationale: "Heavy-duty spherical plain bearings for proximal & distal linear knee clevis pins."
+    tiers:
+      - {qty: 1, unit_usd: 54.00}
+      - {qty: 100, unit_usd: 30.00}
+      - {qty: 1000, unit_usd: 18.00}
+    floor_fraction_of_max_tier: {value: 0.25, units: "fraction", tag: "ASSUMED", low: 0.18, high: 0.38, rationale: "Standard spherical bearing floor."}
+
+  precision_steel_balls_and_return:
+    description: "Grade G10 precision chrome-steel balls + stamped/formed recirculation tube"
+    tag: "ASSUMED"
+    low: 0.70
+    high: 1.40
+    rationale: "High-precision 52100 balls and return deflector for ball screw nut."
+    tiers:
+      - {qty: 1, unit_usd: 22.00}
+      - {qty: 100, unit_usd: 10.50}
+      - {qty: 1000, unit_usd: 5.50}
+    floor_fraction_of_max_tier: {value: 0.25, units: "fraction", tag: "ASSUMED", low: 0.18, high: 0.40, rationale: "Precision bearing ball commodity floor."}
+
+  prs_retainer_cages_hardware:
+    description: "2x precision machined brass/steel roller retainer cages & retaining snap rings (Rollvis RV 18x10)"
+    tag: "ASSUMED"
+    low: 0.70
+    high: 1.40
+    rationale: "Precision drilled brass/steel spacer rings holding 5 planetary rollers."
+    tiers:
+      - {qty: 1, unit_usd: 45.00}
+      - {qty: 100, unit_usd: 22.00}
+      - {qty: 1000, unit_usd: 12.00}
+    floor_fraction_of_max_tier: {value: 0.25, units: "fraction", tag: "ASSUMED", low: 0.18, high: 0.40, rationale: "Brass/steel cage stamping/turning floor."}
+
+  fasteners_seals_grease_kit:
+    description: "12.9 socket-head bolts, precision locknut, radial/rod FKM seals, synthetic grease charge"
+    tag: "ASSUMED"
+    low: 0.70
+    high: 1.35
+    rationale: "Standard industrial hardware, seals, and lubrication kit per actuator."
+    tiers:
+      - {qty: 1, unit_usd: 18.00}
+      - {qty: 100, unit_usd: 9.00}
+      - {qty: 1000, unit_usd: 5.00}
+    floor_fraction_of_max_tier: {value: 0.30, units: "fraction", tag: "ASSUMED", low: 0.20, high: 0.45, rationale: "Fastener/seal commodity floor."}
+
+  # --- Optional / Itemized Electromagnetic Safety Holding Brake (Decision #Phase 3 Gate) ---
+  holding_brake_light_3nm:
+    description: "48 V spring-applied electromagnetic holding brake, 3 Nm rating (price anchor; actual brake price interpolated log-log in holding torque, see brake_scaling)"
+    tag: "ASSUMED"
+    low: 0.70
+    high: 1.40
+    rationale: "Anchored to commercial robotics spring-applied brake range ($120-$250 low qty, S18)."
+    tiers:
+      - {qty: 1, unit_usd: 155.00}
+      - {qty: 100, unit_usd: 88.00}
+      - {qty: 1000, unit_usd: 52.00}
+    floor_fraction_of_max_tier: {value: 0.25, units: "fraction", tag: "ASSUMED", low: 0.18, high: 0.38, rationale: "Coil + friction disc + stamped armature floor."}
+
+  holding_brake_heavy_10nm:
+    description: "48 V spring-applied electromagnetic holding brake, 10 Nm rating (price anchor; actual brake price interpolated log-log in holding torque, see brake_scaling)"
+    tag: "ASSUMED"
+    low: 0.70
+    high: 1.40
+    rationale: "Higher-torque 10-12 Nm robotics safety brake required by QDD's low 9:1 ratio ($220-$350 low qty, S18)."
+    tiers:
+      - {qty: 1, unit_usd: 255.00}
+      - {qty: 100, unit_usd: 148.00}
+      - {qty: 1000, unit_usd: 88.00}
+    floor_fraction_of_max_tier: {value: 0.25, units: "fraction", tag: "ASSUMED", low: 0.18, high: 0.38, rationale: "Larger friction-plate safety brake floor."}
+
+  # --- Strain-wave oil-bath lubrication (needed when input speed exceeds the catalog grease limit) ---
+  oil_bath_seal_kit:
+    description: "Oil-bath lubrication kit for a strain-wave reducer above its grease speed limit: 2x double-lip FKM shaft seals, static O-rings, synthetic gear oil fill, fill/drain plugs, share of leak-test fixture"
+    tag: "ASSUMED"
+    low: 0.60
+    high: 1.60
+    rationale: "Seal-kit and leak-test ladder for oil-tight robot joints; Harmonic Drive requires oil lubrication above the grease input-speed limit (S01 p. 8)."
+    tiers:
+      - {qty: 1, unit_usd: 32.00}
+      - {qty: 100, unit_usd: 16.00}
+      - {qty: 1000, unit_usd: 9.50}
+    floor_fraction_of_max_tier: {value: 0.30, units: "fraction", tag: "ASSUMED", low: 0.20, high: 0.45, rationale: "Elastomer seal + oil commodity floor."}
+
+  # --- Make-vs-buy and cost-lever commodity inputs (used only in src/cost_levers.py) ---
+  bearing_rolling_elements_cage_set:
+    description: "Purchased rolling-element set for an in-house or supplier-built output bearing (crossed rollers or balls + polymer spacers/cage), per bearing"
+    tag: "ASSUMED"
+    low: 0.60
+    high: 1.60
+    rationale: "Commodity precision rollers/balls and molded spacers; ~40 rollers per 80-110 mm crossed-roller bearing."
+    tiers:
+      - {qty: 1, unit_usd: 14.00}
+      - {qty: 100, unit_usd: 6.50}
+      - {qty: 1000, unit_usd: 3.20}
+    floor_fraction_of_max_tier: {value: 0.30, units: "fraction", tag: "ASSUMED", low: 0.20, high: 0.45, rationale: "Commodity rolling-element floor."}
+  encoder_offaxis_chip_on_board:
+    description: "Chip-on-board off-axis absolute output encoder: magnetic Vernier/nonius encoder IC + multipole magnetic ring + sensor PCB, integrated on the drive PCB"
+    tag: "ASSUMED"
+    low: 0.60
+    high: 1.60
+    rationale: "Replaces the stand-alone 19-bit AksIM-2 module (S31); IC + ring + PCB ladder typical of integrated robot-joint encoders."
+    tiers:
+      - {qty: 1, unit_usd: 65.00}
+      - {qty: 100, unit_usd: 38.00}
+      - {qty: 1000, unit_usd: 24.00}
+    floor_fraction_of_max_tier: {value: 0.35, units: "fraction", tag: "ASSUMED", low: 0.25, high: 0.50, rationale: "IC + ring commodity floor."}
+  multiturn_counter_addon:
+    description: "Battery-free Wiegand-type multi-turn counter added to the motor-side encoder (enables removing the output encoder)"
+    tag: "ASSUMED"
+    low: 0.60
+    high: 1.60
+    rationale: "Wiegand sensor + counter logic ladder."
+    tiers:
+      - {qty: 1, unit_usd: 9.00}
+      - {qty: 100, unit_usd: 5.00}
+      - {qty: 1000, unit_usd: 3.20}
+    floor_fraction_of_max_tier: {value: 0.35, units: "fraction", tag: "ASSUMED", low: 0.25, high: 0.50, rationale: "Silicon + Wiegand wire floor."}
+  solenoid_pawl_lock:
+    description: "Bistable (latching) solenoid + pawl + ratchet ring holding lock, an alternative to the spring-applied friction brake"
+    tag: "ASSUMED"
+    low: 0.60
+    high: 1.50
+    rationale: "Latching solenoid and stamped/sintered ratchet ladder."
+    tiers:
+      - {qty: 1, unit_usd: 48.00}
+      - {qty: 100, unit_usd: 26.00}
+      - {qty: 1000, unit_usd: 15.00}
+    floor_fraction_of_max_tier: {value: 0.25, units: "fraction", tag: "ASSUMED", low: 0.18, high: 0.38, rationale: "Solenoid + sintered ratchet floor."}
+
+# --- Cross-topology scaling rules for COTS items (read by src/cost_model.py) ---
+brake_scaling:
+  light_key: "holding_brake_light_3nm"
+  light_rating_nm: 3.0
+  heavy_key: "holding_brake_heavy_10nm"
+  heavy_rating_nm: 10.0
+  note: "Brake price P(T) = P(3 Nm) * (T/3)^beta with beta = ln(P(10)/P(3))/ln(10/3), evaluated at the same volume (so tiers, Wright extrapolation and floors are inherited)."
+
+electronics_scaling:
+  inverter_reference_current_a_rms:
+    value: 40.0
+    units: "A rms"
+    tag: "ASSUMED"
+    low: 30.0
+    high: 60.0
+    rationale: "Peak phase current of the 12-MOSFET AK10-9 power stage (S10 p. 15) with its copper and thermal design; the product itself is rated 29.8 A rms peak (S12). MOSFET count scales as I_peak / I_ref (never below 1)."
+  pcb_current_scaling_exponent:
+    value: 0.5
+    units: "exponent"
+    tag: "ASSUMED"
+    low: 0.3
+    high: 0.7
+    rationale: "PCB copper weight, bus capacitors and shunts scale sub-linearly with phase current: qty multiplier (I_peak/I_ref)^x."

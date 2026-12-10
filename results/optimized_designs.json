@@ -1,0 +1,302 @@
+{
+  "reference_volume": 10000,
+  "selection_rule": "minimum unit cost incl. brake at the reference annual volume subject to all constraints",
+  "n_designs_evaluated": {
+    "rotary_harmonic": 10,
+    "linear_ballscrew": 35,
+    "linear_roller_screw": 14,
+    "qdd_planetary": 5
+  },
+  "n_feasible": {
+    "rotary_harmonic": 1,
+    "linear_ballscrew": 24,
+    "linear_roller_screw": 4,
+    "qdd_planetary": 5
+  },
+  "selected": {
+    "rotary_harmonic": {
+      "design": {
+        "ratio": 50,
+        "lubrication": "oil"
+      },
+      "label": "Rotary: Frameless BLDC + Strain-Wave (50:1, oil)",
+      "cost_incl_brake_usd": {
+        "100": 1585.36,
+        "1000": 808.31,
+        "10000": 354.38,
+        "100000": 231.75,
+        "1000000": 198.63
+      },
+      "mass_incl_brake_kg": 3.565,
+      "binding": {
+        "peak_torque": 1.0,
+        "continuous_torque_thermal": 1.0
+      }
+    },
+    "linear_ballscrew": {
+      "design": {
+        "lead_mm": 10.0,
+        "crank_radius_m": 0.068,
+        "screw_diameter_mm": 20.96
+      },
+      "label": "Linear: Frameless BLDC + Ball Screw (d21, 10 mm lead) + Linkage",
+      "cost_incl_brake_usd": {
+        "100": 1448.9,
+        "1000": 782.8,
+        "10000": 365.9,
+        "100000": 242.59,
+        "1000000": 212.7
+      },
+      "mass_incl_brake_kg": 4.78,
+      "binding": {
+        "peak_torque": 1.0,
+        "l10_life": 1.0
+      }
+    },
+    "linear_roller_screw": {
+      "design": {
+        "lead_mm": 10.0,
+        "crank_radius_m": 0.068,
+        "screw_diameter_mm": 15.0
+      },
+      "label": "Linear (sensitivity): Frameless BLDC + Planetary Roller Screw (d15, 10 mm lead) + Linkage",
+      "cost_incl_brake_usd": {
+        "100": 1947.58,
+        "1000": 997.48,
+        "10000": 472.59,
+        "100000": 299.8,
+        "1000000": 269.59
+      },
+      "mass_incl_brake_kg": 4.242,
+      "binding": {
+        "peak_torque": 1.0
+      }
+    },
+    "qdd_planetary": {
+      "design": {
+        "ratio": 10.0,
+        "gear_capacity_rule": true
+      },
+      "label": "QDD: Outrunner BLDC + Single-Stage Planetary (10:1)",
+      "cost_incl_brake_usd": {
+        "100": 1647.38,
+        "1000": 823.89,
+        "10000": 362.48,
+        "100000": 228.89,
+        "1000000": 200.13
+      },
+      "mass_incl_brake_kg": 4.681,
+      "binding": {
+        "peak_torque": 1.0,
+        "gear_peak_capacity": 1.0,
+        "qdd_ratio_definition": 1.0
+      }
+    }
+  },
+  "volume_envelope": {
+    "rotary_harmonic": {
+      "100": {
+        "design": {
+          "ratio": 50,
+          "lubrication": "oil"
+        },
+        "cost_usd": 1585.36,
+        "fixed_design_cost_usd": 1585.36,
+        "fixed_design_penalty_pct": 0.0
+      },
+      "1000": {
+        "design": {
+          "ratio": 50,
+          "lubrication": "oil"
+        },
+        "cost_usd": 808.31,
+        "fixed_design_cost_usd": 808.31,
+        "fixed_design_penalty_pct": 0.0
+      },
+      "10000": {
+        "design": {
+          "ratio": 50,
+          "lubrication": "oil"
+        },
+        "cost_usd": 354.38,
+        "fixed_design_cost_usd": 354.38,
+        "fixed_design_penalty_pct": 0.0
+      },
+      "100000": {
+        "design": {
+          "ratio": 50,
+          "lubrication": "oil"
+        },
+        "cost_usd": 231.75,
+        "fixed_design_cost_usd": 231.75,
+        "fixed_design_penalty_pct": 0.0
+      },
+      "1000000": {
+        "design": {
+          "ratio": 50,
+          "lubrication": "oil"
+        },
+        "cost_usd": 198.63,
+        "fixed_design_cost_usd": 198.63,
+        "fixed_design_penalty_pct": 0.0
+      }
+    },
+    "linear_ballscrew": {
+      "100": {
+        "design": {
+          "lead_mm": 12.0,
+          "crank_radius_m": 0.08,
+          "screw_diameter_mm": 19.3
+        },
+        "cost_usd": 1446.5,
+        "fixed_design_cost_usd": 1448.9,
+        "fixed_design_penalty_pct": 0.17
+      },
+      "1000": {
+        "design": {
+          "lead_mm": 10.0,
+          "crank_radius_m": 0.068,
+          "screw_diameter_mm": 20.96
+        },
+        "cost_usd": 782.8,
+        "fixed_design_cost_usd": 782.8,
+        "fixed_design_penalty_pct": 0.0
+      },
+      "10000": {
+        "design": {
+          "lead_mm": 10.0,
+          "crank_radius_m": 0.068,
+          "screw_diameter_mm": 20.96
+        },
+        "cost_usd": 365.9,
+        "fixed_design_cost_usd": 365.9,
+        "fixed_design_penalty_pct": 0.0
+      },
+      "100000": {
+        "design": {
+          "lead_mm": 12.0,
+          "crank_radius_m": 0.08,
+          "screw_diameter_mm": 19.3
+        },
+        "cost_usd": 240.91,
+        "fixed_design_cost_usd": 242.59,
+        "fixed_design_penalty_pct": 0.7
+      },
+      "1000000": {
+        "design": {
+          "lead_mm": 10.0,
+          "crank_radius_m": 0.068,
+          "screw_diameter_mm": 20.96
+        },
+        "cost_usd": 212.7,
+        "fixed_design_cost_usd": 212.7,
+        "fixed_design_penalty_pct": 0.0
+      }
+    },
+    "linear_roller_screw": {
+      "100": {
+        "design": {
+          "lead_mm": 10.0,
+          "crank_radius_m": 0.068,
+          "screw_diameter_mm": 15.0
+        },
+        "cost_usd": 1947.58,
+        "fixed_design_cost_usd": 1947.58,
+        "fixed_design_penalty_pct": 0.0
+      },
+      "1000": {
+        "design": {
+          "lead_mm": 10.0,
+          "crank_radius_m": 0.068,
+          "screw_diameter_mm": 15.0
+        },
+        "cost_usd": 997.48,
+        "fixed_design_cost_usd": 997.48,
+        "fixed_design_penalty_pct": 0.0
+      },
+      "10000": {
+        "design": {
+          "lead_mm": 10.0,
+          "crank_radius_m": 0.068,
+          "screw_diameter_mm": 15.0
+        },
+        "cost_usd": 472.59,
+        "fixed_design_cost_usd": 472.59,
+        "fixed_design_penalty_pct": 0.0
+      },
+      "100000": {
+        "design": {
+          "lead_mm": 10.0,
+          "crank_radius_m": 0.068,
+          "screw_diameter_mm": 15.0
+        },
+        "cost_usd": 299.8,
+        "fixed_design_cost_usd": 299.8,
+        "fixed_design_penalty_pct": 0.0
+      },
+      "1000000": {
+        "design": {
+          "lead_mm": 10.0,
+          "crank_radius_m": 0.068,
+          "screw_diameter_mm": 15.0
+        },
+        "cost_usd": 269.59,
+        "fixed_design_cost_usd": 269.59,
+        "fixed_design_penalty_pct": 0.0
+      }
+    },
+    "qdd_planetary": {
+      "100": {
+        "design": {
+          "ratio": 10.0,
+          "gear_capacity_rule": true
+        },
+        "cost_usd": 1647.38,
+        "fixed_design_cost_usd": 1647.38,
+        "fixed_design_penalty_pct": 0.0
+      },
+      "1000": {
+        "design": {
+          "ratio": 10.0,
+          "gear_capacity_rule": true
+        },
+        "cost_usd": 823.89,
+        "fixed_design_cost_usd": 823.89,
+        "fixed_design_penalty_pct": 0.0
+      },
+      "10000": {
+        "design": {
+          "ratio": 10.0,
+          "gear_capacity_rule": true
+        },
+        "cost_usd": 362.48,
+        "fixed_design_cost_usd": 362.48,
+        "fixed_design_penalty_pct": 0.0
+      },
+      "100000": {
+        "design": {
+          "ratio": 10.0,
+          "gear_capacity_rule": true
+        },
+        "cost_usd": 228.89,
+        "fixed_design_cost_usd": 228.89,
+        "fixed_design_penalty_pct": 0.0
+      },
+      "1000000": {
+        "design": {
+          "ratio": 10.0,
+          "gear_capacity_rule": true
+        },
+        "cost_usd": 200.13,
+        "fixed_design_cost_usd": 200.13,
+        "fixed_design_penalty_pct": 0.0
+      }
+    }
+  },
+  "max_fixed_design_penalty_pct": {
+    "rotary_harmonic": 0.0,
+    "linear_ballscrew": 0.7,
+    "linear_roller_screw": 0.0,
+    "qdd_planetary": 0.0
+  }
+}

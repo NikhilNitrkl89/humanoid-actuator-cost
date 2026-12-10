@@ -1,0 +1,33 @@
+# Third-party datasheets, catalogues and papers: kept locally as the source archive, not redistributed
+# (copyright). specs/sources.csv lists every source with its URL.
+datasheets/
+literature_pdfs/
+
+# Generated journal submission packages (rebuilt by run_all.sh; contain cover letters and upload copies)
+submission_mechatronics/
+submission_jed/
+*.zip
+
+# Pre-revision project snapshot (duplicate of files kept in git history and review/baseline_v1/*.tex)
+review/baseline_v1/project_snapshot_pre_revision.tar.gz
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Python and tools
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store

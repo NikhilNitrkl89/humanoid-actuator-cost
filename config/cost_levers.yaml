@@ -1,0 +1,40 @@
+# Cost levers and make-vs-buy inputs (used only by src/cost_levers.py; not part of the baseline cost).
+# Every value carries a provenance tag; ASSUMED values carry low/high bounds.
+
+make_vs_buy:
+  ring_route_template: "bearing_ring_raceway"       # config/processes.yaml
+  ring_material: "steel_52100_bearing"
+  ring_route_ref_mass_kg: 0.50                      # cycle times in the route are defined for this ring-pair mass
+  ring_subpart_count: 2
+  rolling_elements_cots_key: "bearing_rolling_elements_cage_set"
+  bearings:
+    crb_rb8016_class:
+      buy_cots_key: "bearing_crossed_roller_output"
+      used_by: ["rotary_harmonic:rh_output_crossed_roller_bearing", "linear_ballscrew:lin_knee_pivot_bearing", "linear_roller_screw:lin_knee_pivot_bearing"]
+      ring_pair_mass_kg: {value: 0.50, units: "kg", tag: "ASSUMED", low: 0.42, high: 0.60, rationale: "Inner + outer ring finished mass of an 80x120x16 mm crossed-roller bearing (solid annulus 0.79 kg less raceway and roller cavity)."}
+    crb_rb11015_class:
+      buy_cots_key: "bearing_qdd_output_large"
+      used_by: ["qdd_planetary:qdd_output_bearing"]
+      ring_pair_mass_kg: {value: 0.55, units: "kg", tag: "ASSUMED", low: 0.46, high: 0.66, rationale: "Inner + outer ring finished mass of a 110x145x15 mm thin-section crossed-roller bearing (solid annulus 0.82 kg less raceway and roller cavity)."}
+  assembly_and_inspection:
+    manual_min: {value: 10.0, units: "min", tag: "ASSUMED", low: 6.0, high: 16.0, rationale: "Manual roller/spacer insertion, plug or split-ring closure, preload/run-out inspection, seal fitting."}
+    automated_min: {value: 1.5, units: "min", tag: "ASSUMED", low: 0.8, high: 2.5, rationale: "Automated roller insertion and in-line run-out/torque inspection."}
+    automation_tooling_usd: {value: 45000.0, units: "USD", tag: "ASSUMED", low: 25000.0, high: 80000.0, rationale: "Roller feeder, insertion fixture and in-line inspection station, amortized over the program quantity."}
+  supplier_pool_volume_yr: {value: 250000.0, units: "bearings/yr", tag: "ASSUMED", low: 100000.0, high: 1000000.0, rationale: "Annual output of one bearing size class at a specialist bearing maker serving many customers; used to estimate the supplier's should-price."}
+
+levers:
+  integrated_output_encoder:
+    description: "Replace the stand-alone 19-bit off-axis encoder module with a chip-on-board magnetic encoder integrated on the drive PCB"
+    replace: {from: "encoder_output_19bit_offaxis", to: "encoder_offaxis_chip_on_board"}
+  motor_encoder_multiturn_only:
+    description: "Remove the output encoder; use the motor encoder with a battery-free multi-turn counter (output position from the transmission model)"
+    replace: {from: "encoder_output_19bit_offaxis", to: "multiturn_counter_addon"}
+    caveat: "Loses direct output sensing (torsional wind-up, backlash, linkage compliance); acceptable only where output stiffness is high."
+  pawl_lock_instead_of_brake:
+    description: "Replace the spring-applied friction brake by a bistable solenoid pawl lock (discrete holding positions)"
+    cots_key: "solenoid_pawl_lock"
+    caveat: "Holds only at discrete positions; cannot dissipate energy during a fall."
+  in_house_joint_bearing:
+    description: "Make the crossed-roller joint bearing in-house when cheaper than buying (rings by PBCM route + purchased rolling elements + assembly)"
+  china_tier1_region:
+    description: "Manufacture custom parts and assembly in a China Tier-1 coastal plant (config/rates_cn.yaml)"

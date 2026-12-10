@@ -1,0 +1,5 @@
+topology,label,gear_ratio_or_eq_ratio,motor_sizing_constraint,normalized_mass_no_brake_kg,brake_mass_kg,normalized_mass_with_brake_kg,achieved_peak_torque_nm,achieved_cont_torque_thermal_nm,continuous_to_peak_ratio,peak_torque_density_nm_per_kg,cont_torque_density_nm_per_kg,reflected_inertia_kg_m2,forward_efficiency,reverse_efficiency,estimated_backdrive_torque_nm,backlash_arcmin,brake_required_for_unpowered_hold
+rotary_harmonic,Rotary: Frameless BLDC + Strain-Wave (50:1),50.0,thermal_continuous,3.36,0.22,3.58,250.0,90.0,0.36,74.4,26.8,0.6865,0.8,0.65,61.5,0.15,True
+linear_ballscrew,Linear: Frameless BLDC + Ball Screw (10 mm lead) + Linkage,42.21,peak_torque,4.053,0.24,4.293,250.0,96.5,0.386,61.7,23.8,0.5662,0.9,0.85,9.9,0.26,True
+linear_roller_screw,Linear (Sensitivity): Frameless BLDC + Planetary Roller Screw (RV 18x10) + Linkage,42.21,peak_torque,3.77,0.24,4.01,250.0,96.0,0.384,66.3,25.5,0.5517,0.88,0.86,9.8,2.56,True
+qdd_planetary,QDD: Outrunner BLDC + Low-Ratio Planetary (9:1),9.0,peak_torque,3.835,0.48,4.315,250.0,99.0,0.396,65.2,25.8,0.154,0.94,0.91,2.1,19.8,True

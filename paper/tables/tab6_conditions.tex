@@ -1,0 +1,32 @@
+\begin{table*}[htbp]
+\centering
+\caption{Conditions under which the cheapest topology changes: structural choices, requirement and break-even prices.}
+\label{tab:conditions}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Condition (one choice changed from baseline) & $V=1{,}000$ & $V=10{,}000$ & $V=100{,}000$ & $V=10^6$ \\
+\midrule
+Baseline (all choices as in Section~\ref{sec:boundary}) & BS & RH & QDD & RH \\
+\midrule
+Joint bearings: thin-section instead of crossed-roller & BS & \textbf{QDD} & QDD & \textbf{QDD} \\
+Linear knee pivot carries no crossed-roller bearing & BS & \textbf{BS} & \textbf{BS} & \textbf{BS} \\
+QDD output bearing: compact (RH-size) crossed-roller & BS & \textbf{QDD} & QDD & \textbf{QDD} \\
+No holding brake required & BS & \textbf{QDD} & QDD & \textbf{QDD} \\
+COTS prices at annual (not cumulative) quantity & BS & RH & QDD & RH \\
+Peak torque 350\,N$\cdot$m (impact 490) & BS & RH & \textbf{RH} & RH \\
+Max speed 15\,rad/s & BS & \textbf{QDD} & QDD & \textbf{QDD} \\
+Max speed 8\,rad/s & BS & RH & \textbf{RH} & RH \\
+Continuous/peak torque 0.5 & BS & RH & \textbf{RH} & RH \\
+\midrule
+\multicolumn{5}{l}{\textit{Break-even prices at which the cheapest topology changes (baseline price in brackets)}} \\
+BS cheapest if knee-pivot bearing $<$ & \$94 (\$69) & \$29 (\$40) & \$13 (\$27) & \$13 (\$27) \\
+QDD $<$ RH if QDD output bearing $<$ & \$72 (\$87) & \$43 (\$51) & \$38 (\$35) & \$34 (\$35) \\
+QDD $<$ RH if all brake prices scaled by $<$ & 0.59$\times$ & 0.63$\times$ & 1.21$\times$ & 0.89$\times$ \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{2pt}\footnotesize\raggedright Cheapest topology among RH, BS and QDD, deterministic, incl.\ brake unless stated; bold = differs from baseline. Requirement variants re-run the design optimizer (RH has no feasible design at 15\,rad/s). The full tree of \NumStructCombos\ combinations is in Fig.~\ref{fig:structural}a and Supplementary Table~S7.
+\end{table*}

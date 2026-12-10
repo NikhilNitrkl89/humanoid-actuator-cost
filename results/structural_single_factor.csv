@@ -1,0 +1,46 @@
+factor,level,annual_volume,baseline_ranking,ranking,winner_changes,ranking_changes
+requirement,peak_350,100,BS < RH < QDD,BS < RH < QDD,False,False
+requirement,peak_350,1000,BS < RH < QDD,BS < RH < QDD,False,False
+requirement,peak_350,10000,RH < QDD < BS,RH < QDD < BS,False,False
+requirement,peak_350,100000,QDD < RH < BS,RH < QDD < BS,True,True
+requirement,peak_350,1000000,RH < QDD < BS,RH < QDD < BS,False,False
+requirement,speed_15,100,BS < RH < QDD,BS < QDD,False,True
+requirement,speed_15,1000,BS < RH < QDD,BS < QDD,False,True
+requirement,speed_15,10000,RH < QDD < BS,QDD < BS,True,True
+requirement,speed_15,100000,QDD < RH < BS,QDD < BS,False,True
+requirement,speed_15,1000000,RH < QDD < BS,QDD < BS,True,True
+requirement,speed_8,100,BS < RH < QDD,BS < RH < QDD,False,False
+requirement,speed_8,1000,BS < RH < QDD,BS < RH < QDD,False,False
+requirement,speed_8,10000,RH < QDD < BS,RH < BS < QDD,False,True
+requirement,speed_8,100000,QDD < RH < BS,RH < QDD < BS,True,True
+requirement,speed_8,1000000,RH < QDD < BS,RH < QDD < BS,False,False
+requirement,cont_ratio_0.5,100,BS < RH < QDD,BS < RH < QDD,False,False
+requirement,cont_ratio_0.5,1000,BS < RH < QDD,BS < RH < QDD,False,False
+requirement,cont_ratio_0.5,10000,RH < QDD < BS,RH < QDD < BS,False,False
+requirement,cont_ratio_0.5,100000,QDD < RH < BS,RH < QDD < BS,True,True
+requirement,cont_ratio_0.5,1000000,RH < QDD < BS,RH < QDD < BS,False,False
+cots_basis,annual,100,BS < RH < QDD,BS < RH < QDD,False,False
+cots_basis,annual,1000,BS < RH < QDD,BS < RH < QDD,False,False
+cots_basis,annual,10000,RH < QDD < BS,RH < QDD < BS,False,False
+cots_basis,annual,100000,QDD < RH < BS,QDD < RH < BS,False,False
+cots_basis,annual,1000000,RH < QDD < BS,RH < QDD < BS,False,False
+brake,excluded,100,BS < RH < QDD,BS < QDD < RH,False,True
+brake,excluded,1000,BS < RH < QDD,BS < QDD < RH,False,True
+brake,excluded,10000,RH < QDD < BS,QDD < RH < BS,True,True
+brake,excluded,100000,QDD < RH < BS,QDD < RH < BS,False,False
+brake,excluded,1000000,RH < QDD < BS,QDD < RH < BS,True,True
+qdd_output,compact_crb,100,BS < RH < QDD,BS < RH < QDD,False,False
+qdd_output,compact_crb,1000,BS < RH < QDD,BS < QDD < RH,False,True
+qdd_output,compact_crb,10000,RH < QDD < BS,QDD < RH < BS,True,True
+qdd_output,compact_crb,100000,QDD < RH < BS,QDD < RH < BS,False,False
+qdd_output,compact_crb,1000000,RH < QDD < BS,QDD < RH < BS,True,True
+joint_bearing,thin_section,100,BS < RH < QDD,BS < RH < QDD,False,False
+joint_bearing,thin_section,1000,BS < RH < QDD,BS < QDD < RH,False,True
+joint_bearing,thin_section,10000,RH < QDD < BS,QDD < RH < BS,True,True
+joint_bearing,thin_section,100000,QDD < RH < BS,QDD < RH < BS,False,False
+joint_bearing,thin_section,1000000,RH < QDD < BS,QDD < RH < BS,True,True
+joint_bearing,pivot_excluded,100,BS < RH < QDD,BS < RH < QDD,False,False
+joint_bearing,pivot_excluded,1000,BS < RH < QDD,BS < RH < QDD,False,False
+joint_bearing,pivot_excluded,10000,RH < QDD < BS,BS < RH < QDD,True,True
+joint_bearing,pivot_excluded,100000,QDD < RH < BS,BS < QDD < RH,True,True
+joint_bearing,pivot_excluded,1000000,RH < QDD < BS,BS < RH < QDD,True,True

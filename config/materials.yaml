@@ -1,0 +1,132 @@
+# Engineering Raw Material Prices & Volume Bulk Discount Schedule (USD/kg, 2025-2026 baseline)
+# Commodity price scaling follows Hemsen et al. (2023, L22 p. 118: ~13% copper/metal bulk discount from low volume to >=100k/yr).
+
+material_volume_discount:
+  # Multiplier on baseline low-volume (V=100) material price as annual volume scales (Hemsen L22 p. 118)
+  100: 1.15
+  1000: 1.00
+  10000: 0.93
+  100000: 0.87
+  1000000: 0.84
+
+scrap_recovery_credit_fraction:
+  value: 0.25
+  units: "fraction"
+  tag: "ASSUMED"
+  low: 0.10
+  high: 0.40
+  rationale: "Net scrap metal recycle value (chips/turnings/punch skeleton) as fraction of virgin stock cost."
+
+materials:
+  aluminum_7075_t6:
+    price_usd_kg:
+      value: 4.50
+      units: "USD/kg"
+      tag: "ASSUMED"
+      low: 3.50
+      high: 6.00
+      rationale: "2025-2026 aerospace/structural 7075-T6 bar/plate wholesale-to-distributor range ($3.50-$4.65/kg wholesale, higher for small-lot bar stock)."
+    scrap_credit: true
+  aluminum_6061_t6:
+    price_usd_kg:
+      value: 3.60
+      units: "USD/kg"
+      tag: "ASSUMED"
+      low: 2.80
+      high: 4.80
+      rationale: "Standard 6061-T6 bar/extrusion stock (~20% below 7075-T6)."
+    scrap_credit: true
+  aluminum_a380_diecast:
+    price_usd_kg:
+      value: 3.10
+      units: "USD/kg"
+      tag: "ASSUMED"
+      low: 2.40
+      high: 4.00
+      rationale: "Secondary high-pressure die-casting aluminum ingot (A380/ADC12) tracked to LME aluminum (~$2.80-$3.10/kg)."
+    scrap_credit: true
+  steel_4340_sncm439:
+    price_usd_kg:
+      value: 4.10
+      units: "USD/kg"
+      tag: "ASSUMED"
+      low: 2.90
+      high: 5.50
+      rationale: "Vacuum-degassed Ni-Cr-Mo alloy steel (4340 / SNCM439 for flexsplines & hardened gears; base 4340 bar $2.80-$4.50/kg + clean-steel premium)."
+    scrap_credit: true
+  steel_4140_20mncr5:
+    price_usd_kg:
+      value: 3.20
+      units: "USD/kg"
+      tag: "ASSUMED"
+      low: 2.30
+      high: 4.30
+      rationale: "Standard Cr-Mo / case-hardening gear and shaft alloy steel bar."
+    scrap_credit: true
+  steel_52100_bearing:
+    price_usd_kg:
+      value: 3.80
+      units: "USD/kg"
+      tag: "ASSUMED"
+      low: 2.80
+      high: 5.00
+      rationale: "High-carbon chrome bearing/ball-screw/roller-screw steel (52100 / 100Cr6 / SUJ2)."
+    scrap_credit: true
+  steel_1018_backiron:
+    price_usd_kg:
+      value: 2.10
+      units: "USD/kg"
+      tag: "ASSUMED"
+      low: 1.50
+      high: 2.90
+      rationale: "Low-carbon ferromagnetic rotor back-iron steel bar/tube."
+    scrap_credit: true
+  electrical_steel_no20:
+    price_usd_kg:
+      value: 2.90
+      units: "USD/kg"
+      tag: "DERIVED"
+      formula: "hemsen_035mm_eur_kg * (0.35 / thickness_mm) * eur_to_usd * robotics_thin_grade_factor"
+      inputs:
+        hemsen_035mm_eur_kg: 1.00
+        thickness_mm: 0.20
+        eur_to_usd: 1.08
+        robotics_thin_grade_factor: 1.53
+      note: "Anchored to Hemsen et al. (2023, L22 p. 118: 1.00 EUR/kg at 0.35 mm, scaling as 0.35/d -> 1.75 EUR/kg at 0.20 mm) adjusted for 2025-2026 thin NO20 non-oriented electrical steel ($2.20-$3.80/kg)."
+    scrap_credit: true
+  copper_magnet_wire:
+    price_usd_kg:
+      value: 10.50
+      units: "USD/kg"
+      tag: "ASSUMED"
+      low: 8.60
+      high: 13.50
+      rationale: "Class H enameled fine-gauge copper magnet wire ($8.65-$9.50/kg wholesale baseline + Class H polyimide enamel & fine-gauge drawing premium)."
+    scrap_credit: true
+  ndfeb_sintered_sh:
+    price_usd_kg:
+      value: 145.00
+      units: "USD/kg"
+      tag: "ASSUMED"
+      low: 85.00
+      high: 230.00
+      rationale: "Finished coated sintered NdFeB high-temp SH/H-grade arc magnets (2025-2026 commercial range $90-$220+/kg; cf. Hemsen L22 p. 118 ~66.45 EUR/kg N38 base x 48/38 energy-product scaling + Dy/Tb heavy rare-earth premium; explicit magnet-price swing tested in Phase 6!)."
+    scrap_credit: false
+  polymer_pa66_gf30:
+    price_usd_kg:
+      value: 6.50
+      units: "USD/kg"
+      tag: "ASSUMED"
+      low: 4.50
+      high: 9.50
+      rationale: "30% glass-filled PA66 / PTFE-acetal engineering resin pellets (and SLS PA12 powder premium handled via process route)."
+    scrap_credit: false
+  sls_pa12_powder:
+    price_usd_kg:
+      value: 68.00
+      units: "USD/kg"
+      tag: "ASSUMED"
+      low: 45.00
+      high: 95.00
+      rationale: "Industrial SLS nylon powder / engineering SLA resin for low-volume additive non-structural caps & guides."
+    scrap_credit: false

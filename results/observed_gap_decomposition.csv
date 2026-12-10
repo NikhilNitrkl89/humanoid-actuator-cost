@@ -1,0 +1,10 @@
+benchmark_id,evidence_tier,observed_usd,c_mfg_at_stated_volume_usd,c_mfg_v1m_usd,observed_to_v1m_ratio,log_share_volume_pct,log_share_markup_pct,log_share_unexplained_pct
+CAL_QDD_AK10_9,primary,698.9,280.47,51.4,13.6,65.0,18.2,16.7
+CAL_LIN_THK_BNK2010,primary,782.34,141.84,37.79,20.7,43.6,25.6,30.7
+VAL_RH_SHG25_COMPSET,indicative,800.0,219.81,49.23,16.25,53.7,27.8,18.5
+VAL_RH_ZEROERR_EROB110I,indicative,1272.0,503.68,130.49,9.75,59.3,34.1,6.6
+VAL_LIN_MISUMI_BSS2010_250,primary,536.05,217.63,33.58,15.96,67.5,28.0,4.5
+VAL_LIN_IND_CYLINDER,indicative,2500.0,774.02,156.38,15.99,57.7,28.0,14.3
+VAL_PRS_HUMANOID_BENCH,indicative,2025.0,434.22,100.75,20.1,48.7,25.9,25.4
+VAL_QDD_UNITREE_A1,primary,500.0,180.05,45.24,11.05,57.5,19.8,22.7
+VAL_QDD_AK80_9,primary,660.0,261.49,43.97,15.01,65.8,28.7,5.5

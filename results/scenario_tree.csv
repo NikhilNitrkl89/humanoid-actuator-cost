@@ -1,0 +1,501 @@
+joint_bearing,qdd_output,brake,cots_basis,requirement,n_factors_changed,annual_volume,cost_RH,cost_BS,cost_QDD,cheapest,second,margin_to_second_pct,ranking
+equal_crb,large_crb,required,cumulative,baseline,0,100,1585.36,1448.9,1647.38,BS,RH,9.42,BS < RH < QDD
+equal_crb,large_crb,required,cumulative,baseline,0,1000,808.31,782.8,823.89,BS,RH,3.26,BS < RH < QDD
+equal_crb,large_crb,required,cumulative,baseline,0,10000,354.38,365.9,362.48,RH,QDD,2.29,RH < QDD < BS
+equal_crb,large_crb,required,cumulative,baseline,0,100000,231.75,242.59,228.89,QDD,RH,1.25,QDD < RH < BS
+equal_crb,large_crb,required,cumulative,baseline,0,1000000,198.63,212.7,200.13,RH,QDD,0.75,RH < QDD < BS
+equal_crb,large_crb,required,cumulative,peak_350,1,100,1701.62,1560.0,1791.77,BS,RH,9.08,BS < RH < QDD
+equal_crb,large_crb,required,cumulative,peak_350,1,1000,855.61,838.52,878.2,BS,RH,2.04,BS < RH < QDD
+equal_crb,large_crb,required,cumulative,peak_350,1,10000,383.22,400.71,398.27,RH,QDD,3.93,RH < QDD < BS
+equal_crb,large_crb,required,cumulative,peak_350,1,100000,250.29,269.01,255.72,RH,QDD,2.17,RH < QDD < BS
+equal_crb,large_crb,required,cumulative,peak_350,1,1000000,218.59,237.2,226.1,RH,QDD,3.43,RH < QDD < BS
+equal_crb,large_crb,required,cumulative,speed_15,1,100,,1485.48,1656.48,BS,QDD,11.51,BS < QDD
+equal_crb,large_crb,required,cumulative,speed_15,1,1000,,809.47,830.24,BS,QDD,2.57,BS < QDD
+equal_crb,large_crb,required,cumulative,speed_15,1,10000,,382.7,366.17,QDD,BS,4.51,QDD < BS
+equal_crb,large_crb,required,cumulative,speed_15,1,100000,,255.02,231.35,QDD,BS,10.23,QDD < BS
+equal_crb,large_crb,required,cumulative,speed_15,1,1000000,,224.44,202.59,QDD,BS,10.78,QDD < BS
+equal_crb,large_crb,required,cumulative,speed_8,1,100,1479.66,1399.11,1634.7,BS,RH,5.76,BS < RH < QDD
+equal_crb,large_crb,required,cumulative,speed_8,1,1000,764.67,754.33,815.09,BS,RH,1.37,BS < RH < QDD
+equal_crb,large_crb,required,cumulative,speed_8,1,10000,328.49,348.62,357.37,RH,BS,6.13,RH < BS < QDD
+equal_crb,large_crb,required,cumulative,speed_8,1,100000,211.25,228.43,225.45,RH,QDD,6.72,RH < QDD < BS
+equal_crb,large_crb,required,cumulative,speed_8,1,1000000,180.51,201.07,196.69,RH,QDD,8.96,RH < QDD < BS
+equal_crb,large_crb,required,cumulative,cont_ratio_0.5,1,100,1613.92,1512.64,1689.46,BS,RH,6.7,BS < RH < QDD
+equal_crb,large_crb,required,cumulative,cont_ratio_0.5,1,1000,823.74,811.38,847.86,BS,RH,1.52,BS < RH < QDD
+equal_crb,large_crb,required,cumulative,cont_ratio_0.5,1,10000,364.19,384.14,378.54,RH,QDD,3.94,RH < QDD < BS
+equal_crb,large_crb,required,cumulative,cont_ratio_0.5,1,100000,240.27,256.54,241.77,RH,QDD,0.63,RH < QDD < BS
+equal_crb,large_crb,required,cumulative,cont_ratio_0.5,1,1000000,205.39,225.98,212.04,RH,QDD,3.24,RH < QDD < BS
+equal_crb,large_crb,required,annual,baseline,1,100,1797.53,1697.45,1879.42,BS,RH,5.9,BS < RH < QDD
+equal_crb,large_crb,required,annual,baseline,1,1000,942.16,938.54,967.79,BS,RH,0.39,BS < RH < QDD
+equal_crb,large_crb,required,annual,baseline,1,10000,434.52,460.42,448.27,RH,QDD,3.16,RH < QDD < BS
+equal_crb,large_crb,required,annual,baseline,1,100000,268.91,282.43,267.45,QDD,RH,0.55,QDD < RH < BS
+equal_crb,large_crb,required,annual,baseline,1,1000000,208.91,222.98,210.4,RH,QDD,0.71,RH < QDD < BS
+equal_crb,large_crb,required,annual,peak_350,2,100,1920.68,1819.07,2034.54,BS,RH,5.59,BS < RH < QDD
+equal_crb,large_crb,required,annual,peak_350,2,1000,995.18,1003.28,1030.12,RH,BS,0.81,RH < BS < QDD
+equal_crb,large_crb,required,annual,peak_350,2,10000,467.65,502.12,489.56,RH,QDD,4.68,RH < QDD < BS
+equal_crb,large_crb,required,annual,peak_350,2,100000,289.35,312.02,296.77,RH,QDD,2.57,RH < QDD < BS
+equal_crb,large_crb,required,annual,peak_350,2,1000000,228.87,247.48,236.36,RH,QDD,3.27,RH < QDD < BS
+equal_crb,large_crb,required,annual,speed_15,2,100,,1742.41,1890.53,BS,QDD,8.5,BS < QDD
+equal_crb,large_crb,required,annual,speed_15,2,1000,,972.32,976.16,BS,QDD,0.4,BS < QDD
+equal_crb,large_crb,required,annual,speed_15,2,10000,,482.62,453.65,QDD,BS,6.39,QDD < BS
+equal_crb,large_crb,required,annual,speed_15,2,100000,,297.34,270.61,QDD,BS,9.88,QDD < BS
+equal_crb,large_crb,required,annual,speed_15,2,1000000,,234.72,212.86,QDD,BS,10.27,QDD < BS
+equal_crb,large_crb,required,annual,speed_8,2,100,1684.28,1640.64,1863.81,BS,RH,2.66,BS < RH < QDD
+equal_crb,large_crb,required,annual,speed_8,2,1000,892.73,903.83,956.15,RH,BS,1.24,RH < BS < QDD
+equal_crb,large_crb,required,annual,speed_8,2,10000,404.5,438.27,440.82,RH,BS,8.35,RH < BS < QDD
+equal_crb,large_crb,required,annual,speed_8,2,100000,246.59,266.12,263.07,RH,QDD,6.68,RH < QDD < BS
+equal_crb,large_crb,required,annual,speed_8,2,1000000,190.8,211.35,206.95,RH,QDD,8.47,RH < QDD < BS
+equal_crb,large_crb,required,annual,cont_ratio_0.5,2,100,1829.23,1766.23,1928.81,BS,RH,3.57,BS < RH < QDD
+equal_crb,large_crb,required,annual,cont_ratio_0.5,2,1000,959.51,970.28,996.41,RH,BS,1.12,RH < BS < QDD
+equal_crb,large_crb,required,annual,cont_ratio_0.5,2,10000,445.42,480.49,467.03,RH,QDD,4.85,RH < QDD < BS
+equal_crb,large_crb,required,annual,cont_ratio_0.5,2,100000,277.97,297.29,281.65,RH,QDD,1.32,RH < QDD < BS
+equal_crb,large_crb,required,annual,cont_ratio_0.5,2,1000000,215.67,236.26,222.3,RH,QDD,3.08,RH < QDD < BS
+equal_crb,large_crb,excluded,cumulative,baseline,1,100,1537.12,1372.14,1534.83,BS,QDD,11.86,BS < QDD < RH
+equal_crb,large_crb,excluded,cumulative,baseline,1,1000,780.11,737.84,757.87,BS,QDD,2.71,BS < QDD < RH
+equal_crb,large_crb,excluded,cumulative,baseline,1,10000,337.94,339.7,324.01,QDD,RH,4.3,QDD < RH < BS
+equal_crb,large_crb,excluded,cumulative,baseline,1,100000,221.47,226.19,204.82,QDD,RH,8.13,QDD < RH < BS
+equal_crb,large_crb,excluded,cumulative,baseline,1,1000000,188.35,196.31,176.06,QDD,RH,6.98,QDD < RH < BS
+equal_crb,large_crb,excluded,cumulative,peak_350,2,100,1645.77,1471.13,1661.46,BS,RH,11.87,BS < RH < QDD
+equal_crb,large_crb,excluded,cumulative,peak_350,2,1000,822.94,786.44,801.73,BS,QDD,1.94,BS < QDD < RH
+equal_crb,large_crb,excluded,cumulative,peak_350,2,10000,364.17,370.36,353.7,QDD,RH,2.96,QDD < RH < BS
+equal_crb,large_crb,excluded,cumulative,peak_350,2,100000,238.37,250.03,227.84,QDD,RH,4.63,QDD < RH < BS
+equal_crb,large_crb,excluded,cumulative,peak_350,2,1000000,206.68,218.21,198.21,QDD,RH,4.27,QDD < RH < BS
+equal_crb,large_crb,excluded,cumulative,speed_15,2,100,,1398.77,1543.93,BS,QDD,10.38,BS < QDD
+equal_crb,large_crb,excluded,cumulative,speed_15,2,1000,,758.66,764.23,BS,QDD,0.73,BS < QDD
+equal_crb,large_crb,excluded,cumulative,speed_15,2,10000,,353.09,327.7,QDD,BS,7.75,QDD < BS
+equal_crb,large_crb,excluded,cumulative,speed_15,2,100000,,236.5,207.28,QDD,BS,14.09,QDD < BS
+equal_crb,large_crb,excluded,cumulative,speed_15,2,1000000,,205.91,178.52,QDD,BS,15.34,QDD < BS
+equal_crb,large_crb,excluded,cumulative,speed_8,2,100,1441.7,1328.45,1522.15,BS,RH,8.52,BS < RH < QDD
+equal_crb,large_crb,excluded,cumulative,speed_8,2,1000,742.49,712.95,749.07,BS,RH,4.14,BS < RH < QDD
+equal_crb,large_crb,excluded,cumulative,speed_8,2,10000,315.56,324.51,318.9,RH,QDD,1.06,RH < QDD < BS
+equal_crb,large_crb,excluded,cumulative,speed_8,2,100000,203.16,213.35,201.38,QDD,RH,0.88,QDD < RH < BS
+equal_crb,large_crb,excluded,cumulative,speed_8,2,1000000,172.43,185.98,172.62,RH,QDD,0.11,RH < QDD < BS
+equal_crb,large_crb,excluded,cumulative,cont_ratio_0.5,2,100,1558.27,1424.07,1559.6,BS,RH,9.42,BS < RH < QDD
+equal_crb,large_crb,excluded,cumulative,cont_ratio_0.5,2,1000,791.18,759.48,771.65,BS,QDD,1.6,BS < QDD < RH
+equal_crb,large_crb,excluded,cumulative,cont_ratio_0.5,2,10000,345.21,353.89,334.13,QDD,RH,3.32,QDD < RH < BS
+equal_crb,large_crb,excluded,cumulative,cont_ratio_0.5,2,100000,228.4,237.62,213.99,QDD,RH,6.73,QDD < RH < BS
+equal_crb,large_crb,excluded,cumulative,cont_ratio_0.5,2,1000000,193.51,207.06,184.25,QDD,RH,5.02,QDD < RH < BS
+equal_crb,large_crb,excluded,annual,baseline,2,100,1727.71,1586.79,1717.67,BS,QDD,8.25,BS < QDD < RH
+equal_crb,large_crb,excluded,annual,baseline,2,1000,901.02,872.97,871.51,QDD,BS,0.17,QDD < BS < RH
+equal_crb,large_crb,excluded,annual,baseline,2,10000,410.54,422.2,392.15,QDD,RH,4.69,QDD < RH < BS
+equal_crb,large_crb,excluded,annual,baseline,2,100000,254.94,260.16,234.74,QDD,RH,8.6,QDD < RH < BS
+equal_crb,large_crb,excluded,annual,baseline,2,1000000,198.63,206.59,186.33,QDD,RH,6.6,QDD < RH < BS
+equal_crb,large_crb,excluded,annual,peak_350,3,100,1839.95,1691.1,1847.5,BS,RH,8.8,BS < RH < QDD
+equal_crb,large_crb,excluded,annual,peak_350,3,1000,947.53,927.32,918.6,QDD,BS,0.95,QDD < BS < RH
+equal_crb,large_crb,excluded,annual,peak_350,3,10000,439.88,457.85,424.56,QDD,RH,3.61,QDD < RH < BS
+equal_crb,large_crb,excluded,annual,peak_350,3,100000,273.16,286.22,258.89,QDD,RH,5.51,QDD < RH < BS
+equal_crb,large_crb,excluded,annual,peak_350,3,1000000,216.96,228.49,208.48,QDD,RH,4.07,QDD < RH < BS
+equal_crb,large_crb,excluded,annual,speed_15,3,100,,1617.53,1728.78,BS,QDD,6.88,BS < QDD
+equal_crb,large_crb,excluded,annual,speed_15,3,1000,,898.22,879.88,QDD,BS,2.08,QDD < BS
+equal_crb,large_crb,excluded,annual,speed_15,3,10000,,439.43,397.54,QDD,BS,10.54,QDD < BS
+equal_crb,large_crb,excluded,annual,speed_15,3,100000,,272.17,237.9,QDD,BS,14.4,QDD < BS
+equal_crb,large_crb,excluded,annual,speed_15,3,1000000,,216.2,188.79,QDD,BS,14.52,QDD < BS
+equal_crb,large_crb,excluded,annual,speed_8,3,100,1629.23,1538.7,1702.06,BS,RH,5.88,BS < RH < QDD
+equal_crb,large_crb,excluded,annual,speed_8,3,1000,860.38,843.49,859.87,BS,QDD,1.94,BS < QDD < RH
+equal_crb,large_crb,excluded,annual,speed_8,3,10000,385.65,403.1,384.7,QDD,RH,0.25,QDD < RH < BS
+equal_crb,large_crb,excluded,annual,speed_8,3,100000,235.61,245.62,230.37,QDD,RH,2.27,QDD < RH < BS
+equal_crb,large_crb,excluded,annual,speed_8,3,1000000,182.71,196.26,182.88,RH,QDD,0.09,RH < QDD < BS
+equal_crb,large_crb,excluded,annual,cont_ratio_0.5,3,100,1748.78,1638.7,1742.41,BS,QDD,6.33,BS < QDD < RH
+equal_crb,large_crb,excluded,annual,cont_ratio_0.5,3,1000,912.02,894.58,885.26,QDD,BS,1.05,QDD < BS < RH
+equal_crb,large_crb,excluded,annual,cont_ratio_0.5,3,10000,417.75,436.38,402.25,QDD,RH,3.85,QDD < RH < BS
+equal_crb,large_crb,excluded,annual,cont_ratio_0.5,3,100000,261.84,271.57,243.9,QDD,RH,7.36,QDD < RH < BS
+equal_crb,large_crb,excluded,annual,cont_ratio_0.5,3,1000000,203.8,217.34,194.52,QDD,RH,4.77,QDD < RH < BS
+equal_crb,compact_crb,required,cumulative,baseline,1,100,1585.36,1448.9,1616.25,BS,RH,9.42,BS < RH < QDD
+equal_crb,compact_crb,required,cumulative,baseline,1,1000,808.31,782.8,805.74,BS,QDD,2.93,BS < QDD < RH
+equal_crb,compact_crb,required,cumulative,baseline,1,10000,354.38,365.9,351.94,QDD,RH,0.69,QDD < RH < BS
+equal_crb,compact_crb,required,cumulative,baseline,1,100000,231.75,242.59,220.36,QDD,RH,5.17,QDD < RH < BS
+equal_crb,compact_crb,required,cumulative,baseline,1,1000000,198.63,212.7,191.6,QDD,RH,3.67,QDD < RH < BS
+equal_crb,compact_crb,required,cumulative,peak_350,2,100,1701.62,1560.0,1760.63,BS,RH,9.08,BS < RH < QDD
+equal_crb,compact_crb,required,cumulative,peak_350,2,1000,855.61,838.52,860.05,BS,RH,2.04,BS < RH < QDD
+equal_crb,compact_crb,required,cumulative,peak_350,2,10000,383.22,400.71,387.73,RH,QDD,1.18,RH < QDD < BS
+equal_crb,compact_crb,required,cumulative,peak_350,2,100000,250.29,269.01,247.19,QDD,RH,1.25,QDD < RH < BS
+equal_crb,compact_crb,required,cumulative,peak_350,2,1000000,218.59,237.2,217.56,QDD,RH,0.47,QDD < RH < BS
+equal_crb,compact_crb,required,cumulative,speed_15,2,100,,1485.48,1625.34,BS,QDD,9.42,BS < QDD
+equal_crb,compact_crb,required,cumulative,speed_15,2,1000,,809.47,812.1,BS,QDD,0.32,BS < QDD
+equal_crb,compact_crb,required,cumulative,speed_15,2,10000,,382.7,355.64,QDD,BS,7.61,QDD < BS
+equal_crb,compact_crb,required,cumulative,speed_15,2,100000,,255.02,222.82,QDD,BS,14.45,QDD < BS
+equal_crb,compact_crb,required,cumulative,speed_15,2,1000000,,224.44,194.06,QDD,BS,15.65,QDD < BS
+equal_crb,compact_crb,required,cumulative,speed_8,2,100,1479.66,1399.11,1603.57,BS,RH,5.76,BS < RH < QDD
+equal_crb,compact_crb,required,cumulative,speed_8,2,1000,764.67,754.33,796.94,BS,RH,1.37,BS < RH < QDD
+equal_crb,compact_crb,required,cumulative,speed_8,2,10000,328.49,348.62,346.84,RH,QDD,5.59,RH < QDD < BS
+equal_crb,compact_crb,required,cumulative,speed_8,2,100000,211.25,228.43,216.92,RH,QDD,2.68,RH < QDD < BS
+equal_crb,compact_crb,required,cumulative,speed_8,2,1000000,180.51,201.07,188.16,RH,QDD,4.23,RH < QDD < BS
+equal_crb,compact_crb,required,cumulative,cont_ratio_0.5,2,100,1613.92,1512.64,1658.32,BS,RH,6.7,BS < RH < QDD
+equal_crb,compact_crb,required,cumulative,cont_ratio_0.5,2,1000,823.74,811.38,829.71,BS,RH,1.52,BS < RH < QDD
+equal_crb,compact_crb,required,cumulative,cont_ratio_0.5,2,10000,364.19,384.14,368.0,RH,QDD,1.05,RH < QDD < BS
+equal_crb,compact_crb,required,cumulative,cont_ratio_0.5,2,100000,240.27,256.54,233.24,QDD,RH,3.01,QDD < RH < BS
+equal_crb,compact_crb,required,cumulative,cont_ratio_0.5,2,1000000,205.39,225.98,203.51,QDD,RH,0.92,QDD < RH < BS
+equal_crb,compact_crb,required,annual,baseline,2,100,1797.53,1697.45,1834.01,BS,RH,5.9,BS < RH < QDD
+equal_crb,compact_crb,required,annual,baseline,2,1000,942.16,938.54,941.32,BS,QDD,0.3,BS < QDD < RH
+equal_crb,compact_crb,required,annual,baseline,2,10000,434.52,460.42,432.9,QDD,RH,0.37,QDD < RH < BS
+equal_crb,compact_crb,required,annual,baseline,2,100000,268.91,282.43,258.49,QDD,RH,4.03,QDD < RH < BS
+equal_crb,compact_crb,required,annual,baseline,2,1000000,208.91,222.98,201.86,QDD,RH,3.49,QDD < RH < BS
+equal_crb,compact_crb,required,annual,peak_350,3,100,1920.68,1819.07,1989.13,BS,RH,5.59,BS < RH < QDD
+equal_crb,compact_crb,required,annual,peak_350,3,1000,995.18,1003.28,1003.66,RH,BS,0.81,RH < BS < QDD
+equal_crb,compact_crb,required,annual,peak_350,3,10000,467.65,502.12,474.19,RH,QDD,1.4,RH < QDD < BS
+equal_crb,compact_crb,required,annual,peak_350,3,100000,289.35,312.02,287.81,QDD,RH,0.53,QDD < RH < BS
+equal_crb,compact_crb,required,annual,peak_350,3,1000000,228.87,247.48,227.83,QDD,RH,0.46,QDD < RH < BS
+equal_crb,compact_crb,required,annual,speed_15,3,100,,1742.41,1845.12,BS,QDD,5.89,BS < QDD
+equal_crb,compact_crb,required,annual,speed_15,3,1000,,972.32,949.7,QDD,BS,2.38,QDD < BS
+equal_crb,compact_crb,required,annual,speed_15,3,10000,,482.62,438.28,QDD,BS,10.12,QDD < BS
+equal_crb,compact_crb,required,annual,speed_15,3,100000,,297.34,261.65,QDD,BS,13.64,QDD < BS
+equal_crb,compact_crb,required,annual,speed_15,3,1000000,,234.72,204.32,QDD,BS,14.88,QDD < BS
+equal_crb,compact_crb,required,annual,speed_8,3,100,1684.28,1640.64,1818.4,BS,RH,2.66,BS < RH < QDD
+equal_crb,compact_crb,required,annual,speed_8,3,1000,892.73,903.83,929.68,RH,BS,1.24,RH < BS < QDD
+equal_crb,compact_crb,required,annual,speed_8,3,10000,404.5,438.27,425.45,RH,QDD,5.18,RH < QDD < BS
+equal_crb,compact_crb,required,annual,speed_8,3,100000,246.59,266.12,254.11,RH,QDD,3.05,RH < QDD < BS
+equal_crb,compact_crb,required,annual,speed_8,3,1000000,190.8,211.35,198.42,RH,QDD,4.0,RH < QDD < BS
+equal_crb,compact_crb,required,annual,cont_ratio_0.5,3,100,1829.23,1766.23,1883.4,BS,RH,3.57,BS < RH < QDD
+equal_crb,compact_crb,required,annual,cont_ratio_0.5,3,1000,959.51,970.28,969.94,RH,QDD,1.09,RH < QDD < BS
+equal_crb,compact_crb,required,annual,cont_ratio_0.5,3,10000,445.42,480.49,451.66,RH,QDD,1.4,RH < QDD < BS
+equal_crb,compact_crb,required,annual,cont_ratio_0.5,3,100000,277.97,297.29,272.7,QDD,RH,1.93,QDD < RH < BS
+equal_crb,compact_crb,required,annual,cont_ratio_0.5,3,1000000,215.67,236.26,213.77,QDD,RH,0.89,QDD < RH < BS
+equal_crb,compact_crb,excluded,cumulative,baseline,2,100,1537.12,1372.14,1503.69,BS,QDD,9.59,BS < QDD < RH
+equal_crb,compact_crb,excluded,cumulative,baseline,2,1000,780.11,737.84,739.72,BS,QDD,0.26,BS < QDD < RH
+equal_crb,compact_crb,excluded,cumulative,baseline,2,10000,337.94,339.7,313.47,QDD,RH,7.81,QDD < RH < BS
+equal_crb,compact_crb,excluded,cumulative,baseline,2,100000,221.47,226.19,196.29,QDD,RH,12.83,QDD < RH < BS
+equal_crb,compact_crb,excluded,cumulative,baseline,2,1000000,188.35,196.31,167.53,QDD,RH,12.43,QDD < RH < BS
+equal_crb,compact_crb,excluded,cumulative,peak_350,3,100,1645.77,1471.13,1630.32,BS,QDD,10.82,BS < QDD < RH
+equal_crb,compact_crb,excluded,cumulative,peak_350,3,1000,822.94,786.44,783.58,QDD,BS,0.36,QDD < BS < RH
+equal_crb,compact_crb,excluded,cumulative,peak_350,3,10000,364.17,370.36,343.16,QDD,RH,6.12,QDD < RH < BS
+equal_crb,compact_crb,excluded,cumulative,peak_350,3,100000,238.37,250.03,219.3,QDD,RH,8.7,QDD < RH < BS
+equal_crb,compact_crb,excluded,cumulative,peak_350,3,1000000,206.68,218.21,189.68,QDD,RH,8.96,QDD < RH < BS
+equal_crb,compact_crb,excluded,cumulative,speed_15,3,100,,1398.77,1512.79,BS,QDD,8.15,BS < QDD
+equal_crb,compact_crb,excluded,cumulative,speed_15,3,1000,,758.66,746.08,QDD,BS,1.69,QDD < BS
+equal_crb,compact_crb,excluded,cumulative,speed_15,3,10000,,353.09,317.16,QDD,BS,11.33,QDD < BS
+equal_crb,compact_crb,excluded,cumulative,speed_15,3,100000,,236.5,198.75,QDD,BS,18.99,QDD < BS
+equal_crb,compact_crb,excluded,cumulative,speed_15,3,1000000,,205.91,169.99,QDD,BS,21.13,QDD < BS
+equal_crb,compact_crb,excluded,cumulative,speed_8,3,100,1441.7,1328.45,1491.01,BS,RH,8.52,BS < RH < QDD
+equal_crb,compact_crb,excluded,cumulative,speed_8,3,1000,742.49,712.95,730.93,BS,QDD,2.52,BS < QDD < RH
+equal_crb,compact_crb,excluded,cumulative,speed_8,3,10000,315.56,324.51,308.36,QDD,RH,2.34,QDD < RH < BS
+equal_crb,compact_crb,excluded,cumulative,speed_8,3,100000,203.16,213.35,192.85,QDD,RH,5.35,QDD < RH < BS
+equal_crb,compact_crb,excluded,cumulative,speed_8,3,1000000,172.43,185.98,164.09,QDD,RH,5.08,QDD < RH < BS
+equal_crb,compact_crb,excluded,cumulative,cont_ratio_0.5,3,100,1558.27,1424.07,1528.46,BS,QDD,7.33,BS < QDD < RH
+equal_crb,compact_crb,excluded,cumulative,cont_ratio_0.5,3,1000,791.18,759.48,753.51,QDD,BS,0.79,QDD < BS < RH
+equal_crb,compact_crb,excluded,cumulative,cont_ratio_0.5,3,10000,345.21,353.89,323.59,QDD,RH,6.68,QDD < RH < BS
+equal_crb,compact_crb,excluded,cumulative,cont_ratio_0.5,3,100000,228.4,237.62,205.46,QDD,RH,11.17,QDD < RH < BS
+equal_crb,compact_crb,excluded,cumulative,cont_ratio_0.5,3,1000000,193.51,207.06,175.72,QDD,RH,10.12,QDD < RH < BS
+equal_crb,compact_crb,excluded,annual,baseline,3,100,1727.71,1586.79,1672.26,BS,QDD,5.39,BS < QDD < RH
+equal_crb,compact_crb,excluded,annual,baseline,3,1000,901.02,872.97,845.04,QDD,BS,3.3,QDD < BS < RH
+equal_crb,compact_crb,excluded,annual,baseline,3,10000,410.54,422.2,376.78,QDD,RH,8.96,QDD < RH < BS
+equal_crb,compact_crb,excluded,annual,baseline,3,100000,254.94,260.16,225.79,QDD,RH,12.91,QDD < RH < BS
+equal_crb,compact_crb,excluded,annual,baseline,3,1000000,198.63,206.59,177.79,QDD,RH,11.72,QDD < RH < BS
+equal_crb,compact_crb,excluded,annual,peak_350,4,100,1839.95,1691.1,1802.09,BS,QDD,6.56,BS < QDD < RH
+equal_crb,compact_crb,excluded,annual,peak_350,4,1000,947.53,927.32,892.13,QDD,BS,3.94,QDD < BS < RH
+equal_crb,compact_crb,excluded,annual,peak_350,4,10000,439.88,457.85,409.19,QDD,RH,7.5,QDD < RH < BS
+equal_crb,compact_crb,excluded,annual,peak_350,4,100000,273.16,286.22,249.93,QDD,RH,9.29,QDD < RH < BS
+equal_crb,compact_crb,excluded,annual,peak_350,4,1000000,216.96,228.49,199.95,QDD,RH,8.51,QDD < RH < BS
+equal_crb,compact_crb,excluded,annual,speed_15,4,100,,1617.53,1683.37,BS,QDD,4.07,BS < QDD
+equal_crb,compact_crb,excluded,annual,speed_15,4,1000,,898.22,853.42,QDD,BS,5.25,QDD < BS
+equal_crb,compact_crb,excluded,annual,speed_15,4,10000,,439.43,382.17,QDD,BS,14.98,QDD < BS
+equal_crb,compact_crb,excluded,annual,speed_15,4,100000,,272.17,228.95,QDD,BS,18.88,QDD < BS
+equal_crb,compact_crb,excluded,annual,speed_15,4,1000000,,216.2,180.25,QDD,BS,19.94,QDD < BS
+equal_crb,compact_crb,excluded,annual,speed_8,4,100,1629.23,1538.7,1656.65,BS,RH,5.88,BS < RH < QDD
+equal_crb,compact_crb,excluded,annual,speed_8,4,1000,860.38,843.49,833.4,QDD,BS,1.21,QDD < BS < RH
+equal_crb,compact_crb,excluded,annual,speed_8,4,10000,385.65,403.1,369.33,QDD,RH,4.42,QDD < RH < BS
+equal_crb,compact_crb,excluded,annual,speed_8,4,100000,235.61,245.62,221.41,QDD,RH,6.41,QDD < RH < BS
+equal_crb,compact_crb,excluded,annual,speed_8,4,1000000,182.71,196.26,174.35,QDD,RH,4.79,QDD < RH < BS
+equal_crb,compact_crb,excluded,annual,cont_ratio_0.5,4,100,1748.78,1638.7,1697.0,BS,QDD,3.56,BS < QDD < RH
+equal_crb,compact_crb,excluded,annual,cont_ratio_0.5,4,1000,912.02,894.58,858.8,QDD,BS,4.17,QDD < BS < RH
+equal_crb,compact_crb,excluded,annual,cont_ratio_0.5,4,10000,417.75,436.38,386.88,QDD,RH,7.98,QDD < RH < BS
+equal_crb,compact_crb,excluded,annual,cont_ratio_0.5,4,100000,261.84,271.57,234.94,QDD,RH,11.45,QDD < RH < BS
+equal_crb,compact_crb,excluded,annual,cont_ratio_0.5,4,1000000,203.8,217.34,185.99,QDD,RH,9.57,QDD < RH < BS
+thin_section,large_crb,required,cumulative,baseline,1,100,1484.4,1347.93,1515.65,BS,RH,10.12,BS < RH < QDD
+thin_section,large_crb,required,cumulative,baseline,1,1000,749.65,724.14,747.29,BS,QDD,3.2,BS < QDD < RH
+thin_section,large_crb,required,cumulative,baseline,1,10000,320.37,331.9,318.0,QDD,RH,0.75,QDD < RH < BS
+thin_section,large_crb,required,cumulative,baseline,1,100000,208.96,219.8,197.61,QDD,RH,5.74,QDD < RH < BS
+thin_section,large_crb,required,cumulative,baseline,1,1000000,175.85,189.91,168.85,QDD,RH,4.14,QDD < RH < BS
+thin_section,large_crb,required,cumulative,peak_350,2,100,1600.66,1459.03,1660.03,BS,RH,9.71,BS < RH < QDD
+thin_section,large_crb,required,cumulative,peak_350,2,1000,796.95,779.85,801.6,BS,RH,2.19,BS < RH < QDD
+thin_section,large_crb,required,cumulative,peak_350,2,10000,349.21,366.71,353.78,RH,QDD,1.31,RH < QDD < BS
+thin_section,large_crb,required,cumulative,peak_350,2,100000,227.5,246.23,224.44,QDD,RH,1.36,QDD < RH < BS
+thin_section,large_crb,required,cumulative,peak_350,2,1000000,195.81,214.41,194.82,QDD,RH,0.51,QDD < RH < BS
+thin_section,large_crb,required,cumulative,speed_15,2,100,,1384.51,1524.74,BS,QDD,10.13,BS < QDD
+thin_section,large_crb,required,cumulative,speed_15,2,1000,,750.8,753.64,BS,QDD,0.38,BS < QDD
+thin_section,large_crb,required,cumulative,speed_15,2,10000,,348.7,321.69,QDD,BS,8.4,QDD < BS
+thin_section,large_crb,required,cumulative,speed_15,2,100000,,232.23,200.08,QDD,BS,16.07,QDD < BS
+thin_section,large_crb,required,cumulative,speed_15,2,1000000,,201.65,171.31,QDD,BS,17.71,QDD < BS
+thin_section,large_crb,required,cumulative,speed_8,2,100,1378.69,1298.14,1502.97,BS,RH,6.21,BS < RH < QDD
+thin_section,large_crb,required,cumulative,speed_8,2,1000,706.0,695.66,738.49,BS,RH,1.49,BS < RH < QDD
+thin_section,large_crb,required,cumulative,speed_8,2,10000,294.48,314.62,312.89,RH,QDD,6.25,RH < QDD < BS
+thin_section,large_crb,required,cumulative,speed_8,2,100000,188.46,205.65,194.17,RH,QDD,3.03,RH < QDD < BS
+thin_section,large_crb,required,cumulative,speed_8,2,1000000,157.73,178.28,165.41,RH,QDD,4.87,RH < QDD < BS
+thin_section,large_crb,required,cumulative,cont_ratio_0.5,2,100,1512.96,1411.67,1557.72,BS,RH,7.18,BS < RH < QDD
+thin_section,large_crb,required,cumulative,cont_ratio_0.5,2,1000,765.08,752.72,771.26,BS,RH,1.64,BS < RH < QDD
+thin_section,large_crb,required,cumulative,cont_ratio_0.5,2,10000,330.18,350.14,334.06,RH,QDD,1.17,RH < QDD < BS
+thin_section,large_crb,required,cumulative,cont_ratio_0.5,2,100000,217.48,233.75,210.5,QDD,RH,3.32,QDD < RH < BS
+thin_section,large_crb,required,cumulative,cont_ratio_0.5,2,1000000,182.6,203.19,180.76,QDD,RH,1.02,QDD < RH < BS
+thin_section,large_crb,required,annual,baseline,2,100,1649.26,1549.18,1686.28,BS,RH,6.46,BS < RH < QDD
+thin_section,large_crb,required,annual,baseline,2,1000,856.6,852.98,856.07,BS,QDD,0.36,BS < QDD < RH
+thin_section,large_crb,required,annual,baseline,2,10000,384.92,410.83,383.39,QDD,RH,0.4,QDD < RH < BS
+thin_section,large_crb,required,annual,baseline,2,100000,240.0,253.53,229.64,QDD,RH,4.52,QDD < RH < BS
+thin_section,large_crb,required,annual,baseline,2,1000000,186.13,200.2,179.12,QDD,RH,3.91,QDD < RH < BS
+thin_section,large_crb,required,annual,peak_350,3,100,1772.41,1670.8,1841.4,BS,RH,6.08,BS < RH < QDD
+thin_section,large_crb,required,annual,peak_350,3,1000,909.62,917.72,918.41,RH,BS,0.89,RH < BS < QDD
+thin_section,large_crb,required,annual,peak_350,3,10000,418.06,452.52,424.68,RH,QDD,1.58,RH < QDD < BS
+thin_section,large_crb,required,annual,peak_350,3,100000,260.44,283.11,258.96,QDD,RH,0.57,QDD < RH < BS
+thin_section,large_crb,required,annual,peak_350,3,1000000,206.09,224.69,205.08,QDD,RH,0.49,QDD < RH < BS
+thin_section,large_crb,required,annual,speed_15,3,100,,1594.14,1697.39,BS,QDD,6.48,BS < QDD
+thin_section,large_crb,required,annual,speed_15,3,1000,,886.76,864.45,QDD,BS,2.58,QDD < BS
+thin_section,large_crb,required,annual,speed_15,3,10000,,433.02,388.77,QDD,BS,11.38,QDD < BS
+thin_section,large_crb,required,annual,speed_15,3,100000,,268.43,232.8,QDD,BS,15.31,QDD < BS
+thin_section,large_crb,required,annual,speed_15,3,1000000,,211.93,181.58,QDD,BS,16.72,QDD < BS
+thin_section,large_crb,required,annual,speed_8,3,100,1536.01,1492.37,1670.67,BS,RH,2.92,BS < RH < QDD
+thin_section,large_crb,required,annual,speed_8,3,1000,807.17,818.27,844.44,RH,BS,1.38,RH < BS < QDD
+thin_section,large_crb,required,annual,speed_8,3,10000,354.91,388.68,375.94,RH,QDD,5.93,RH < QDD < BS
+thin_section,large_crb,required,annual,speed_8,3,100000,217.69,237.22,225.26,RH,QDD,3.48,RH < QDD < BS
+thin_section,large_crb,required,annual,speed_8,3,1000000,168.01,188.56,175.67,RH,QDD,4.56,RH < QDD < BS
+thin_section,large_crb,required,annual,cont_ratio_0.5,3,100,1680.96,1617.95,1735.67,BS,RH,3.89,BS < RH < QDD
+thin_section,large_crb,required,annual,cont_ratio_0.5,3,1000,873.95,884.72,884.69,RH,QDD,1.23,RH < QDD < BS
+thin_section,large_crb,required,annual,cont_ratio_0.5,3,10000,395.83,430.9,402.15,RH,QDD,1.6,RH < QDD < BS
+thin_section,large_crb,required,annual,cont_ratio_0.5,3,100000,249.07,268.38,243.84,QDD,RH,2.14,QDD < RH < BS
+thin_section,large_crb,required,annual,cont_ratio_0.5,3,1000000,192.88,213.48,191.03,QDD,RH,0.97,QDD < RH < BS
+thin_section,large_crb,excluded,cumulative,baseline,2,100,1436.16,1271.17,1403.09,BS,QDD,10.38,BS < QDD < RH
+thin_section,large_crb,excluded,cumulative,baseline,2,1000,721.44,679.18,681.27,BS,QDD,0.31,BS < QDD < RH
+thin_section,large_crb,excluded,cumulative,baseline,2,10000,303.93,305.69,279.52,QDD,RH,8.73,QDD < RH < BS
+thin_section,large_crb,excluded,cumulative,baseline,2,100000,198.68,203.41,173.54,QDD,RH,14.48,QDD < RH < BS
+thin_section,large_crb,excluded,cumulative,baseline,2,1000000,165.56,173.52,144.78,QDD,RH,14.35,QDD < RH < BS
+thin_section,large_crb,excluded,cumulative,peak_350,3,100,1544.81,1370.16,1529.72,BS,QDD,11.65,BS < QDD < RH
+thin_section,large_crb,excluded,cumulative,peak_350,3,1000,764.27,727.77,725.13,QDD,BS,0.36,QDD < BS < RH
+thin_section,large_crb,excluded,cumulative,peak_350,3,10000,330.17,336.35,309.21,QDD,RH,6.78,QDD < RH < BS
+thin_section,large_crb,excluded,cumulative,peak_350,3,100000,215.59,227.24,196.56,QDD,RH,9.68,QDD < RH < BS
+thin_section,large_crb,excluded,cumulative,peak_350,3,1000000,183.89,195.42,166.94,QDD,RH,10.16,QDD < RH < BS
+thin_section,large_crb,excluded,cumulative,speed_15,3,100,,1297.8,1412.19,BS,QDD,8.81,BS < QDD
+thin_section,large_crb,excluded,cumulative,speed_15,3,1000,,699.99,687.63,QDD,BS,1.8,QDD < BS
+thin_section,large_crb,excluded,cumulative,speed_15,3,10000,,319.09,283.21,QDD,BS,12.67,QDD < BS
+thin_section,large_crb,excluded,cumulative,speed_15,3,100000,,213.71,176.01,QDD,BS,21.42,QDD < BS
+thin_section,large_crb,excluded,cumulative,speed_15,3,1000000,,183.13,147.24,QDD,BS,24.37,QDD < BS
+thin_section,large_crb,excluded,cumulative,speed_8,3,100,1340.73,1227.48,1390.41,BS,RH,9.23,BS < RH < QDD
+thin_section,large_crb,excluded,cumulative,speed_8,3,1000,683.82,654.29,672.48,BS,QDD,2.78,BS < QDD < RH
+thin_section,large_crb,excluded,cumulative,speed_8,3,10000,281.56,290.5,274.42,QDD,RH,2.6,QDD < RH < BS
+thin_section,large_crb,excluded,cumulative,speed_8,3,100000,180.37,190.56,170.1,QDD,RH,6.04,QDD < RH < BS
+thin_section,large_crb,excluded,cumulative,speed_8,3,1000000,149.64,163.19,141.34,QDD,RH,5.87,QDD < RH < BS
+thin_section,large_crb,excluded,cumulative,cont_ratio_0.5,3,100,1457.3,1323.11,1427.86,BS,QDD,7.92,BS < QDD < RH
+thin_section,large_crb,excluded,cumulative,cont_ratio_0.5,3,1000,732.51,700.82,695.05,QDD,BS,0.83,QDD < BS < RH
+thin_section,large_crb,excluded,cumulative,cont_ratio_0.5,3,10000,311.21,319.89,289.64,QDD,RH,7.44,QDD < RH < BS
+thin_section,large_crb,excluded,cumulative,cont_ratio_0.5,3,100000,205.61,214.83,182.71,QDD,RH,12.53,QDD < RH < BS
+thin_section,large_crb,excluded,cumulative,cont_ratio_0.5,3,1000000,170.73,184.27,152.98,QDD,RH,11.6,QDD < RH < BS
+thin_section,large_crb,excluded,annual,baseline,3,100,1579.44,1438.52,1524.53,BS,QDD,5.98,BS < QDD < RH
+thin_section,large_crb,excluded,annual,baseline,3,1000,815.46,787.41,759.79,QDD,BS,3.63,QDD < BS < RH
+thin_section,large_crb,excluded,annual,baseline,3,10000,360.95,372.61,327.28,QDD,RH,10.29,QDD < RH < BS
+thin_section,large_crb,excluded,annual,baseline,3,100000,226.03,231.26,196.93,QDD,RH,14.78,QDD < RH < BS
+thin_section,large_crb,excluded,annual,baseline,3,1000000,175.84,183.8,155.05,QDD,RH,13.41,QDD < RH < BS
+thin_section,large_crb,excluded,annual,peak_350,4,100,1691.68,1542.83,1654.36,BS,QDD,7.23,BS < QDD < RH
+thin_section,large_crb,excluded,annual,peak_350,4,1000,861.97,841.76,806.88,QDD,BS,4.32,QDD < BS < RH
+thin_section,large_crb,excluded,annual,peak_350,4,10000,390.28,408.26,359.68,QDD,RH,8.51,QDD < RH < BS
+thin_section,large_crb,excluded,annual,peak_350,4,100000,244.25,257.31,221.08,QDD,RH,10.48,QDD < RH < BS
+thin_section,large_crb,excluded,annual,peak_350,4,1000000,194.17,205.71,177.2,QDD,RH,9.58,QDD < RH < BS
+thin_section,large_crb,excluded,annual,speed_15,4,100,,1469.26,1535.64,BS,QDD,4.52,BS < QDD
+thin_section,large_crb,excluded,annual,speed_15,4,1000,,812.66,768.17,QDD,BS,5.79,QDD < BS
+thin_section,large_crb,excluded,annual,speed_15,4,10000,,389.84,332.66,QDD,BS,17.19,QDD < BS
+thin_section,large_crb,excluded,annual,speed_15,4,100000,,243.26,200.09,QDD,BS,21.58,QDD < BS
+thin_section,large_crb,excluded,annual,speed_15,4,1000000,,193.41,157.51,QDD,BS,22.79,QDD < BS
+thin_section,large_crb,excluded,annual,speed_8,4,100,1480.95,1390.43,1508.92,BS,RH,6.51,BS < RH < QDD
+thin_section,large_crb,excluded,annual,speed_8,4,1000,774.82,757.93,748.16,QDD,BS,1.31,QDD < BS < RH
+thin_section,large_crb,excluded,annual,speed_8,4,10000,336.06,353.51,319.83,QDD,RH,5.07,QDD < RH < BS
+thin_section,large_crb,excluded,annual,speed_8,4,100000,206.7,216.72,192.55,QDD,RH,7.35,QDD < RH < BS
+thin_section,large_crb,excluded,annual,speed_8,4,1000000,159.92,173.48,151.6,QDD,RH,5.49,QDD < RH < BS
+thin_section,large_crb,excluded,annual,cont_ratio_0.5,4,100,1600.51,1490.43,1549.27,BS,QDD,3.95,BS < QDD < RH
+thin_section,large_crb,excluded,annual,cont_ratio_0.5,4,1000,826.46,809.02,773.55,QDD,BS,4.59,QDD < BS < RH
+thin_section,large_crb,excluded,annual,cont_ratio_0.5,4,10000,368.15,386.78,337.38,QDD,RH,9.12,QDD < RH < BS
+thin_section,large_crb,excluded,annual,cont_ratio_0.5,4,100000,232.94,242.67,206.09,QDD,RH,13.03,QDD < RH < BS
+thin_section,large_crb,excluded,annual,cont_ratio_0.5,4,1000000,181.01,194.55,163.24,QDD,RH,10.88,QDD < RH < BS
+pivot_excluded,large_crb,required,cumulative,baseline,1,100,1585.36,1329.22,1647.38,BS,RH,19.27,BS < RH < QDD
+pivot_excluded,large_crb,required,cumulative,baseline,1,1000,808.31,713.05,823.89,BS,RH,13.36,BS < RH < QDD
+pivot_excluded,large_crb,required,cumulative,baseline,1,10000,354.38,325.47,362.48,BS,RH,8.88,BS < RH < QDD
+pivot_excluded,large_crb,required,cumulative,baseline,1,100000,231.75,215.78,228.89,BS,QDD,6.08,BS < QDD < RH
+pivot_excluded,large_crb,required,cumulative,baseline,1,1000000,198.63,185.89,200.13,BS,RH,6.85,BS < RH < QDD
+pivot_excluded,large_crb,required,cumulative,peak_350,2,100,1701.62,1440.31,1791.77,BS,RH,18.14,BS < RH < QDD
+pivot_excluded,large_crb,required,cumulative,peak_350,2,1000,855.61,768.76,878.2,BS,RH,11.3,BS < RH < QDD
+pivot_excluded,large_crb,required,cumulative,peak_350,2,10000,383.22,360.28,398.27,BS,RH,6.37,BS < RH < QDD
+pivot_excluded,large_crb,required,cumulative,peak_350,2,100000,250.29,242.21,255.72,BS,RH,3.34,BS < RH < QDD
+pivot_excluded,large_crb,required,cumulative,peak_350,2,1000000,218.59,210.39,226.1,BS,RH,3.9,BS < RH < QDD
+pivot_excluded,large_crb,required,cumulative,speed_15,2,100,,1365.79,1656.48,BS,QDD,21.28,BS < QDD
+pivot_excluded,large_crb,required,cumulative,speed_15,2,1000,,739.71,830.24,BS,QDD,12.24,BS < QDD
+pivot_excluded,large_crb,required,cumulative,speed_15,2,10000,,342.27,366.17,BS,QDD,6.98,BS < QDD
+pivot_excluded,large_crb,required,cumulative,speed_15,2,100000,,228.21,231.35,BS,QDD,1.38,BS < QDD
+pivot_excluded,large_crb,required,cumulative,speed_15,2,1000000,,197.63,202.59,BS,QDD,2.51,BS < QDD
+pivot_excluded,large_crb,required,cumulative,speed_8,2,100,1479.66,1279.42,1634.7,BS,RH,15.65,BS < RH < QDD
+pivot_excluded,large_crb,required,cumulative,speed_8,2,1000,764.67,684.57,815.09,BS,RH,11.7,BS < RH < QDD
+pivot_excluded,large_crb,required,cumulative,speed_8,2,10000,328.49,308.19,357.37,BS,RH,6.59,BS < RH < QDD
+pivot_excluded,large_crb,required,cumulative,speed_8,2,100000,211.25,201.62,225.45,BS,RH,4.77,BS < RH < QDD
+pivot_excluded,large_crb,required,cumulative,speed_8,2,1000000,180.51,174.26,196.69,BS,RH,3.59,BS < RH < QDD
+pivot_excluded,large_crb,required,cumulative,cont_ratio_0.5,2,100,1613.92,1392.95,1689.46,BS,RH,15.86,BS < RH < QDD
+pivot_excluded,large_crb,required,cumulative,cont_ratio_0.5,2,1000,823.74,741.63,847.86,BS,RH,11.07,BS < RH < QDD
+pivot_excluded,large_crb,required,cumulative,cont_ratio_0.5,2,10000,364.19,343.71,378.54,BS,RH,5.96,BS < RH < QDD
+pivot_excluded,large_crb,required,cumulative,cont_ratio_0.5,2,100000,240.27,229.73,241.77,BS,RH,4.59,BS < RH < QDD
+pivot_excluded,large_crb,required,cumulative,cont_ratio_0.5,2,1000000,205.39,199.17,212.04,BS,RH,3.12,BS < RH < QDD
+pivot_excluded,large_crb,required,annual,baseline,2,100,1797.53,1522.9,1879.42,BS,RH,18.03,BS < RH < QDD
+pivot_excluded,large_crb,required,annual,baseline,2,1000,942.16,836.8,967.79,BS,RH,12.59,BS < RH < QDD
+pivot_excluded,large_crb,required,annual,baseline,2,10000,434.52,401.45,448.27,BS,RH,8.24,BS < RH < QDD
+pivot_excluded,large_crb,required,annual,baseline,2,100000,268.91,248.06,267.45,BS,QDD,7.81,BS < QDD < RH
+pivot_excluded,large_crb,required,annual,baseline,2,1000000,208.91,196.17,210.4,BS,RH,6.49,BS < RH < QDD
+pivot_excluded,large_crb,required,annual,peak_350,3,100,1920.68,1644.51,2034.54,BS,RH,16.79,BS < RH < QDD
+pivot_excluded,large_crb,required,annual,peak_350,3,1000,995.18,901.54,1030.12,BS,RH,10.39,BS < RH < QDD
+pivot_excluded,large_crb,required,annual,peak_350,3,10000,467.65,443.15,489.56,BS,RH,5.53,BS < RH < QDD
+pivot_excluded,large_crb,required,annual,peak_350,3,100000,289.35,277.65,296.77,BS,RH,4.21,BS < RH < QDD
+pivot_excluded,large_crb,required,annual,peak_350,3,1000000,228.87,220.67,236.36,BS,RH,3.72,BS < RH < QDD
+pivot_excluded,large_crb,required,annual,speed_15,3,100,,1567.86,1890.53,BS,QDD,20.58,BS < QDD
+pivot_excluded,large_crb,required,annual,speed_15,3,1000,,870.59,976.16,BS,QDD,12.13,BS < QDD
+pivot_excluded,large_crb,required,annual,speed_15,3,10000,,423.65,453.65,BS,QDD,7.08,BS < QDD
+pivot_excluded,large_crb,required,annual,speed_15,3,100000,,262.97,270.61,BS,QDD,2.9,BS < QDD
+pivot_excluded,large_crb,required,annual,speed_15,3,1000000,,207.91,212.86,BS,QDD,2.38,BS < QDD
+pivot_excluded,large_crb,required,annual,speed_8,3,100,1684.28,1466.08,1863.81,BS,RH,14.88,BS < RH < QDD
+pivot_excluded,large_crb,required,annual,speed_8,3,1000,892.73,802.1,956.15,BS,RH,11.3,BS < RH < QDD
+pivot_excluded,large_crb,required,annual,speed_8,3,10000,404.5,379.3,440.82,BS,RH,6.64,BS < RH < QDD
+pivot_excluded,large_crb,required,annual,speed_8,3,100000,246.59,231.75,263.07,BS,RH,6.4,BS < RH < QDD
+pivot_excluded,large_crb,required,annual,speed_8,3,1000000,190.8,184.54,206.95,BS,RH,3.39,BS < RH < QDD
+pivot_excluded,large_crb,required,annual,cont_ratio_0.5,3,100,1829.23,1591.67,1928.81,BS,RH,14.93,BS < RH < QDD
+pivot_excluded,large_crb,required,annual,cont_ratio_0.5,3,1000,959.51,868.54,996.41,BS,RH,10.47,BS < RH < QDD
+pivot_excluded,large_crb,required,annual,cont_ratio_0.5,3,10000,445.42,421.52,467.03,BS,RH,5.67,BS < RH < QDD
+pivot_excluded,large_crb,required,annual,cont_ratio_0.5,3,100000,277.97,262.92,281.65,BS,RH,5.73,BS < RH < QDD
+pivot_excluded,large_crb,required,annual,cont_ratio_0.5,3,1000000,215.67,209.45,222.3,BS,RH,2.97,BS < RH < QDD
+pivot_excluded,large_crb,excluded,cumulative,baseline,2,100,1537.12,1252.46,1534.83,BS,QDD,22.55,BS < QDD < RH
+pivot_excluded,large_crb,excluded,cumulative,baseline,2,1000,780.11,668.09,757.87,BS,QDD,13.44,BS < QDD < RH
+pivot_excluded,large_crb,excluded,cumulative,baseline,2,10000,337.94,299.27,324.01,BS,QDD,8.27,BS < QDD < RH
+pivot_excluded,large_crb,excluded,cumulative,baseline,2,100000,221.47,199.39,204.82,BS,QDD,2.73,BS < QDD < RH
+pivot_excluded,large_crb,excluded,cumulative,baseline,2,1000000,188.35,169.5,176.06,BS,QDD,3.87,BS < QDD < RH
+pivot_excluded,large_crb,excluded,cumulative,peak_350,3,100,1645.77,1351.44,1661.46,BS,RH,21.78,BS < RH < QDD
+pivot_excluded,large_crb,excluded,cumulative,peak_350,3,1000,822.94,716.68,801.73,BS,QDD,11.87,BS < QDD < RH
+pivot_excluded,large_crb,excluded,cumulative,peak_350,3,10000,364.17,329.92,353.7,BS,QDD,7.21,BS < QDD < RH
+pivot_excluded,large_crb,excluded,cumulative,peak_350,3,100000,238.37,223.22,227.84,BS,QDD,2.07,BS < QDD < RH
+pivot_excluded,large_crb,excluded,cumulative,peak_350,3,1000000,206.68,191.4,198.21,BS,QDD,3.56,BS < QDD < RH
+pivot_excluded,large_crb,excluded,cumulative,speed_15,3,100,,1279.08,1543.93,BS,QDD,20.71,BS < QDD
+pivot_excluded,large_crb,excluded,cumulative,speed_15,3,1000,,688.9,764.23,BS,QDD,10.93,BS < QDD
+pivot_excluded,large_crb,excluded,cumulative,speed_15,3,10000,,312.66,327.7,BS,QDD,4.81,BS < QDD
+pivot_excluded,large_crb,excluded,cumulative,speed_15,3,100000,,209.69,207.28,QDD,BS,1.16,QDD < BS
+pivot_excluded,large_crb,excluded,cumulative,speed_15,3,1000000,,179.1,178.52,QDD,BS,0.33,QDD < BS
+pivot_excluded,large_crb,excluded,cumulative,speed_8,3,100,1441.7,1208.76,1522.15,BS,RH,19.27,BS < RH < QDD
+pivot_excluded,large_crb,excluded,cumulative,speed_8,3,1000,742.49,643.2,749.07,BS,RH,15.44,BS < RH < QDD
+pivot_excluded,large_crb,excluded,cumulative,speed_8,3,10000,315.56,284.07,318.9,BS,RH,11.08,BS < RH < QDD
+pivot_excluded,large_crb,excluded,cumulative,speed_8,3,100000,203.16,186.54,201.38,BS,QDD,7.96,BS < QDD < RH
+pivot_excluded,large_crb,excluded,cumulative,speed_8,3,1000000,172.43,159.17,172.62,BS,RH,8.33,BS < RH < QDD
+pivot_excluded,large_crb,excluded,cumulative,cont_ratio_0.5,3,100,1558.27,1304.39,1559.6,BS,RH,19.46,BS < RH < QDD
+pivot_excluded,large_crb,excluded,cumulative,cont_ratio_0.5,3,1000,791.18,689.73,771.65,BS,QDD,11.88,BS < QDD < RH
+pivot_excluded,large_crb,excluded,cumulative,cont_ratio_0.5,3,10000,345.21,313.46,334.13,BS,QDD,6.59,BS < QDD < RH
+pivot_excluded,large_crb,excluded,cumulative,cont_ratio_0.5,3,100000,228.4,210.81,213.99,BS,QDD,1.51,BS < QDD < RH
+pivot_excluded,large_crb,excluded,cumulative,cont_ratio_0.5,3,1000000,193.51,180.25,184.25,BS,QDD,2.22,BS < QDD < RH
+pivot_excluded,large_crb,excluded,annual,baseline,3,100,1727.71,1412.24,1717.67,BS,QDD,21.63,BS < QDD < RH
+pivot_excluded,large_crb,excluded,annual,baseline,3,1000,901.02,771.23,871.51,BS,QDD,13.0,BS < QDD < RH
+pivot_excluded,large_crb,excluded,annual,baseline,3,10000,410.54,363.23,392.15,BS,QDD,7.96,BS < QDD < RH
+pivot_excluded,large_crb,excluded,annual,baseline,3,100000,254.94,225.79,234.74,BS,QDD,3.96,BS < QDD < RH
+pivot_excluded,large_crb,excluded,annual,baseline,3,1000000,198.63,179.78,186.33,BS,QDD,3.64,BS < QDD < RH
+pivot_excluded,large_crb,excluded,annual,peak_350,4,100,1839.95,1516.55,1847.5,BS,RH,21.33,BS < RH < QDD
+pivot_excluded,large_crb,excluded,annual,peak_350,4,1000,947.53,825.59,918.6,BS,QDD,11.27,BS < QDD < RH
+pivot_excluded,large_crb,excluded,annual,peak_350,4,10000,439.88,398.88,424.56,BS,QDD,6.44,BS < QDD < RH
+pivot_excluded,large_crb,excluded,annual,peak_350,4,100000,273.16,251.85,258.89,BS,QDD,2.8,BS < QDD < RH
+pivot_excluded,large_crb,excluded,annual,peak_350,4,1000000,216.96,201.68,208.48,BS,QDD,3.37,BS < QDD < RH
+pivot_excluded,large_crb,excluded,annual,speed_15,4,100,,1442.98,1728.78,BS,QDD,19.81,BS < QDD
+pivot_excluded,large_crb,excluded,annual,speed_15,4,1000,,796.49,879.88,BS,QDD,10.47,BS < QDD
+pivot_excluded,large_crb,excluded,annual,speed_15,4,10000,,380.46,397.54,BS,QDD,4.49,BS < QDD
+pivot_excluded,large_crb,excluded,annual,speed_15,4,100000,,237.8,237.9,BS,QDD,0.04,BS < QDD
+pivot_excluded,large_crb,excluded,annual,speed_15,4,1000000,,189.39,188.79,QDD,BS,0.32,QDD < BS
+pivot_excluded,large_crb,excluded,annual,speed_8,4,100,1629.23,1364.14,1702.06,BS,RH,19.43,BS < RH < QDD
+pivot_excluded,large_crb,excluded,annual,speed_8,4,1000,860.38,741.75,859.87,BS,QDD,15.92,BS < QDD < RH
+pivot_excluded,large_crb,excluded,annual,speed_8,4,10000,385.65,344.13,384.7,BS,QDD,11.79,BS < QDD < RH
+pivot_excluded,large_crb,excluded,annual,speed_8,4,100000,235.61,211.26,230.37,BS,QDD,9.05,BS < QDD < RH
+pivot_excluded,large_crb,excluded,annual,speed_8,4,1000000,182.71,169.45,182.88,BS,RH,7.82,BS < RH < QDD
+pivot_excluded,large_crb,excluded,annual,cont_ratio_0.5,4,100,1748.78,1464.14,1742.41,BS,QDD,19.01,BS < QDD < RH
+pivot_excluded,large_crb,excluded,annual,cont_ratio_0.5,4,1000,912.02,792.85,885.26,BS,QDD,11.66,BS < QDD < RH
+pivot_excluded,large_crb,excluded,annual,cont_ratio_0.5,4,10000,417.75,377.41,402.25,BS,QDD,6.58,BS < QDD < RH
+pivot_excluded,large_crb,excluded,annual,cont_ratio_0.5,4,100000,261.84,237.21,243.9,BS,QDD,2.82,BS < QDD < RH
+pivot_excluded,large_crb,excluded,annual,cont_ratio_0.5,4,1000000,203.8,190.53,194.52,BS,QDD,2.09,BS < QDD < RH
+pivot_excluded,compact_crb,required,cumulative,baseline,2,100,1585.36,1329.22,1616.25,BS,RH,19.27,BS < RH < QDD
+pivot_excluded,compact_crb,required,cumulative,baseline,2,1000,808.31,713.05,805.74,BS,QDD,13.0,BS < QDD < RH
+pivot_excluded,compact_crb,required,cumulative,baseline,2,10000,354.38,325.47,351.94,BS,QDD,8.13,BS < QDD < RH
+pivot_excluded,compact_crb,required,cumulative,baseline,2,100000,231.75,215.78,220.36,BS,QDD,2.12,BS < QDD < RH
+pivot_excluded,compact_crb,required,cumulative,baseline,2,1000000,198.63,185.89,191.6,BS,QDD,3.07,BS < QDD < RH
+pivot_excluded,compact_crb,required,cumulative,peak_350,3,100,1701.62,1440.31,1760.63,BS,RH,18.14,BS < RH < QDD
+pivot_excluded,compact_crb,required,cumulative,peak_350,3,1000,855.61,768.76,860.05,BS,RH,11.3,BS < RH < QDD
+pivot_excluded,compact_crb,required,cumulative,peak_350,3,10000,383.22,360.28,387.73,BS,RH,6.37,BS < RH < QDD
+pivot_excluded,compact_crb,required,cumulative,peak_350,3,100000,250.29,242.21,247.19,BS,QDD,2.06,BS < QDD < RH
+pivot_excluded,compact_crb,required,cumulative,peak_350,3,1000000,218.59,210.39,217.56,BS,QDD,3.41,BS < QDD < RH
+pivot_excluded,compact_crb,required,cumulative,speed_15,3,100,,1365.79,1625.34,BS,QDD,19.0,BS < QDD
+pivot_excluded,compact_crb,required,cumulative,speed_15,3,1000,,739.71,812.1,BS,QDD,9.79,BS < QDD
+pivot_excluded,compact_crb,required,cumulative,speed_15,3,10000,,342.27,355.64,BS,QDD,3.9,BS < QDD
+pivot_excluded,compact_crb,required,cumulative,speed_15,3,100000,,228.21,222.82,QDD,BS,2.42,QDD < BS
+pivot_excluded,compact_crb,required,cumulative,speed_15,3,1000000,,197.63,194.06,QDD,BS,1.84,QDD < BS
+pivot_excluded,compact_crb,required,cumulative,speed_8,3,100,1479.66,1279.42,1603.57,BS,RH,15.65,BS < RH < QDD
+pivot_excluded,compact_crb,required,cumulative,speed_8,3,1000,764.67,684.57,796.94,BS,RH,11.7,BS < RH < QDD
+pivot_excluded,compact_crb,required,cumulative,speed_8,3,10000,328.49,308.19,346.84,BS,RH,6.59,BS < RH < QDD
+pivot_excluded,compact_crb,required,cumulative,speed_8,3,100000,211.25,201.62,216.92,BS,RH,4.77,BS < RH < QDD
+pivot_excluded,compact_crb,required,cumulative,speed_8,3,1000000,180.51,174.26,188.16,BS,RH,3.59,BS < RH < QDD
+pivot_excluded,compact_crb,required,cumulative,cont_ratio_0.5,3,100,1613.92,1392.95,1658.32,BS,RH,15.86,BS < RH < QDD
+pivot_excluded,compact_crb,required,cumulative,cont_ratio_0.5,3,1000,823.74,741.63,829.71,BS,RH,11.07,BS < RH < QDD
+pivot_excluded,compact_crb,required,cumulative,cont_ratio_0.5,3,10000,364.19,343.71,368.0,BS,RH,5.96,BS < RH < QDD
+pivot_excluded,compact_crb,required,cumulative,cont_ratio_0.5,3,100000,240.27,229.73,233.24,BS,QDD,1.53,BS < QDD < RH
+pivot_excluded,compact_crb,required,cumulative,cont_ratio_0.5,3,1000000,205.39,199.17,203.51,BS,QDD,2.18,BS < QDD < RH
+pivot_excluded,compact_crb,required,annual,baseline,3,100,1797.53,1522.9,1834.01,BS,RH,18.03,BS < RH < QDD
+pivot_excluded,compact_crb,required,annual,baseline,3,1000,942.16,836.8,941.32,BS,QDD,12.49,BS < QDD < RH
+pivot_excluded,compact_crb,required,annual,baseline,3,10000,434.52,401.45,432.9,BS,QDD,7.83,BS < QDD < RH
+pivot_excluded,compact_crb,required,annual,baseline,3,100000,268.91,248.06,258.49,BS,QDD,4.2,BS < QDD < RH
+pivot_excluded,compact_crb,required,annual,baseline,3,1000000,208.91,196.17,201.86,BS,QDD,2.9,BS < QDD < RH
+pivot_excluded,compact_crb,required,annual,peak_350,4,100,1920.68,1644.51,1989.13,BS,RH,16.79,BS < RH < QDD
+pivot_excluded,compact_crb,required,annual,peak_350,4,1000,995.18,901.54,1003.66,BS,RH,10.39,BS < RH < QDD
+pivot_excluded,compact_crb,required,annual,peak_350,4,10000,467.65,443.15,474.19,BS,RH,5.53,BS < RH < QDD
+pivot_excluded,compact_crb,required,annual,peak_350,4,100000,289.35,277.65,287.81,BS,QDD,3.66,BS < QDD < RH
+pivot_excluded,compact_crb,required,annual,peak_350,4,1000000,228.87,220.67,227.83,BS,QDD,3.24,BS < QDD < RH
+pivot_excluded,compact_crb,required,annual,speed_15,4,100,,1567.86,1845.12,BS,QDD,17.68,BS < QDD
+pivot_excluded,compact_crb,required,annual,speed_15,4,1000,,870.59,949.7,BS,QDD,9.09,BS < QDD
+pivot_excluded,compact_crb,required,annual,speed_15,4,10000,,423.65,438.28,BS,QDD,3.45,BS < QDD
+pivot_excluded,compact_crb,required,annual,speed_15,4,100000,,262.97,261.65,QDD,BS,0.5,QDD < BS
+pivot_excluded,compact_crb,required,annual,speed_15,4,1000000,,207.91,204.32,QDD,BS,1.76,QDD < BS
+pivot_excluded,compact_crb,required,annual,speed_8,4,100,1684.28,1466.08,1818.4,BS,RH,14.88,BS < RH < QDD
+pivot_excluded,compact_crb,required,annual,speed_8,4,1000,892.73,802.1,929.68,BS,RH,11.3,BS < RH < QDD
+pivot_excluded,compact_crb,required,annual,speed_8,4,10000,404.5,379.3,425.45,BS,RH,6.64,BS < RH < QDD
+pivot_excluded,compact_crb,required,annual,speed_8,4,100000,246.59,231.75,254.11,BS,RH,6.4,BS < RH < QDD
+pivot_excluded,compact_crb,required,annual,speed_8,4,1000000,190.8,184.54,198.42,BS,RH,3.39,BS < RH < QDD
+pivot_excluded,compact_crb,required,annual,cont_ratio_0.5,4,100,1829.23,1591.67,1883.4,BS,RH,14.93,BS < RH < QDD
+pivot_excluded,compact_crb,required,annual,cont_ratio_0.5,4,1000,959.51,868.54,969.94,BS,RH,10.47,BS < RH < QDD
+pivot_excluded,compact_crb,required,annual,cont_ratio_0.5,4,10000,445.42,421.52,451.66,BS,RH,5.67,BS < RH < QDD
+pivot_excluded,compact_crb,required,annual,cont_ratio_0.5,4,100000,277.97,262.92,272.7,BS,QDD,3.72,BS < QDD < RH
+pivot_excluded,compact_crb,required,annual,cont_ratio_0.5,4,1000000,215.67,209.45,213.77,BS,QDD,2.06,BS < QDD < RH
+pivot_excluded,compact_crb,excluded,cumulative,baseline,3,100,1537.12,1252.46,1503.69,BS,QDD,20.06,BS < QDD < RH
+pivot_excluded,compact_crb,excluded,cumulative,baseline,3,1000,780.11,668.09,739.72,BS,QDD,10.72,BS < QDD < RH
+pivot_excluded,compact_crb,excluded,cumulative,baseline,3,10000,337.94,299.27,313.47,BS,QDD,4.75,BS < QDD < RH
+pivot_excluded,compact_crb,excluded,cumulative,baseline,3,100000,221.47,199.39,196.29,QDD,BS,1.58,QDD < BS < RH
+pivot_excluded,compact_crb,excluded,cumulative,baseline,3,1000000,188.35,169.5,167.53,QDD,BS,1.18,QDD < BS < RH
+pivot_excluded,compact_crb,excluded,cumulative,peak_350,4,100,1645.77,1351.44,1630.32,BS,QDD,20.64,BS < QDD < RH
+pivot_excluded,compact_crb,excluded,cumulative,peak_350,4,1000,822.94,716.68,783.58,BS,QDD,9.33,BS < QDD < RH
+pivot_excluded,compact_crb,excluded,cumulative,peak_350,4,10000,364.17,329.92,343.16,BS,QDD,4.01,BS < QDD < RH
+pivot_excluded,compact_crb,excluded,cumulative,peak_350,4,100000,238.37,223.22,219.3,QDD,BS,1.78,QDD < BS < RH
+pivot_excluded,compact_crb,excluded,cumulative,peak_350,4,1000000,206.68,191.4,189.68,QDD,BS,0.91,QDD < BS < RH
+pivot_excluded,compact_crb,excluded,cumulative,speed_15,4,100,,1279.08,1512.79,BS,QDD,18.27,BS < QDD
+pivot_excluded,compact_crb,excluded,cumulative,speed_15,4,1000,,688.9,746.08,BS,QDD,8.3,BS < QDD
+pivot_excluded,compact_crb,excluded,cumulative,speed_15,4,10000,,312.66,317.16,BS,QDD,1.44,BS < QDD
+pivot_excluded,compact_crb,excluded,cumulative,speed_15,4,100000,,209.69,198.75,QDD,BS,5.5,QDD < BS
+pivot_excluded,compact_crb,excluded,cumulative,speed_15,4,1000000,,179.1,169.99,QDD,BS,5.36,QDD < BS
+pivot_excluded,compact_crb,excluded,cumulative,speed_8,4,100,1441.7,1208.76,1491.01,BS,RH,19.27,BS < RH < QDD
+pivot_excluded,compact_crb,excluded,cumulative,speed_8,4,1000,742.49,643.2,730.93,BS,QDD,13.64,BS < QDD < RH
+pivot_excluded,compact_crb,excluded,cumulative,speed_8,4,10000,315.56,284.07,308.36,BS,QDD,8.55,BS < QDD < RH
+pivot_excluded,compact_crb,excluded,cumulative,speed_8,4,100000,203.16,186.54,192.85,BS,QDD,3.38,BS < QDD < RH
+pivot_excluded,compact_crb,excluded,cumulative,speed_8,4,1000000,172.43,159.17,164.09,BS,QDD,3.09,BS < QDD < RH
+pivot_excluded,compact_crb,excluded,cumulative,cont_ratio_0.5,4,100,1558.27,1304.39,1528.46,BS,QDD,17.18,BS < QDD < RH
+pivot_excluded,compact_crb,excluded,cumulative,cont_ratio_0.5,4,1000,791.18,689.73,753.51,BS,QDD,9.25,BS < QDD < RH
+pivot_excluded,compact_crb,excluded,cumulative,cont_ratio_0.5,4,10000,345.21,313.46,323.59,BS,QDD,3.23,BS < QDD < RH
+pivot_excluded,compact_crb,excluded,cumulative,cont_ratio_0.5,4,100000,228.4,210.81,205.46,QDD,BS,2.6,QDD < BS < RH
+pivot_excluded,compact_crb,excluded,cumulative,cont_ratio_0.5,4,1000000,193.51,180.25,175.72,QDD,BS,2.58,QDD < BS < RH
+pivot_excluded,compact_crb,excluded,annual,baseline,4,100,1727.71,1412.24,1672.26,BS,QDD,18.41,BS < QDD < RH
+pivot_excluded,compact_crb,excluded,annual,baseline,4,1000,901.02,771.23,845.04,BS,QDD,9.57,BS < QDD < RH
+pivot_excluded,compact_crb,excluded,annual,baseline,4,10000,410.54,363.23,376.78,BS,QDD,3.73,BS < QDD < RH
+pivot_excluded,compact_crb,excluded,annual,baseline,4,100000,254.94,225.79,225.79,QDD,BS,0.0,QDD < BS < RH
+pivot_excluded,compact_crb,excluded,annual,baseline,4,1000000,198.63,179.78,177.79,QDD,BS,1.12,QDD < BS < RH
+pivot_excluded,compact_crb,excluded,annual,peak_350,5,100,1839.95,1516.55,1802.09,BS,QDD,18.83,BS < QDD < RH
+pivot_excluded,compact_crb,excluded,annual,peak_350,5,1000,947.53,825.59,892.13,BS,QDD,8.06,BS < QDD < RH
+pivot_excluded,compact_crb,excluded,annual,peak_350,5,10000,439.88,398.88,409.19,BS,QDD,2.58,BS < QDD < RH
+pivot_excluded,compact_crb,excluded,annual,peak_350,5,100000,273.16,251.85,249.93,QDD,BS,0.77,QDD < BS < RH
+pivot_excluded,compact_crb,excluded,annual,peak_350,5,1000000,216.96,201.68,199.95,QDD,BS,0.87,QDD < BS < RH
+pivot_excluded,compact_crb,excluded,annual,speed_15,5,100,,1442.98,1683.37,BS,QDD,16.66,BS < QDD
+pivot_excluded,compact_crb,excluded,annual,speed_15,5,1000,,796.49,853.42,BS,QDD,7.15,BS < QDD
+pivot_excluded,compact_crb,excluded,annual,speed_15,5,10000,,380.46,382.17,BS,QDD,0.45,BS < QDD
+pivot_excluded,compact_crb,excluded,annual,speed_15,5,100000,,237.8,228.95,QDD,BS,3.87,QDD < BS
+pivot_excluded,compact_crb,excluded,annual,speed_15,5,1000000,,189.39,180.25,QDD,BS,5.07,QDD < BS
+pivot_excluded,compact_crb,excluded,annual,speed_8,5,100,1629.23,1364.14,1656.65,BS,RH,19.43,BS < RH < QDD
+pivot_excluded,compact_crb,excluded,annual,speed_8,5,1000,860.38,741.75,833.4,BS,QDD,12.36,BS < QDD < RH
+pivot_excluded,compact_crb,excluded,annual,speed_8,5,10000,385.65,344.13,369.33,BS,QDD,7.32,BS < QDD < RH
+pivot_excluded,compact_crb,excluded,annual,speed_8,5,100000,235.61,211.26,221.41,BS,QDD,4.81,BS < QDD < RH
+pivot_excluded,compact_crb,excluded,annual,speed_8,5,1000000,182.71,169.45,174.35,BS,QDD,2.89,BS < QDD < RH
+pivot_excluded,compact_crb,excluded,annual,cont_ratio_0.5,5,100,1748.78,1464.14,1697.0,BS,QDD,15.9,BS < QDD < RH
+pivot_excluded,compact_crb,excluded,annual,cont_ratio_0.5,5,1000,912.02,792.85,858.8,BS,QDD,8.32,BS < QDD < RH
+pivot_excluded,compact_crb,excluded,annual,cont_ratio_0.5,5,10000,417.75,377.41,386.88,BS,QDD,2.51,BS < QDD < RH
+pivot_excluded,compact_crb,excluded,annual,cont_ratio_0.5,5,100000,261.84,237.21,234.94,QDD,BS,0.96,QDD < BS < RH
+pivot_excluded,compact_crb,excluded,annual,cont_ratio_0.5,5,1000000,203.8,190.53,185.99,QDD,BS,2.44,QDD < BS < RH

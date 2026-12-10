@@ -1,0 +1,32 @@
+\begin{table*}[htbp]
+\centering
+\caption{Validation against observed prices: errors at the a-priori stated SKU volumes first, then with one fitted common catalogue volume $\hat V$ under leave-one-out cross-validation.}
+\label{tab:validation}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{4.6cm}cccccccc}
+\toprule
+Product / quote & Evidence & Relation & Region & Stated $V$ & Observed & A-priori prediction & Leave-one-out & In \\
+ & tier & to model & & (/yr) & (USD) & at stated $V$ (error) & at $\hat V$ (error) & envelope \\
+\midrule
+CubeMars AK10-9 V2.0 KV60 & primary & anchor & CN & 1000 & 699 & 451 (-35\%) & 707 (+1\%) & no \\
+THK BNK2010-2.5 C5 Precision Ground Ball Screw & primary & anchor & US & 1000 & 782 & 308 (-61\%) & 496 (-37\%) & no \\
+Harmonic Drive SHG-25-100-2A Bare 3-Piece Component Set & indicative & indep. & US & 1000 & 800 & 478 (-40\%) & 968 (+21\%) & yes \\
+ZeroErr eRob110I Integrated Harmonic Actuator ($\varnothing$110 mm, Base Excl. Brake) & indicative & indep. & CN & 1000 & 1,272 & 1,095 (-14\%) & 1,789 (+41\%) & yes \\
+MISUMI BSS2010-250 C5 Precision Ground Ball Screw (250 mm L, $\varnothing$15 Ends, Qty 38+ Tier) & primary & indep. & US & 250 & 536 & 473 (-12\%) & 510 (-5\%) & yes \\
+Industrial 5-7 kN Servo Ball-Screw Electric Cylinder (Tolomatic RSA / Festo ESBF Class) & indicative & indep. & US & 500 & 2,500 & 1,682 (-33\%) & 2,072 (-17\%) & yes \\
+Planetary Roller Screw Assembly (Rollvis RV 18x10 / Humanoid Linear Screw Benchmark) & indicative & indep. & US & 500 & 2,025 & 944 (-53\%) & 1,222 (-40\%) & yes \\
+Unitree A1 Individual Joint Motor (33.5 Nm, 605 g, 9:1 QDD) & primary & indep. & CN & 2000 & 500 & 290 (-42\%) & 668 (+34\%) & yes \\
+CubeMars AK80-9 V3.0 (22 Nm, 485 g, 9:1 Integrated QDD) & primary & indep. & CN & 1000 & 660 & 568 (-14\%) & 885 (+34\%) & yes \\
+\midrule
+\multicolumn{9}{l}{\textit{Third-party shop quotes for single parts (Qty 100, no fitting)}} \\
+Xometry Q06-1812-1879 (USA Standard, Qty 100, 7075-T6, 0.455 kg) & primary & indep. & US & 100 & 123.68 & 123.93 (+0\%) & -- & -- \\
+Xometry Q06-1812-1879 (Global Standard, Qty 100, 7075-T6, 0.455 kg) & primary & indep. & CN & 100 & 70.02 & 78.91 (+13\%) & -- & -- \\
+Xometry Q32-0609-5435 (Standard, Qty 100, SLS PA12, 25.8 g) & primary & indep. & US & 100 & 23.09 & 49.05 (+112\%) & -- & -- \\
+JLCPCB 6L 2oz ENIG Bare PCB (\$3.18 @ 100) + Published Standard PCBA (\$0.99/bd) + Passives/Harness ($\approx$\$12) & primary & indep. & CN & 100 & 16.17 & 20.80 (+29\%) & -- & -- \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{2pt}\footnotesize\raggedright \emph{Anchor}: the reference BOM of that topology was built from this product, so the row checks the cost engine, not an independent prediction. \emph{Primary}: exact list price; \emph{indicative}: published price range. Leave-one-out: $\hat V$ (one common catalogue-SKU volume) refitted without the item, then used to predict it.
+\end{table*}

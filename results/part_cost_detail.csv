@@ -1,0 +1,336 @@
+region,topology,annual_volume,part_id,bucket,kind,mass_kg,chosen_regime,route_name,good_usd,scrap_usd,total_usd
+US,rotary_harmonic,100,rh_flexspline,precision_machined,custom,0.2854,low_vol,Billet Deep-Bore CNC + Precision Hob + Vacuum HT + Grind,280.63,34.95,315.58
+US,rotary_harmonic,100,rh_circular_spline,precision_machined,custom,0.3839,low_vol,Billet Turn + Internal Gear Shaping + HT + Grind,138.5,7.73,146.23
+US,rotary_harmonic,100,rh_wave_generator_plug,precision_machined,custom,0.1673,low_vol,Billet Turn + HT + CNC Elliptical Cam Grind,114.26,5.53,119.8
+US,rotary_harmonic,100,rh_main_housing,precision_machined,custom,0.4624,low_vol,Billet 5-Axis CNC,74.85,2.14,76.99
+US,rotary_harmonic,100,rh_output_flange,precision_machined,custom,0.2045,low_vol,Billet 5-Axis CNC,56.78,1.59,58.38
+US,rotary_harmonic,100,rh_hollow_rotor_shaft,precision_machined,custom,0.1141,low_vol,Bar-Stock CNC Turning,49.05,1.4,50.46
+US,rotary_harmonic,100,rh_stator_laminations,extruded_sheet_laminations,custom,0.3532,low_vol,Fiber Laser Cut + Manual Adhesive Stack,33.02,0.89,33.91
+US,rotary_harmonic,100,rh_copper_winding,extruded_sheet_laminations,custom,0.1891,low_vol,Semi-Auto Needle Winding + Manual Termination & Varnish,62.2,1.9,64.1
+US,rotary_harmonic,100,rh_rotor_back_iron,extruded_sheet_laminations,custom,0.1576,low_vol,Bar-Stock CNC Turning,52.45,1.51,53.95
+US,rotary_harmonic,100,rh_ndfeb_magnets,extruded_sheet_laminations,custom,0.0859,low_vol,Wire-Cut / Custom-Ground NdFeB Arcs + Manual Rotor Bonding,30.06,0.71,30.77
+US,rotary_harmonic,100,rh_endcap_and_insulators,molded_additive,custom,0.035,low_vol,Industrial SLS 3D Printing,29.25,1.22,30.47
+US,rotary_harmonic,100,rh_wg_elliptical_bearing,cots,cots,0.1083,bearing_wg_elliptical:published_tier_interp,COTS,34.56,0.0,34.56
+US,rotary_harmonic,100,rh_output_crossed_roller_bearing,cots,cots,0.6224,bearing_crossed_roller_output:wright_beyond_published,COTS,118.4,0.0,118.4
+US,rotary_harmonic,100,rh_rotor_support_bearings,cots,cots,0.0706,bearing_thin_section_pair:published_tier_interp,COTS,18.52,0.0,18.52
+US,rotary_harmonic,100,rh_dual_encoders,cots,cots,0.045,encoder_motor_14bit_magnetic:published_tier_interp; encoder_output_19bit_offaxis:wright_beyond_published,COTS,197.61,0.0,197.61
+US,rotary_harmonic,100,rh_foc_pcb_bom,cots,cots,0.035,foc_mosfets_12x:published_tier_interp; foc_gate_driver_and_mcu:published_tier_interp; foc_pcb_fab_passives_connectors:published_tier_interp,COTS,66.06,0.0,66.06
+US,rotary_harmonic,100,rh_fasteners_seals_grease,cots,cots,0.04,fasteners_seals_grease_kit:published_tier_interp,COTS,5.97,0.0,5.97
+US,rotary_harmonic,100,rh_oil_bath_seal_kit,cots,cots,0.05,extra_cots,COTS,11.11,0.0,11.11
+US,rotary_harmonic,1000,rh_flexspline,precision_machined,custom,0.2854,high_vol,Precision Warm-Forge Cup + Auto CNC + Dedicated Hob + HT + Grind,114.57,5.83,120.39
+US,rotary_harmonic,1000,rh_circular_spline,precision_machined,custom,0.3839,high_vol,Forged Ring + Power Skiving + HT,51.95,1.59,53.54
+US,rotary_harmonic,1000,rh_wave_generator_plug,precision_machined,custom,0.1673,high_vol,Cold Forge + HT + Auto CBN Cam Grind,35.01,0.82,35.83
+US,rotary_harmonic,1000,rh_main_housing,precision_machined,custom,0.4624,high_vol,HPDC / Forging + Finish CNC,47.22,1.39,48.61
+US,rotary_harmonic,1000,rh_output_flange,precision_machined,custom,0.2045,high_vol,HPDC / Forging + Finish CNC,42.92,1.22,44.14
+US,rotary_harmonic,1000,rh_hollow_rotor_shaft,precision_machined,custom,0.1141,high_vol,Deep-Draw / Seamless Tube + Finish Turn,24.11,0.33,24.44
+US,rotary_harmonic,1000,rh_stator_laminations,extruded_sheet_laminations,custom,0.3532,low_vol,Fiber Laser Cut + Manual Adhesive Stack,25.95,0.78,26.74
+US,rotary_harmonic,1000,rh_copper_winding,extruded_sheet_laminations,custom,0.1891,high_vol,Automated Multi-Spindle Needle Winding + Laser Terminate + Trickle Impregnate,34.4,0.15,34.55
+US,rotary_harmonic,1000,rh_rotor_back_iron,extruded_sheet_laminations,custom,0.1576,high_vol,Deep-Draw / Seamless Tube + Finish Turn,24.99,0.35,25.34
+US,rotary_harmonic,1000,rh_ndfeb_magnets,extruded_sheet_laminations,custom,0.0859,low_vol,Wire-Cut / Custom-Ground NdFeB Arcs + Manual Rotor Bonding,20.72,0.62,21.34
+US,rotary_harmonic,1000,rh_endcap_and_insulators,molded_additive,custom,0.035,high_vol,Multi-Cavity Injection Molding,7.37,0.02,7.39
+US,rotary_harmonic,1000,rh_wg_elliptical_bearing,cots,cots,0.1083,bearing_wg_elliptical:wright_beyond_published,COTS,20.57,0.0,20.57
+US,rotary_harmonic,1000,rh_output_crossed_roller_bearing,cots,cots,0.6224,bearing_crossed_roller_output:wright_beyond_published,COTS,69.01,0.0,69.01
+US,rotary_harmonic,1000,rh_rotor_support_bearings,cots,cots,0.0706,bearing_thin_section_pair:wright_beyond_published,COTS,10.97,0.0,10.97
+US,rotary_harmonic,1000,rh_dual_encoders,cots,cots,0.045,encoder_motor_14bit_magnetic:wright_beyond_published; encoder_output_19bit_offaxis:wright_beyond_published,COTS,115.3,0.0,115.3
+US,rotary_harmonic,1000,rh_foc_pcb_bom,cots,cots,0.035,foc_mosfets_12x:published_tier_interp; foc_gate_driver_and_mcu:wright_beyond_published; foc_pcb_fab_passives_connectors:wright_beyond_published,COTS,44.49,0.0,44.49
+US,rotary_harmonic,1000,rh_fasteners_seals_grease,cots,cots,0.04,fasteners_seals_grease_kit:wright_beyond_published,COTS,3.43,0.0,3.43
+US,rotary_harmonic,1000,rh_oil_bath_seal_kit,cots,cots,0.05,extra_cots,COTS,6.51,0.0,6.51
+US,rotary_harmonic,10000,rh_flexspline,precision_machined,custom,0.2854,high_vol,Precision Warm-Forge Cup + Auto CNC + Dedicated Hob + HT + Grind,43.07,2.59,45.66
+US,rotary_harmonic,10000,rh_circular_spline,precision_machined,custom,0.3839,high_vol,Forged Ring + Power Skiving + HT,18.6,0.71,19.31
+US,rotary_harmonic,10000,rh_wave_generator_plug,precision_machined,custom,0.1673,high_vol,Cold Forge + HT + Auto CBN Cam Grind,12.38,0.35,12.73
+US,rotary_harmonic,10000,rh_main_housing,precision_machined,custom,0.4624,high_vol,HPDC / Forging + Finish CNC,12.87,0.47,13.33
+US,rotary_harmonic,10000,rh_output_flange,precision_machined,custom,0.2045,high_vol,HPDC / Forging + Finish CNC,10.07,0.36,10.43
+US,rotary_harmonic,10000,rh_hollow_rotor_shaft,precision_machined,custom,0.1141,high_vol,Deep-Draw / Seamless Tube + Finish Turn,7.18,0.13,7.31
+US,rotary_harmonic,10000,rh_stator_laminations,extruded_sheet_laminations,custom,0.3532,high_vol,Carbide Progressive Stamping + Automated Interlock Stack,9.5,0.05,9.54
+US,rotary_harmonic,10000,rh_copper_winding,extruded_sheet_laminations,custom,0.1891,high_vol,Automated Multi-Spindle Needle Winding + Laser Terminate + Trickle Impregnate,7.49,0.07,7.56
+US,rotary_harmonic,10000,rh_rotor_back_iron,extruded_sheet_laminations,custom,0.1576,high_vol,Deep-Draw / Seamless Tube + Finish Turn,7.66,0.14,7.8
+US,rotary_harmonic,10000,rh_ndfeb_magnets,extruded_sheet_laminations,custom,0.0859,low_vol,Wire-Cut / Custom-Ground NdFeB Arcs + Manual Rotor Bonding,17.38,0.61,17.99
+US,rotary_harmonic,10000,rh_endcap_and_insulators,molded_additive,custom,0.035,high_vol,Multi-Cavity Injection Molding,1.2,0.01,1.21
+US,rotary_harmonic,10000,rh_wg_elliptical_bearing,cots,cots,0.1083,bearing_wg_elliptical:wright_beyond_published,COTS,11.99,0.0,11.99
+US,rotary_harmonic,10000,rh_output_crossed_roller_bearing,cots,cots,0.6224,bearing_crossed_roller_output:wright_beyond_published,COTS,40.22,0.0,40.22
+US,rotary_harmonic,10000,rh_rotor_support_bearings,cots,cots,0.0706,bearing_thin_section_pair:wright_beyond_published,COTS,6.39,0.0,6.39
+US,rotary_harmonic,10000,rh_dual_encoders,cots,cots,0.045,encoder_motor_14bit_magnetic:wright_beyond_published; encoder_output_19bit_offaxis:wright_beyond_published,COTS,67.2,0.0,67.2
+US,rotary_harmonic,10000,rh_foc_pcb_bom,cots,cots,0.035,foc_mosfets_12x:wright_beyond_published; foc_gate_driver_and_mcu:wright_beyond_published; foc_pcb_fab_passives_connectors:wright_beyond_published,COTS,25.93,0.0,25.93
+US,rotary_harmonic,10000,rh_fasteners_seals_grease,cots,cots,0.04,fasteners_seals_grease_kit:wright_beyond_published,COTS,2.0,0.0,2.0
+US,rotary_harmonic,10000,rh_oil_bath_seal_kit,cots,cots,0.05,extra_cots,COTS,3.8,0.0,3.8
+US,rotary_harmonic,100000,rh_flexspline,precision_machined,custom,0.2854,high_vol,Precision Warm-Forge Cup + Auto CNC + Dedicated Hob + HT + Grind,30.61,2.57,33.18
+US,rotary_harmonic,100000,rh_circular_spline,precision_machined,custom,0.3839,high_vol,Forged Ring + Power Skiving + HT,14.71,0.26,14.97
+US,rotary_harmonic,100000,rh_wave_generator_plug,precision_machined,custom,0.1673,high_vol,Cold Forge + HT + Auto CBN Cam Grind,10.18,0.2,10.38
+US,rotary_harmonic,100000,rh_main_housing,precision_machined,custom,0.4624,high_vol,HPDC / Forging + Finish CNC,8.38,0.21,8.59
+US,rotary_harmonic,100000,rh_output_flange,precision_machined,custom,0.2045,high_vol,HPDC / Forging + Finish CNC,6.69,0.15,6.83
+US,rotary_harmonic,100000,rh_hollow_rotor_shaft,precision_machined,custom,0.1141,high_vol,Deep-Draw / Seamless Tube + Finish Turn,4.59,0.09,4.68
+US,rotary_harmonic,100000,rh_stator_laminations,extruded_sheet_laminations,custom,0.3532,high_vol,Carbide Progressive Stamping + Automated Interlock Stack,3.78,0.03,3.8
+US,rotary_harmonic,100000,rh_copper_winding,extruded_sheet_laminations,custom,0.1891,high_vol,Automated Multi-Spindle Needle Winding + Laser Terminate + Trickle Impregnate,4.34,0.29,4.63
+US,rotary_harmonic,100000,rh_rotor_back_iron,extruded_sheet_laminations,custom,0.1576,high_vol,Deep-Draw / Seamless Tube + Finish Turn,6.35,0.05,6.4
+US,rotary_harmonic,100000,rh_ndfeb_magnets,extruded_sheet_laminations,custom,0.0859,high_vol,Near-Net Pressed NdFeB Arcs + Automated Magnet Insertion & Pulse Magnetize,13.57,0.17,13.74
+US,rotary_harmonic,100000,rh_endcap_and_insulators,molded_additive,custom,0.035,high_vol,Multi-Cavity Injection Molding,0.55,0.0,0.55
+US,rotary_harmonic,100000,rh_wg_elliptical_bearing,cots,cots,0.1083,bearing_wg_elliptical:wright_floor_bound,COTS,7.5,0.0,7.5
+US,rotary_harmonic,100000,rh_output_crossed_roller_bearing,cots,cots,0.6224,bearing_crossed_roller_output:wright_floor_bound,COTS,26.67,0.0,26.67
+US,rotary_harmonic,100000,rh_rotor_support_bearings,cots,cots,0.0706,bearing_thin_section_pair:wright_floor_bound,COTS,4.0,0.0,4.0
+US,rotary_harmonic,100000,rh_dual_encoders,cots,cots,0.045,encoder_motor_14bit_magnetic:wright_floor_bound; encoder_output_19bit_offaxis:wright_beyond_published,COTS,39.42,0.0,39.42
+US,rotary_harmonic,100000,rh_foc_pcb_bom,cots,cots,0.035,foc_mosfets_12x:wright_floor_bound; foc_gate_driver_and_mcu:wright_floor_bound; foc_pcb_fab_passives_connectors:wright_floor_bound,COTS,18.99,0.0,18.99
+US,rotary_harmonic,100000,rh_fasteners_seals_grease,cots,cots,0.04,fasteners_seals_grease_kit:wright_floor_bound,COTS,1.5,0.0,1.5
+US,rotary_harmonic,100000,rh_oil_bath_seal_kit,cots,cots,0.05,extra_cots,COTS,2.85,0.0,2.85
+US,rotary_harmonic,1000000,rh_flexspline,precision_machined,custom,0.2854,high_vol,Precision Warm-Forge Cup + Auto CNC + Dedicated Hob + HT + Grind,27.42,1.72,29.14
+US,rotary_harmonic,1000000,rh_circular_spline,precision_machined,custom,0.3839,high_vol,Forged Ring + Power Skiving + HT,11.87,0.88,12.75
+US,rotary_harmonic,1000000,rh_wave_generator_plug,precision_machined,custom,0.1673,high_vol,Cold Forge + HT + Auto CBN Cam Grind,7.83,0.09,7.92
+US,rotary_harmonic,1000000,rh_main_housing,precision_machined,custom,0.4624,high_vol,HPDC / Forging + Finish CNC,7.52,0.16,7.68
+US,rotary_harmonic,1000000,rh_output_flange,precision_machined,custom,0.2045,high_vol,HPDC / Forging + Finish CNC,5.48,0.11,5.59
+US,rotary_harmonic,1000000,rh_hollow_rotor_shaft,precision_machined,custom,0.1141,high_vol,Deep-Draw / Seamless Tube + Finish Turn,4.41,0.04,4.45
+US,rotary_harmonic,1000000,rh_stator_laminations,extruded_sheet_laminations,custom,0.3532,high_vol,Carbide Progressive Stamping + Automated Interlock Stack,3.63,0.01,3.64
+US,rotary_harmonic,1000000,rh_copper_winding,extruded_sheet_laminations,custom,0.1891,high_vol,Automated Multi-Spindle Needle Winding + Laser Terminate + Trickle Impregnate,3.96,0.21,4.18
+US,rotary_harmonic,1000000,rh_rotor_back_iron,extruded_sheet_laminations,custom,0.1576,high_vol,Deep-Draw / Seamless Tube + Finish Turn,4.67,0.04,4.71
+US,rotary_harmonic,1000000,rh_ndfeb_magnets,extruded_sheet_laminations,custom,0.0859,high_vol,Near-Net Pressed NdFeB Arcs + Automated Magnet Insertion & Pulse Magnetize,11.96,0.12,12.08
+US,rotary_harmonic,1000000,rh_endcap_and_insulators,molded_additive,custom,0.035,high_vol,Multi-Cavity Injection Molding,0.53,0.0,0.53
+US,rotary_harmonic,1000000,rh_wg_elliptical_bearing,cots,cots,0.1083,bearing_wg_elliptical:wright_floor_bound,COTS,7.5,0.0,7.5
+US,rotary_harmonic,1000000,rh_output_crossed_roller_bearing,cots,cots,0.6224,bearing_crossed_roller_output:wright_floor_bound,COTS,26.67,0.0,26.67
+US,rotary_harmonic,1000000,rh_rotor_support_bearings,cots,cots,0.0706,bearing_thin_section_pair:wright_floor_bound,COTS,4.0,0.0,4.0
+US,rotary_harmonic,1000000,rh_dual_encoders,cots,cots,0.045,encoder_motor_14bit_magnetic:wright_floor_bound; encoder_output_19bit_offaxis:wright_beyond_published,COTS,23.45,0.0,23.45
+US,rotary_harmonic,1000000,rh_foc_pcb_bom,cots,cots,0.035,foc_mosfets_12x:wright_floor_bound; foc_gate_driver_and_mcu:wright_floor_bound; foc_pcb_fab_passives_connectors:wright_floor_bound,COTS,18.99,0.0,18.99
+US,rotary_harmonic,1000000,rh_fasteners_seals_grease,cots,cots,0.04,fasteners_seals_grease_kit:wright_floor_bound,COTS,1.5,0.0,1.5
+US,rotary_harmonic,1000000,rh_oil_bath_seal_kit,cots,cots,0.05,extra_cots,COTS,2.85,0.0,2.85
+US,linear_ballscrew,100,lin_ball_screw_shaft,precision_machined,custom,0.4688,low_vol,CNC Turn + Induction HT + Multi-Pass Thread Grind,142.28,6.99,149.27
+US,linear_ballscrew,100,lin_ball_screw_nut_body,precision_machined,custom,0.6073,low_vol,Billet Turn + Carburize + Internal Thread Grind,157.11,9.29,166.4
+US,linear_ballscrew,100,lin_cylinder_housing,precision_machined,custom,0.6336,low_vol,Billet 5-Axis CNC,84.27,2.43,86.69
+US,linear_ballscrew,100,lin_pushrod_tube,precision_machined,custom,0.2082,low_vol,Billet CNC Turn/Mill,40.31,0.77,41.07
+US,linear_ballscrew,100,lin_linkage_clevises_and_pins,precision_machined,custom,0.3211,low_vol,Billet 5-Axis CNC,65.82,1.87,67.69
+US,linear_ballscrew,100,lin_stator_laminations,extruded_sheet_laminations,custom,0.5111,low_vol,Fiber Laser Cut + Manual Adhesive Stack,37.18,1.01,38.19
+US,linear_ballscrew,100,lin_copper_winding,extruded_sheet_laminations,custom,0.2737,low_vol,Semi-Auto Needle Winding + Manual Termination & Varnish,68.47,2.15,70.62
+US,linear_ballscrew,100,lin_rotor_back_iron,extruded_sheet_laminations,custom,0.228,low_vol,Bar-Stock CNC Turning,58.23,1.69,59.91
+US,linear_ballscrew,100,lin_ndfeb_magnets,extruded_sheet_laminations,custom,0.1242,low_vol,Wire-Cut / Custom-Ground NdFeB Arcs + Manual Rotor Bonding,38.0,0.96,38.96
+US,linear_ballscrew,100,lin_wipers_endcap_guides,molded_additive,custom,0.045,low_vol,Industrial SLS 3D Printing,30.31,1.26,31.57
+US,linear_ballscrew,100,lin_precision_balls_return_pipe,cots,cots,0.039,precision_steel_balls_and_return:published_tier_interp,COTS,6.68,0.0,6.68
+US,linear_ballscrew,100,lin_thrust_bearings_pair,cots,cots,0.292,bearing_angular_contact_thrust_pair:wright_beyond_published,COTS,67.35,0.0,67.35
+US,linear_ballscrew,100,lin_linkage_rod_end_bearings,cots,cots,0.1682,bearing_spherical_rod_ends_pair:published_tier_interp,COTS,20.99,0.0,20.99
+US,linear_ballscrew,100,lin_dual_encoders,cots,cots,0.04,encoder_motor_14bit_magnetic:published_tier_interp; encoder_output_19bit_offaxis:wright_beyond_published,COTS,197.61,0.0,197.61
+US,linear_ballscrew,100,lin_foc_pcb_bom,cots,cots,0.035,foc_mosfets_12x:published_tier_interp; foc_gate_driver_and_mcu:published_tier_interp; foc_pcb_fab_passives_connectors:published_tier_interp,COTS,93.87,0.0,93.87
+US,linear_ballscrew,100,lin_fasteners_locknut_seals,cots,cots,0.055,fasteners_seals_grease_kit:published_tier_interp,COTS,5.97,0.0,5.97
+US,linear_ballscrew,100,lin_knee_pivot_bearing,cots,cots,0.42,extra_cots,COTS,118.4,0.0,118.4
+US,linear_ballscrew,1000,lin_ball_screw_shaft,precision_machined,custom,0.4688,high_vol,Precision Thread Roll + Induction HT + Fast Finish Grind,42.87,0.99,43.86
+US,linear_ballscrew,1000,lin_ball_screw_nut_body,precision_machined,custom,0.6073,high_vol,Forged Nut Blank + Auto CNC + High-Speed Internal Grind,61.74,2.07,63.8
+US,linear_ballscrew,1000,lin_cylinder_housing,precision_machined,custom,0.6336,high_vol,HPDC / Forging + Finish CNC,49.42,1.47,50.89
+US,linear_ballscrew,1000,lin_pushrod_tube,precision_machined,custom,0.2082,high_vol,Die Cast / Drawn Tube + Finish CNC,21.75,0.24,22.0
+US,linear_ballscrew,1000,lin_linkage_clevises_and_pins,precision_machined,custom,0.3211,high_vol,HPDC / Forging + Finish CNC,45.09,1.3,46.39
+US,linear_ballscrew,1000,lin_stator_laminations,extruded_sheet_laminations,custom,0.5111,low_vol,Fiber Laser Cut + Manual Adhesive Stack,29.97,0.9,30.88
+US,linear_ballscrew,1000,lin_copper_winding,extruded_sheet_laminations,custom,0.2737,high_vol,Automated Multi-Spindle Needle Winding + Laser Terminate + Trickle Impregnate,36.04,0.17,36.21
+US,linear_ballscrew,1000,lin_rotor_back_iron,extruded_sheet_laminations,custom,0.228,high_vol,Deep-Draw / Seamless Tube + Finish Turn,26.58,0.38,26.96
+US,linear_ballscrew,1000,lin_ndfeb_magnets,extruded_sheet_laminations,custom,0.1242,low_vol,Wire-Cut / Custom-Ground NdFeB Arcs + Manual Rotor Bonding,27.74,0.84,28.57
+US,linear_ballscrew,1000,lin_wipers_endcap_guides,molded_additive,custom,0.045,high_vol,Multi-Cavity Injection Molding,7.44,0.02,7.46
+US,linear_ballscrew,1000,lin_precision_balls_return_pipe,cots,cots,0.039,precision_steel_balls_and_return:wright_beyond_published,COTS,3.77,0.0,3.77
+US,linear_ballscrew,1000,lin_thrust_bearings_pair,cots,cots,0.292,bearing_angular_contact_thrust_pair:wright_beyond_published,COTS,39.25,0.0,39.25
+US,linear_ballscrew,1000,lin_linkage_rod_end_bearings,cots,cots,0.1682,bearing_spherical_rod_ends_pair:wright_beyond_published,COTS,12.34,0.0,12.34
+US,linear_ballscrew,1000,lin_dual_encoders,cots,cots,0.04,encoder_motor_14bit_magnetic:wright_beyond_published; encoder_output_19bit_offaxis:wright_beyond_published,COTS,115.3,0.0,115.3
+US,linear_ballscrew,1000,lin_foc_pcb_bom,cots,cots,0.035,foc_mosfets_12x:published_tier_interp; foc_gate_driver_and_mcu:wright_beyond_published; foc_pcb_fab_passives_connectors:wright_beyond_published,COTS,64.06,0.0,64.06
+US,linear_ballscrew,1000,lin_fasteners_locknut_seals,cots,cots,0.055,fasteners_seals_grease_kit:wright_beyond_published,COTS,3.43,0.0,3.43
+US,linear_ballscrew,1000,lin_knee_pivot_bearing,cots,cots,0.42,extra_cots,COTS,69.01,0.0,69.01
+US,linear_ballscrew,10000,lin_ball_screw_shaft,precision_machined,custom,0.4688,high_vol,Precision Thread Roll + Induction HT + Fast Finish Grind,17.49,0.5,17.98
+US,linear_ballscrew,10000,lin_ball_screw_nut_body,precision_machined,custom,0.6073,high_vol,Forged Nut Blank + Auto CNC + High-Speed Internal Grind,25.96,1.01,26.98
+US,linear_ballscrew,10000,lin_cylinder_housing,precision_machined,custom,0.6336,high_vol,HPDC / Forging + Finish CNC,14.34,0.52,14.87
+US,linear_ballscrew,10000,lin_pushrod_tube,precision_machined,custom,0.2082,high_vol,Die Cast / Drawn Tube + Finish CNC,6.85,0.09,6.94
+US,linear_ballscrew,10000,lin_linkage_clevises_and_pins,precision_machined,custom,0.3211,high_vol,HPDC / Forging + Finish CNC,11.46,0.41,11.88
+US,linear_ballscrew,10000,lin_stator_laminations,extruded_sheet_laminations,custom,0.5111,high_vol,Carbide Progressive Stamping + Automated Interlock Stack,10.48,0.05,10.53
+US,linear_ballscrew,10000,lin_copper_winding,extruded_sheet_laminations,custom,0.2737,high_vol,Automated Multi-Spindle Needle Winding + Laser Terminate + Trickle Impregnate,8.74,0.09,8.82
+US,linear_ballscrew,10000,lin_rotor_back_iron,extruded_sheet_laminations,custom,0.228,high_vol,Deep-Draw / Seamless Tube + Finish Turn,8.62,0.16,8.77
+US,linear_ballscrew,10000,lin_ndfeb_magnets,extruded_sheet_laminations,custom,0.1242,low_vol,Wire-Cut / Custom-Ground NdFeB Arcs + Manual Rotor Bonding,23.76,0.8,24.56
+US,linear_ballscrew,10000,lin_wipers_endcap_guides,molded_additive,custom,0.045,high_vol,Multi-Cavity Injection Molding,1.27,0.01,1.28
+US,linear_ballscrew,10000,lin_precision_balls_return_pipe,cots,cots,0.039,precision_steel_balls_and_return:wright_beyond_published,COTS,2.2,0.0,2.2
+US,linear_ballscrew,10000,lin_thrust_bearings_pair,cots,cots,0.292,bearing_angular_contact_thrust_pair:wright_beyond_published,COTS,22.88,0.0,22.88
+US,linear_ballscrew,10000,lin_linkage_rod_end_bearings,cots,cots,0.1682,bearing_spherical_rod_ends_pair:wright_beyond_published,COTS,7.19,0.0,7.19
+US,linear_ballscrew,10000,lin_dual_encoders,cots,cots,0.04,encoder_motor_14bit_magnetic:wright_beyond_published; encoder_output_19bit_offaxis:wright_beyond_published,COTS,67.2,0.0,67.2
+US,linear_ballscrew,10000,lin_foc_pcb_bom,cots,cots,0.035,foc_mosfets_12x:wright_beyond_published; foc_gate_driver_and_mcu:wright_beyond_published; foc_pcb_fab_passives_connectors:wright_beyond_published,COTS,37.33,0.0,37.33
+US,linear_ballscrew,10000,lin_fasteners_locknut_seals,cots,cots,0.055,fasteners_seals_grease_kit:wright_beyond_published,COTS,2.0,0.0,2.0
+US,linear_ballscrew,10000,lin_knee_pivot_bearing,cots,cots,0.42,extra_cots,COTS,40.22,0.0,40.22
+US,linear_ballscrew,100000,lin_ball_screw_shaft,precision_machined,custom,0.4688,high_vol,Precision Thread Roll + Induction HT + Fast Finish Grind,13.97,0.33,14.3
+US,linear_ballscrew,100000,lin_ball_screw_nut_body,precision_machined,custom,0.6073,high_vol,Forged Nut Blank + Auto CNC + High-Speed Internal Grind,18.24,3.18,21.42
+US,linear_ballscrew,100000,lin_cylinder_housing,precision_machined,custom,0.6336,high_vol,HPDC / Forging + Finish CNC,9.32,0.24,9.57
+US,linear_ballscrew,100000,lin_pushrod_tube,precision_machined,custom,0.2082,high_vol,Die Cast / Drawn Tube + Finish CNC,4.54,0.06,4.6
+US,linear_ballscrew,100000,lin_linkage_clevises_and_pins,precision_machined,custom,0.3211,high_vol,HPDC / Forging + Finish CNC,7.51,0.18,7.69
+US,linear_ballscrew,100000,lin_stator_laminations,extruded_sheet_laminations,custom,0.5111,high_vol,Carbide Progressive Stamping + Automated Interlock Stack,4.65,0.03,4.68
+US,linear_ballscrew,100000,lin_copper_winding,extruded_sheet_laminations,custom,0.2737,high_vol,Automated Multi-Spindle Needle Winding + Laser Terminate + Trickle Impregnate,5.42,0.31,5.73
+US,linear_ballscrew,100000,lin_rotor_back_iron,extruded_sheet_laminations,custom,0.228,high_vol,Deep-Draw / Seamless Tube + Finish Turn,6.78,0.06,6.84
+US,linear_ballscrew,100000,lin_ndfeb_magnets,extruded_sheet_laminations,custom,0.1242,high_vol,Near-Net Pressed NdFeB Arcs + Automated Magnet Insertion & Pulse Magnetize,18.58,0.22,18.8
+US,linear_ballscrew,100000,lin_wipers_endcap_guides,molded_additive,custom,0.045,high_vol,Multi-Cavity Injection Molding,0.61,0.01,0.61
+US,linear_ballscrew,100000,lin_precision_balls_return_pipe,cots,cots,0.039,precision_steel_balls_and_return:wright_floor_bound,COTS,1.38,0.0,1.38
+US,linear_ballscrew,100000,lin_thrust_bearings_pair,cots,cots,0.292,bearing_angular_contact_thrust_pair:wright_floor_bound,COTS,18.8,0.0,18.8
+US,linear_ballscrew,100000,lin_linkage_rod_end_bearings,cots,cots,0.1682,bearing_spherical_rod_ends_pair:wright_floor_bound,COTS,4.5,0.0,4.5
+US,linear_ballscrew,100000,lin_dual_encoders,cots,cots,0.04,encoder_motor_14bit_magnetic:wright_floor_bound; encoder_output_19bit_offaxis:wright_beyond_published,COTS,39.42,0.0,39.42
+US,linear_ballscrew,100000,lin_foc_pcb_bom,cots,cots,0.035,foc_mosfets_12x:wright_floor_bound; foc_gate_driver_and_mcu:wright_floor_bound; foc_pcb_fab_passives_connectors:wright_floor_bound,COTS,26.51,0.0,26.51
+US,linear_ballscrew,100000,lin_fasteners_locknut_seals,cots,cots,0.055,fasteners_seals_grease_kit:wright_floor_bound,COTS,1.5,0.0,1.5
+US,linear_ballscrew,100000,lin_knee_pivot_bearing,cots,cots,0.42,extra_cots,COTS,26.67,0.0,26.67
+US,linear_ballscrew,1000000,lin_ball_screw_shaft,precision_machined,custom,0.4688,high_vol,Precision Thread Roll + Induction HT + Fast Finish Grind,11.41,0.34,11.75
+US,linear_ballscrew,1000000,lin_ball_screw_nut_body,precision_machined,custom,0.6073,high_vol,Forged Nut Blank + Auto CNC + High-Speed Internal Grind,16.85,0.75,17.6
+US,linear_ballscrew,1000000,lin_cylinder_housing,precision_machined,custom,0.6336,high_vol,HPDC / Forging + Finish CNC,8.5,0.48,8.99
+US,linear_ballscrew,1000000,lin_pushrod_tube,precision_machined,custom,0.2082,high_vol,Die Cast / Drawn Tube + Finish CNC,4.03,0.32,4.35
+US,linear_ballscrew,1000000,lin_linkage_clevises_and_pins,precision_machined,custom,0.3211,high_vol,HPDC / Forging + Finish CNC,6.32,0.43,6.76
+US,linear_ballscrew,1000000,lin_stator_laminations,extruded_sheet_laminations,custom,0.5111,high_vol,Carbide Progressive Stamping + Automated Interlock Stack,4.35,0.02,4.38
+US,linear_ballscrew,1000000,lin_copper_winding,extruded_sheet_laminations,custom,0.2737,high_vol,Automated Multi-Spindle Needle Winding + Laser Terminate + Trickle Impregnate,5.13,0.06,5.19
+US,linear_ballscrew,1000000,lin_rotor_back_iron,extruded_sheet_laminations,custom,0.228,high_vol,Deep-Draw / Seamless Tube + Finish Turn,5.17,0.04,5.22
+US,linear_ballscrew,1000000,lin_ndfeb_magnets,extruded_sheet_laminations,custom,0.1242,high_vol,Near-Net Pressed NdFeB Arcs + Automated Magnet Insertion & Pulse Magnetize,16.8,0.17,16.97
+US,linear_ballscrew,1000000,lin_wipers_endcap_guides,molded_additive,custom,0.045,high_vol,Multi-Cavity Injection Molding,0.59,0.0,0.59
+US,linear_ballscrew,1000000,lin_precision_balls_return_pipe,cots,cots,0.039,precision_steel_balls_and_return:wright_floor_bound,COTS,1.38,0.0,1.38
+US,linear_ballscrew,1000000,lin_thrust_bearings_pair,cots,cots,0.292,bearing_angular_contact_thrust_pair:wright_floor_bound,COTS,18.8,0.0,18.8
+US,linear_ballscrew,1000000,lin_linkage_rod_end_bearings,cots,cots,0.1682,bearing_spherical_rod_ends_pair:wright_floor_bound,COTS,4.5,0.0,4.5
+US,linear_ballscrew,1000000,lin_dual_encoders,cots,cots,0.04,encoder_motor_14bit_magnetic:wright_floor_bound; encoder_output_19bit_offaxis:wright_beyond_published,COTS,23.45,0.0,23.45
+US,linear_ballscrew,1000000,lin_foc_pcb_bom,cots,cots,0.035,foc_mosfets_12x:wright_floor_bound; foc_gate_driver_and_mcu:wright_floor_bound; foc_pcb_fab_passives_connectors:wright_floor_bound,COTS,26.51,0.0,26.51
+US,linear_ballscrew,1000000,lin_fasteners_locknut_seals,cots,cots,0.055,fasteners_seals_grease_kit:wright_floor_bound,COTS,1.5,0.0,1.5
+US,linear_ballscrew,1000000,lin_knee_pivot_bearing,cots,cots,0.42,extra_cots,COTS,26.67,0.0,26.67
+US,linear_roller_screw,100,prs_screw_shaft,precision_machined,custom,0.2527,low_vol,CNC Turn + HT + Multi-Start Precision Thread Grind,211.91,19.15,231.06
+US,linear_roller_screw,100,prs_nut_and_rollers,precision_machined,custom,0.2595,low_vol,Billet Turn + Internal Multi-Start Thread Grind + 5x Roller Grind + Gear Hob + Selective Match,445.94,72.29,518.23
+US,linear_roller_screw,100,lin_cylinder_housing,precision_machined,custom,0.6451,low_vol,Billet 5-Axis CNC,84.86,2.44,87.3
+US,linear_roller_screw,100,lin_pushrod_tube,precision_machined,custom,0.2082,low_vol,Billet CNC Turn/Mill,40.31,0.77,41.07
+US,linear_roller_screw,100,lin_linkage_clevises_and_pins,precision_machined,custom,0.3211,low_vol,Billet 5-Axis CNC,65.82,1.87,67.69
+US,linear_roller_screw,100,lin_stator_laminations,extruded_sheet_laminations,custom,0.5204,low_vol,Fiber Laser Cut + Manual Adhesive Stack,37.41,1.02,38.42
+US,linear_roller_screw,100,lin_copper_winding,extruded_sheet_laminations,custom,0.2786,low_vol,Semi-Auto Needle Winding + Manual Termination & Varnish,68.8,2.16,70.97
+US,linear_roller_screw,100,lin_rotor_back_iron,extruded_sheet_laminations,custom,0.2322,low_vol,Bar-Stock CNC Turning,58.54,1.69,60.23
+US,linear_roller_screw,100,lin_ndfeb_magnets,extruded_sheet_laminations,custom,0.1265,low_vol,Wire-Cut / Custom-Ground NdFeB Arcs + Manual Rotor Bonding,38.48,0.97,39.45
+US,linear_roller_screw,100,lin_wipers_endcap_guides,molded_additive,custom,0.045,low_vol,Industrial SLS 3D Printing,30.31,1.26,31.57
+US,linear_roller_screw,100,prs_retainer_cages,cots,cots,0.0298,prs_retainer_cages_hardware:published_tier_interp,COTS,14.4,0.0,14.4
+US,linear_roller_screw,100,lin_thrust_bearings_pair,cots,cots,0.292,bearing_angular_contact_thrust_pair:wright_beyond_published,COTS,67.35,0.0,67.35
+US,linear_roller_screw,100,lin_linkage_rod_end_bearings,cots,cots,0.1682,bearing_spherical_rod_ends_pair:published_tier_interp,COTS,20.99,0.0,20.99
+US,linear_roller_screw,100,lin_dual_encoders,cots,cots,0.04,encoder_motor_14bit_magnetic:published_tier_interp; encoder_output_19bit_offaxis:wright_beyond_published,COTS,197.61,0.0,197.61
+US,linear_roller_screw,100,lin_foc_pcb_bom,cots,cots,0.035,foc_mosfets_12x:published_tier_interp; foc_gate_driver_and_mcu:published_tier_interp; foc_pcb_fab_passives_connectors:published_tier_interp,COTS,95.39,0.0,95.39
+US,linear_roller_screw,100,lin_fasteners_locknut_seals,cots,cots,0.055,fasteners_seals_grease_kit:published_tier_interp,COTS,5.97,0.0,5.97
+US,linear_roller_screw,100,lin_knee_pivot_bearing,cots,cots,0.42,extra_cots,COTS,118.4,0.0,118.4
+US,linear_roller_screw,1000,prs_screw_shaft,precision_machined,custom,0.2527,high_vol,Hard Thread Whirling + Dedicated Auto CBN Multi-Start Grind,84.16,3.52,87.68
+US,linear_roller_screw,1000,prs_nut_and_rollers,precision_machined,custom,0.2595,high_vol,Forged Nut + Dedicated Auto Internal/Roller CBN Thread Grinding + Auto Match,185.51,13.24,198.75
+US,linear_roller_screw,1000,lin_cylinder_housing,precision_machined,custom,0.6451,high_vol,HPDC / Forging + Finish CNC,49.55,1.48,51.03
+US,linear_roller_screw,1000,lin_pushrod_tube,precision_machined,custom,0.2082,high_vol,Die Cast / Drawn Tube + Finish CNC,21.75,0.24,22.0
+US,linear_roller_screw,1000,lin_linkage_clevises_and_pins,precision_machined,custom,0.3211,high_vol,HPDC / Forging + Finish CNC,45.09,1.3,46.39
+US,linear_roller_screw,1000,lin_stator_laminations,extruded_sheet_laminations,custom,0.5204,low_vol,Fiber Laser Cut + Manual Adhesive Stack,30.19,0.91,31.1
+US,linear_roller_screw,1000,lin_copper_winding,extruded_sheet_laminations,custom,0.2786,high_vol,Automated Multi-Spindle Needle Winding + Laser Terminate + Trickle Impregnate,36.13,0.17,36.3
+US,linear_roller_screw,1000,lin_rotor_back_iron,extruded_sheet_laminations,custom,0.2322,high_vol,Deep-Draw / Seamless Tube + Finish Turn,26.66,0.39,27.05
+US,linear_roller_screw,1000,lin_ndfeb_magnets,extruded_sheet_laminations,custom,0.1265,low_vol,Wire-Cut / Custom-Ground NdFeB Arcs + Manual Rotor Bonding,28.15,0.85,29.0
+US,linear_roller_screw,1000,lin_wipers_endcap_guides,molded_additive,custom,0.045,high_vol,Multi-Cavity Injection Molding,7.44,0.02,7.46
+US,linear_roller_screw,1000,prs_retainer_cages,cots,cots,0.0298,prs_retainer_cages_hardware:wright_beyond_published,COTS,8.23,0.0,8.23
+US,linear_roller_screw,1000,lin_thrust_bearings_pair,cots,cots,0.292,bearing_angular_contact_thrust_pair:wright_beyond_published,COTS,39.25,0.0,39.25
+US,linear_roller_screw,1000,lin_linkage_rod_end_bearings,cots,cots,0.1682,bearing_spherical_rod_ends_pair:wright_beyond_published,COTS,12.34,0.0,12.34
+US,linear_roller_screw,1000,lin_dual_encoders,cots,cots,0.04,encoder_motor_14bit_magnetic:wright_beyond_published; encoder_output_19bit_offaxis:wright_beyond_published,COTS,115.3,0.0,115.3
+US,linear_roller_screw,1000,lin_foc_pcb_bom,cots,cots,0.035,foc_mosfets_12x:published_tier_interp; foc_gate_driver_and_mcu:wright_beyond_published; foc_pcb_fab_passives_connectors:wright_beyond_published,COTS,65.13,0.0,65.13
+US,linear_roller_screw,1000,lin_fasteners_locknut_seals,cots,cots,0.055,fasteners_seals_grease_kit:wright_beyond_published,COTS,3.43,0.0,3.43
+US,linear_roller_screw,1000,lin_knee_pivot_bearing,cots,cots,0.42,extra_cots,COTS,69.01,0.0,69.01
+US,linear_roller_screw,10000,prs_screw_shaft,precision_machined,custom,0.2527,high_vol,Hard Thread Whirling + Dedicated Auto CBN Multi-Start Grind,37.47,3.57,41.04
+US,linear_roller_screw,10000,prs_nut_and_rollers,precision_machined,custom,0.2595,high_vol,Forged Nut + Dedicated Auto Internal/Roller CBN Thread Grinding + Auto Match,96.23,6.39,102.62
+US,linear_roller_screw,10000,lin_cylinder_housing,precision_machined,custom,0.6451,high_vol,HPDC / Forging + Finish CNC,14.44,0.53,14.96
+US,linear_roller_screw,10000,lin_pushrod_tube,precision_machined,custom,0.2082,high_vol,Die Cast / Drawn Tube + Finish CNC,6.85,0.09,6.94
+US,linear_roller_screw,10000,lin_linkage_clevises_and_pins,precision_machined,custom,0.3211,high_vol,HPDC / Forging + Finish CNC,11.46,0.41,11.88
+US,linear_roller_screw,10000,lin_stator_laminations,extruded_sheet_laminations,custom,0.5204,high_vol,Carbide Progressive Stamping + Automated Interlock Stack,10.53,0.05,10.59
+US,linear_roller_screw,10000,lin_copper_winding,extruded_sheet_laminations,custom,0.2786,high_vol,Automated Multi-Spindle Needle Winding + Laser Terminate + Trickle Impregnate,8.81,0.09,8.9
+US,linear_roller_screw,10000,lin_rotor_back_iron,extruded_sheet_laminations,custom,0.2322,high_vol,Deep-Draw / Seamless Tube + Finish Turn,8.67,0.16,8.83
+US,linear_roller_screw,10000,lin_ndfeb_magnets,extruded_sheet_laminations,custom,0.1265,low_vol,Wire-Cut / Custom-Ground NdFeB Arcs + Manual Rotor Bonding,24.14,0.81,24.95
+US,linear_roller_screw,10000,lin_wipers_endcap_guides,molded_additive,custom,0.045,high_vol,Multi-Cavity Injection Molding,1.27,0.01,1.28
+US,linear_roller_screw,10000,prs_retainer_cages,cots,cots,0.0298,prs_retainer_cages_hardware:wright_beyond_published,COTS,4.8,0.0,4.8
+US,linear_roller_screw,10000,lin_thrust_bearings_pair,cots,cots,0.292,bearing_angular_contact_thrust_pair:wright_beyond_published,COTS,22.88,0.0,22.88
+US,linear_roller_screw,10000,lin_linkage_rod_end_bearings,cots,cots,0.1682,bearing_spherical_rod_ends_pair:wright_beyond_published,COTS,7.19,0.0,7.19
+US,linear_roller_screw,10000,lin_dual_encoders,cots,cots,0.04,encoder_motor_14bit_magnetic:wright_beyond_published; encoder_output_19bit_offaxis:wright_beyond_published,COTS,67.2,0.0,67.2
+US,linear_roller_screw,10000,lin_foc_pcb_bom,cots,cots,0.035,foc_mosfets_12x:wright_beyond_published; foc_gate_driver_and_mcu:wright_beyond_published; foc_pcb_fab_passives_connectors:wright_beyond_published,COTS,37.96,0.0,37.96
+US,linear_roller_screw,10000,lin_fasteners_locknut_seals,cots,cots,0.055,fasteners_seals_grease_kit:wright_beyond_published,COTS,2.0,0.0,2.0
+US,linear_roller_screw,10000,lin_knee_pivot_bearing,cots,cots,0.42,extra_cots,COTS,40.22,0.0,40.22
+US,linear_roller_screw,100000,prs_screw_shaft,precision_machined,custom,0.2527,high_vol,Hard Thread Whirling + Dedicated Auto CBN Multi-Start Grind,25.63,3.48,29.11
+US,linear_roller_screw,100000,prs_nut_and_rollers,precision_machined,custom,0.2595,high_vol,Forged Nut + Dedicated Auto Internal/Roller CBN Thread Grinding + Auto Match,51.96,4.7,56.67
+US,linear_roller_screw,100000,lin_cylinder_housing,precision_machined,custom,0.6451,high_vol,HPDC / Forging + Finish CNC,9.38,0.25,9.63
+US,linear_roller_screw,100000,lin_pushrod_tube,precision_machined,custom,0.2082,high_vol,Die Cast / Drawn Tube + Finish CNC,4.54,0.06,4.6
+US,linear_roller_screw,100000,lin_linkage_clevises_and_pins,precision_machined,custom,0.3211,high_vol,HPDC / Forging + Finish CNC,7.51,0.18,7.69
+US,linear_roller_screw,100000,lin_stator_laminations,extruded_sheet_laminations,custom,0.5204,high_vol,Carbide Progressive Stamping + Automated Interlock Stack,4.7,0.03,4.73
+US,linear_roller_screw,100000,lin_copper_winding,extruded_sheet_laminations,custom,0.2786,high_vol,Automated Multi-Spindle Needle Winding + Laser Terminate + Trickle Impregnate,5.48,0.31,5.79
+US,linear_roller_screw,100000,lin_rotor_back_iron,extruded_sheet_laminations,custom,0.2322,high_vol,Deep-Draw / Seamless Tube + Finish Turn,6.81,0.06,6.87
+US,linear_roller_screw,100000,lin_ndfeb_magnets,extruded_sheet_laminations,custom,0.1265,high_vol,Near-Net Pressed NdFeB Arcs + Automated Magnet Insertion & Pulse Magnetize,18.88,0.22,19.11
+US,linear_roller_screw,100000,lin_wipers_endcap_guides,molded_additive,custom,0.045,high_vol,Multi-Cavity Injection Molding,0.61,0.01,0.61
+US,linear_roller_screw,100000,prs_retainer_cages,cots,cots,0.0298,prs_retainer_cages_hardware:wright_floor_bound,COTS,3.0,0.0,3.0
+US,linear_roller_screw,100000,lin_thrust_bearings_pair,cots,cots,0.292,bearing_angular_contact_thrust_pair:wright_floor_bound,COTS,18.8,0.0,18.8
+US,linear_roller_screw,100000,lin_linkage_rod_end_bearings,cots,cots,0.1682,bearing_spherical_rod_ends_pair:wright_floor_bound,COTS,4.5,0.0,4.5
+US,linear_roller_screw,100000,lin_dual_encoders,cots,cots,0.04,encoder_motor_14bit_magnetic:wright_floor_bound; encoder_output_19bit_offaxis:wright_beyond_published,COTS,39.42,0.0,39.42
+US,linear_roller_screw,100000,lin_foc_pcb_bom,cots,cots,0.035,foc_mosfets_12x:wright_floor_bound; foc_gate_driver_and_mcu:wright_floor_bound; foc_pcb_fab_passives_connectors:wright_floor_bound,COTS,26.91,0.0,26.91
+US,linear_roller_screw,100000,lin_fasteners_locknut_seals,cots,cots,0.055,fasteners_seals_grease_kit:wright_floor_bound,COTS,1.5,0.0,1.5
+US,linear_roller_screw,100000,lin_knee_pivot_bearing,cots,cots,0.42,extra_cots,COTS,26.67,0.0,26.67
+US,linear_roller_screw,1000000,prs_screw_shaft,precision_machined,custom,0.2527,high_vol,Hard Thread Whirling + Dedicated Auto CBN Multi-Start Grind,25.13,1.28,26.4
+US,linear_roller_screw,1000000,prs_nut_and_rollers,precision_machined,custom,0.2595,high_vol,Forged Nut + Dedicated Auto Internal/Roller CBN Thread Grinding + Auto Match,48.51,4.0,52.51
+US,linear_roller_screw,1000000,lin_cylinder_housing,precision_machined,custom,0.6451,high_vol,HPDC / Forging + Finish CNC,8.55,0.48,9.04
+US,linear_roller_screw,1000000,lin_pushrod_tube,precision_machined,custom,0.2082,high_vol,Die Cast / Drawn Tube + Finish CNC,4.03,0.32,4.35
+US,linear_roller_screw,1000000,lin_linkage_clevises_and_pins,precision_machined,custom,0.3211,high_vol,HPDC / Forging + Finish CNC,6.32,0.43,6.76
+US,linear_roller_screw,1000000,lin_stator_laminations,extruded_sheet_laminations,custom,0.5204,high_vol,Carbide Progressive Stamping + Automated Interlock Stack,4.4,0.02,4.42
+US,linear_roller_screw,1000000,lin_copper_winding,extruded_sheet_laminations,custom,0.2786,high_vol,Automated Multi-Spindle Needle Winding + Laser Terminate + Trickle Impregnate,5.18,0.06,5.24
+US,linear_roller_screw,1000000,lin_rotor_back_iron,extruded_sheet_laminations,custom,0.2322,high_vol,Deep-Draw / Seamless Tube + Finish Turn,5.19,0.04,5.24
+US,linear_roller_screw,1000000,lin_ndfeb_magnets,extruded_sheet_laminations,custom,0.1265,high_vol,Near-Net Pressed NdFeB Arcs + Automated Magnet Insertion & Pulse Magnetize,17.09,0.17,17.26
+US,linear_roller_screw,1000000,lin_wipers_endcap_guides,molded_additive,custom,0.045,high_vol,Multi-Cavity Injection Molding,0.59,0.0,0.59
+US,linear_roller_screw,1000000,prs_retainer_cages,cots,cots,0.0298,prs_retainer_cages_hardware:wright_floor_bound,COTS,3.0,0.0,3.0
+US,linear_roller_screw,1000000,lin_thrust_bearings_pair,cots,cots,0.292,bearing_angular_contact_thrust_pair:wright_floor_bound,COTS,18.8,0.0,18.8
+US,linear_roller_screw,1000000,lin_linkage_rod_end_bearings,cots,cots,0.1682,bearing_spherical_rod_ends_pair:wright_floor_bound,COTS,4.5,0.0,4.5
+US,linear_roller_screw,1000000,lin_dual_encoders,cots,cots,0.04,encoder_motor_14bit_magnetic:wright_floor_bound; encoder_output_19bit_offaxis:wright_beyond_published,COTS,23.45,0.0,23.45
+US,linear_roller_screw,1000000,lin_foc_pcb_bom,cots,cots,0.035,foc_mosfets_12x:wright_floor_bound; foc_gate_driver_and_mcu:wright_floor_bound; foc_pcb_fab_passives_connectors:wright_floor_bound,COTS,26.91,0.0,26.91
+US,linear_roller_screw,1000000,lin_fasteners_locknut_seals,cots,cots,0.055,fasteners_seals_grease_kit:wright_floor_bound,COTS,1.5,0.0,1.5
+US,linear_roller_screw,1000000,lin_knee_pivot_bearing,cots,cots,0.42,extra_cots,COTS,26.67,0.0,26.67
+US,qdd_planetary,100,qdd_housing_shell,precision_machined,custom,0.8594,low_vol,Billet 5-Axis CNC,95.19,2.76,97.95
+US,qdd_planetary,100,qdd_rear_cover,precision_machined,custom,0.1692,low_vol,Billet CNC Turn/Mill,37.46,0.71,38.17
+US,qdd_planetary,100,qdd_sun_gear,precision_machined,custom,0.1302,low_vol,Billet Turn + Hob/Shape + Carburize + Finish Grind,103.35,4.01,107.35
+US,qdd_planetary,100,qdd_planet_gears,precision_machined,custom,0.3906,low_vol,Billet Turn + Hob/Shape + Carburize + Finish Grind,296.04,12.02,308.06
+US,qdd_planetary,100,qdd_ring_gear,precision_machined,custom,0.4948,low_vol,Billet Turn + Hob/Shape + Carburize + Finish Grind,144.84,5.72,150.57
+US,qdd_planetary,100,qdd_planet_carrier,precision_machined,custom,0.3646,low_vol,Billet 5-Axis CNC,68.76,1.96,70.72
+US,qdd_planetary,100,qdd_rotor_bell,precision_machined,custom,0.3383,low_vol,Bar-Stock CNC Turning,65.45,1.91,67.35
+US,qdd_planetary,100,qdd_stator_laminations,extruded_sheet_laminations,custom,0.5075,low_vol,Fiber Laser Cut + Manual Adhesive Stack,37.09,1.01,38.1
+US,qdd_planetary,100,qdd_copper_winding,extruded_sheet_laminations,custom,0.3195,low_vol,Semi-Auto Needle Winding + Manual Termination & Varnish,71.44,2.27,73.71
+US,qdd_planetary,100,qdd_ndfeb_magnets,extruded_sheet_laminations,custom,0.188,low_vol,Wire-Cut / Custom-Ground NdFeB Arcs + Manual Rotor Bonding,50.94,1.36,52.3
+US,qdd_planetary,100,qdd_insulation_potting,molded_additive,custom,0.0363,low_vol,Industrial SLS 3D Printing,29.69,1.24,30.93
+US,qdd_planetary,100,qdd_output_bearing,cots,cots,0.1692,bearing_qdd_output_large:wright_beyond_published,COTS,149.32,0.0,149.32
+US,qdd_planetary,100,qdd_planet_and_rotor_bearings,cots,cots,0.1128,bearing_qdd_planets_and_rotor:published_tier_interp,COTS,13.99,0.0,13.99
+US,qdd_planetary,100,qdd_foc_pcb_bom,cots,cots,0.0375,foc_mosfets_12x:published_tier_interp; foc_gate_driver_and_mcu:published_tier_interp; foc_pcb_fab_passives_connectors:published_tier_interp; encoder_motor_14bit_magnetic:published_tier_interp; encoder_output_19bit_offaxis:wright_beyond_published,COTS,257.49,0.0,257.49
+US,qdd_planetary,100,qdd_fasteners_seals,cots,cots,0.015,fasteners_seals_grease_kit:published_tier_interp,COTS,5.97,0.0,5.97
+US,qdd_planetary,1000,qdd_housing_shell,precision_machined,custom,0.8594,high_vol,HPDC / Forging + Finish CNC,51.93,1.57,53.5
+US,qdd_planetary,1000,qdd_rear_cover,precision_machined,custom,0.1692,high_vol,Die Cast / Drawn Tube + Finish CNC,21.0,0.23,21.23
+US,qdd_planetary,1000,qdd_sun_gear,precision_machined,custom,0.1302,high_vol,Cold Forge + Auto Bore Turn + High-Speed Hob/Skive + HT + Shave,40.3,0.47,40.76
+US,qdd_planetary,1000,qdd_planet_gears,precision_machined,custom,0.3906,high_vol,Cold Forge + Auto Bore Turn + High-Speed Hob/Skive + HT + Shave,101.69,1.4,103.08
+US,qdd_planetary,1000,qdd_ring_gear,precision_machined,custom,0.4948,high_vol,Cold Forge + Auto Bore Turn + High-Speed Hob/Skive + HT + Shave,46.67,0.56,47.23
+US,qdd_planetary,1000,qdd_planet_carrier,precision_machined,custom,0.3646,high_vol,HPDC / Forging + Finish CNC,45.79,1.33,47.12
+US,qdd_planetary,1000,qdd_rotor_bell,precision_machined,custom,0.3383,high_vol,Deep-Draw / Seamless Tube + Finish Turn,28.58,0.42,29.0
+US,qdd_planetary,1000,qdd_stator_laminations,extruded_sheet_laminations,custom,0.5075,low_vol,Fiber Laser Cut + Manual Adhesive Stack,29.89,0.9,30.79
+US,qdd_planetary,1000,qdd_copper_winding,extruded_sheet_laminations,custom,0.3195,high_vol,Automated Multi-Spindle Needle Winding + Laser Terminate + Trickle Impregnate,36.87,0.18,37.05
+US,qdd_planetary,1000,qdd_ndfeb_magnets,extruded_sheet_laminations,custom,0.188,low_vol,Wire-Cut / Custom-Ground NdFeB Arcs + Manual Rotor Bonding,39.12,1.19,40.31
+US,qdd_planetary,1000,qdd_insulation_potting,molded_additive,custom,0.0363,high_vol,Multi-Cavity Injection Molding,7.38,0.02,7.4
+US,qdd_planetary,1000,qdd_output_bearing,cots,cots,0.1692,bearing_qdd_output_large:wright_beyond_published,COTS,87.03,0.0,87.03
+US,qdd_planetary,1000,qdd_planet_and_rotor_bearings,cots,cots,0.1128,bearing_qdd_planets_and_rotor:wright_beyond_published,COTS,8.23,0.0,8.23
+US,qdd_planetary,1000,qdd_foc_pcb_bom,cots,cots,0.0375,foc_mosfets_12x:published_tier_interp; foc_gate_driver_and_mcu:wright_beyond_published; foc_pcb_fab_passives_connectors:wright_beyond_published; encoder_motor_14bit_magnetic:wright_beyond_published; encoder_output_19bit_offaxis:wright_beyond_published,COTS,155.48,0.0,155.48
+US,qdd_planetary,1000,qdd_fasteners_seals,cots,cots,0.015,fasteners_seals_grease_kit:wright_beyond_published,COTS,3.43,0.0,3.43
+US,qdd_planetary,10000,qdd_housing_shell,precision_machined,custom,0.8594,high_vol,HPDC / Forging + Finish CNC,16.07,0.59,16.66
+US,qdd_planetary,10000,qdd_rear_cover,precision_machined,custom,0.1692,high_vol,Die Cast / Drawn Tube + Finish CNC,6.37,0.09,6.46
+US,qdd_planetary,10000,qdd_sun_gear,precision_machined,custom,0.1302,high_vol,Cold Forge + Auto Bore Turn + High-Speed Hob/Skive + HT + Shave,8.91,0.12,9.03
+US,qdd_planetary,10000,qdd_planet_gears,precision_machined,custom,0.3906,high_vol,Cold Forge + Auto Bore Turn + High-Speed Hob/Skive + HT + Shave,25.77,0.36,26.12
+US,qdd_planetary,10000,qdd_ring_gear,precision_machined,custom,0.4948,high_vol,Cold Forge + Auto Bore Turn + High-Speed Hob/Skive + HT + Shave,12.95,0.18,13.13
+US,qdd_planetary,10000,qdd_planet_carrier,precision_machined,custom,0.3646,high_vol,HPDC / Forging + Finish CNC,11.92,0.43,12.35
+US,qdd_planetary,10000,qdd_rotor_bell,precision_machined,custom,0.3383,high_vol,Deep-Draw / Seamless Tube + Finish Turn,9.84,0.18,10.02
+US,qdd_planetary,10000,qdd_stator_laminations,extruded_sheet_laminations,custom,0.5075,high_vol,Carbide Progressive Stamping + Automated Interlock Stack,10.45,0.05,10.51
+US,qdd_planetary,10000,qdd_copper_winding,extruded_sheet_laminations,custom,0.3195,high_vol,Automated Multi-Spindle Needle Winding + Laser Terminate + Trickle Impregnate,9.38,0.09,9.48
+US,qdd_planetary,10000,qdd_ndfeb_magnets,extruded_sheet_laminations,custom,0.188,low_vol,Wire-Cut / Custom-Ground NdFeB Arcs + Manual Rotor Bonding,34.16,1.12,35.28
+US,qdd_planetary,10000,qdd_insulation_potting,molded_additive,custom,0.0363,high_vol,Multi-Cavity Injection Molding,1.21,0.01,1.22
+US,qdd_planetary,10000,qdd_output_bearing,cots,cots,0.1692,bearing_qdd_output_large:wright_beyond_published,COTS,50.72,0.0,50.72
+US,qdd_planetary,10000,qdd_planet_and_rotor_bearings,cots,cots,0.1128,bearing_qdd_planets_and_rotor:wright_beyond_published,COTS,4.8,0.0,4.8
+US,qdd_planetary,10000,qdd_foc_pcb_bom,cots,cots,0.0375,foc_mosfets_12x:wright_beyond_published; foc_gate_driver_and_mcu:wright_beyond_published; foc_pcb_fab_passives_connectors:wright_beyond_published; encoder_motor_14bit_magnetic:wright_beyond_published; encoder_output_19bit_offaxis:wright_beyond_published,COTS,90.61,0.0,90.61
+US,qdd_planetary,10000,qdd_fasteners_seals,cots,cots,0.015,fasteners_seals_grease_kit:wright_beyond_published,COTS,2.0,0.0,2.0
+US,qdd_planetary,100000,qdd_housing_shell,precision_machined,custom,0.8594,high_vol,HPDC / Forging + Finish CNC,11.65,0.29,11.93
+US,qdd_planetary,100000,qdd_rear_cover,precision_machined,custom,0.1692,high_vol,Die Cast / Drawn Tube + Finish CNC,4.16,0.06,4.22
+US,qdd_planetary,100000,qdd_sun_gear,precision_machined,custom,0.1302,high_vol,Cold Forge + Auto Bore Turn + High-Speed Hob/Skive + HT + Shave,5.0,0.07,5.07
+US,qdd_planetary,100000,qdd_planet_gears,precision_machined,custom,0.3906,high_vol,Cold Forge + Auto Bore Turn + High-Speed Hob/Skive + HT + Shave,15.19,0.15,15.35
+US,qdd_planetary,100000,qdd_ring_gear,precision_machined,custom,0.4948,high_vol,Cold Forge + Auto Bore Turn + High-Speed Hob/Skive + HT + Shave,8.22,0.11,8.33
+US,qdd_planetary,100000,qdd_planet_carrier,precision_machined,custom,0.3646,high_vol,HPDC / Forging + Finish CNC,7.79,0.19,7.98
+US,qdd_planetary,100000,qdd_rotor_bell,precision_machined,custom,0.3383,high_vol,Deep-Draw / Seamless Tube + Finish Turn,7.36,0.07,7.43
+US,qdd_planetary,100000,qdd_stator_laminations,extruded_sheet_laminations,custom,0.5075,high_vol,Carbide Progressive Stamping + Automated Interlock Stack,4.63,0.03,4.66
+US,qdd_planetary,100000,qdd_copper_winding,extruded_sheet_laminations,custom,0.3195,high_vol,Automated Multi-Spindle Needle Winding + Laser Terminate + Trickle Impregnate,5.99,0.31,6.3
+US,qdd_planetary,100000,qdd_ndfeb_magnets,extruded_sheet_laminations,custom,0.188,high_vol,Near-Net Pressed NdFeB Arcs + Automated Magnet Insertion & Pulse Magnetize,26.92,0.3,27.22
+US,qdd_planetary,100000,qdd_insulation_potting,molded_additive,custom,0.0363,high_vol,Multi-Cavity Injection Molding,0.56,0.0,0.56
+US,qdd_planetary,100000,qdd_output_bearing,cots,cots,0.1692,bearing_qdd_output_large:wright_floor_bound,COTS,35.17,0.0,35.17
+US,qdd_planetary,100000,qdd_planet_and_rotor_bearings,cots,cots,0.1128,bearing_qdd_planets_and_rotor:wright_floor_bound,COTS,3.0,0.0,3.0
+US,qdd_planetary,100000,qdd_foc_pcb_bom,cots,cots,0.0375,foc_mosfets_12x:wright_floor_bound; foc_gate_driver_and_mcu:wright_floor_bound; foc_pcb_fab_passives_connectors:wright_floor_bound; encoder_motor_14bit_magnetic:wright_floor_bound; encoder_output_19bit_offaxis:wright_beyond_published,COTS,56.73,0.0,56.73
+US,qdd_planetary,100000,qdd_fasteners_seals,cots,cots,0.015,fasteners_seals_grease_kit:wright_floor_bound,COTS,1.5,0.0,1.5
+US,qdd_planetary,1000000,qdd_housing_shell,precision_machined,custom,0.8594,high_vol,HPDC / Forging + Finish CNC,9.96,0.22,10.18
+US,qdd_planetary,1000000,qdd_rear_cover,precision_machined,custom,0.1692,high_vol,Die Cast / Drawn Tube + Finish CNC,3.84,0.02,3.86
+US,qdd_planetary,1000000,qdd_sun_gear,precision_machined,custom,0.1302,high_vol,Cold Forge + Auto Bore Turn + High-Speed Hob/Skive + HT + Shave,4.45,0.03,4.48
+US,qdd_planetary,1000000,qdd_planet_gears,precision_machined,custom,0.3906,high_vol,Cold Forge + Auto Bore Turn + High-Speed Hob/Skive + HT + Shave,13.1,0.09,13.19
+US,qdd_planetary,1000000,qdd_ring_gear,precision_machined,custom,0.4948,high_vol,Cold Forge + Auto Bore Turn + High-Speed Hob/Skive + HT + Shave,7.46,0.06,7.51
+US,qdd_planetary,1000000,qdd_planet_carrier,precision_machined,custom,0.3646,high_vol,HPDC / Forging + Finish CNC,6.83,0.26,7.09
+US,qdd_planetary,1000000,qdd_rotor_bell,precision_machined,custom,0.3383,high_vol,Deep-Draw / Seamless Tube + Finish Turn,5.98,0.05,6.04
+US,qdd_planetary,1000000,qdd_stator_laminations,extruded_sheet_laminations,custom,0.5075,high_vol,Carbide Progressive Stamping + Automated Interlock Stack,4.34,0.02,4.36
+US,qdd_planetary,1000000,qdd_copper_winding,extruded_sheet_laminations,custom,0.3195,high_vol,Automated Multi-Spindle Needle Winding + Laser Terminate + Trickle Impregnate,5.58,0.07,5.64
+US,qdd_planetary,1000000,qdd_ndfeb_magnets,extruded_sheet_laminations,custom,0.188,high_vol,Near-Net Pressed NdFeB Arcs + Automated Magnet Insertion & Pulse Magnetize,25.06,0.25,25.3
+US,qdd_planetary,1000000,qdd_insulation_potting,molded_additive,custom,0.0363,high_vol,Multi-Cavity Injection Molding,0.54,0.0,0.54
+US,qdd_planetary,1000000,qdd_output_bearing,cots,cots,0.1692,bearing_qdd_output_large:wright_floor_bound,COTS,35.17,0.0,35.17
+US,qdd_planetary,1000000,qdd_planet_and_rotor_bearings,cots,cots,0.1128,bearing_qdd_planets_and_rotor:wright_floor_bound,COTS,3.0,0.0,3.0
+US,qdd_planetary,1000000,qdd_foc_pcb_bom,cots,cots,0.0375,foc_mosfets_12x:wright_floor_bound; foc_gate_driver_and_mcu:wright_floor_bound; foc_pcb_fab_passives_connectors:wright_floor_bound; encoder_motor_14bit_magnetic:wright_floor_bound; encoder_output_19bit_offaxis:wright_beyond_published,COTS,40.76,0.0,40.76
+US,qdd_planetary,1000000,qdd_fasteners_seals,cots,cots,0.015,fasteners_seals_grease_kit:wright_floor_bound,COTS,1.5,0.0,1.5

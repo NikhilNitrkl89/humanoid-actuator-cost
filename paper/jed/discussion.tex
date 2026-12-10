@@ -1,0 +1,56 @@
+% JED version: Discussion, Limitations and Conclusion (engineering-design framing).
+\section{Discussion}
+\label{sec:discussion}
+
+\textbf{Design guidance for the knee joint.} The results replace a single ranking with conditions a designer can check:
+\begin{enumerate}
+    \item \textbf{Low volume.} Below about 2{,}000 actuators/yr a ball-screw knee is the cheapest way to meet the requirement. It needs a 10{,}000\,h-rated screw, the highest phase current and a linkage.
+    \item \textbf{Above 10{,}000/yr.} The choice between strain-wave and QDD depends on the brake, the bearings and the speed requirement more than on the transmission itself. If the joint must hold its load unpowered with a friction brake, RH and QDD cost the same within the model's resolution. If a pawl lock or a control strategy can replace the brake, or if a compact output bearing suffices, QDD is cheaper. Above about 15\,rad/s no strain-wave design reaches the speed at this torque.
+    \item \textbf{Roller screws} buy durability and impact margin that the requirement does not ask for. They are justified only when life or shock loads exceed it.
+\end{enumerate}
+
+\textbf{Implications for design-to-cost practice.} Four lessons carry beyond actuators:
+\begin{enumerate}
+    \item \textbf{Size before costing.} Imposing one requirement on every topology changed the comparison. Two designs that catalogue-based comparisons take for granted, a grease-lubricated strain-wave reducer at 12\,rad/s and a 9:1 QDD stage scaled with its motor, violate the requirement (Section~\ref{sec:designres}). The reduction ratio also moved cost between subsystems: the low QDD ratio needs a brake rated about \BrkRatioQDDRH\ times higher than the strain-wave design, and the linear drives need \CurRatioBSQDD\ times the QDD phase current. As with interacting design margins \citep{juulnyholm2024multi}, a requirement on one subsystem creates cost in another, so subsystem estimates made before sizing can mislead.
+    \item \textbf{Report conditions rather than a ranking.} Where the order of two concepts depends on a few uncertain inputs, the useful output is the condition: a break-even price, or the region of the requirement space in which one concept wins (Fig.~\ref{fig:reqmap}). This is the cost counterpart of a solution space \citep{zimmermann2017design}. Break-even prices also give purchasing a target for supplier negotiations.
+    \item \textbf{Let sensitivity analysis direct data collection.} The grouped Sobol indices show that the assumed volume-discount exponent and purchase-price floors, not process times or rates, dominate high-volume uncertainty (Fig.~\ref{fig:sobol}). The most valuable new data are therefore volume quotes for bearings, encoders and brakes rather than refined process models.
+    \item \textbf{Do not extrapolate prototype prices.} Most of the volume effect (\CaptureTenKMin--\CaptureTenKMax\%) is reached by 10{,}000 units/yr, and the cheapest concept changes along the way. A concept chosen from prototype or catalogue prices at pilot volume can be the wrong one for production.
+\end{enumerate}
+
+\textbf{Control and mechatronic implications.} Cost cannot be separated from control performance. The low QDD ratio gives a low reflected inertia and backdrive torque (\IrefQDD\,kg$\cdot$m$^2$, \BDQDD\,N$\cdot$m), which support proprioceptive force control and impact mitigation without a torque sensor \citep{wensing2017proprioceptive}; the price is a larger brake and a larger, heavier module. The high RH ratio needs joint-torque sensing or friction compensation for compliant control \citep{wolf2018harmonic,rico2026mechatronics}, which lies outside the costed boundary. The cheapest encoder lever (multi-turn motor encoder only) removes direct output measurement, which suits a stiff, zero-backlash strain-wave drive better than a QDD with planetary backlash. A pawl lock replaces continuous holding by discrete holding positions. Cost should therefore be one objective in a multi-objective co-design rather than a BOM total computed after the design is fixed.
+
+\textbf{What is robust and what is not.} Robust conclusions:
+\begin{itemize}
+    \item the about \VPMedMin--\VPMedMax-fold volume effect, most of which is reached by 10{,}000/yr;
+    \item the volume share of about two-thirds of the price gap;
+    \item the low-volume advantage of the ball screw;
+    \item the cost premium of PRS.
+\end{itemize}
+Not robust are the order of RH and QDD at high volume and the absolute high-volume cost. Both depend on purchase prices of bearings, encoders and brakes that are assumed beyond published tiers. The Sobol indices and break-even prices say which quotes would settle them.
+
+% ==========================================================================
+\section{Limitations}
+\label{sec:limitations}
+
+\begin{enumerate}
+    \item \textbf{Modelled, not measured, performance.} Torque, heat, life and inertia come from catalogue scaling laws (validated to a median of \ScalingMedianAbsPct\% on catalogue siblings), not from prototypes.
+    \item \textbf{One baseline family per topology.} Inverted roller screws, compound planetary or cycloidal drives \citep{zhu2025cycloidal} and axial-flux motors are not modelled.
+    \item \textbf{Assumed high-volume purchase prices.} Volume-discount exponents and price floors beyond published tiers are assumptions. They dominate high-volume uncertainty and are the first inputs a user should replace with quotes.
+    \item \textbf{Validation scope.} Validation uses nine prices, four of them indicative ranges, and requires a fitted catalogue volume to remove a bias of about $-$30\%. No teardown or contract price is available.
+    \item \textbf{QDD life.} The QDD gear stage is sized by tooth capacity, without a fatigue-life calculation.
+    \item \textbf{One application.} The method is demonstrated on one joint class (100--400\,N$\cdot$m knee-class joints in the requirement maps). Its transfer to other products is argued, not shown. QDD gains ground towards lower torque (Fig.~\ref{fig:reqmap}), so upper-body joints (20--80\,N$\cdot$m) merit their own study.
+\end{enumerate}
+
+% ==========================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented a design-to-cost method that sizes each concept to one requirement before costing it with a process-based cost model, and reports the conditions that decide the cheapest concept instead of a single ranking. Applied to strain-wave, ball-screw, roller-screw and quasi-direct-drive knee actuators from 100 to $10^6$ units/yr:
+\begin{itemize}
+    \item Cost falls \VPMedMin--\VPMedMax-fold with volume, mostly by 10{,}000/yr.
+    \item Volume, not markup, accounts for about two-thirds of the gap between single-unit prices and mass-production cost.
+    \item The ball screw is cheapest at low volume.
+    \item Above about 10{,}000/yr, strain-wave and QDD designs cannot be separated under the assumed priors. Which one wins is decided by the holding brake, the output bearing and the speed requirement, for which we give break-even prices and requirement maps.
+    \item High-volume cost is governed by assumed purchase contracts rather than by process parameters.
+\end{itemize}
+Simplifying the output encoder is the largest design lever (\LevEncTenKMin--\LevMTTenKMax\% at 10{,}000/yr), followed by a pawl lock and an in-house joint bearing. The model, data and code are released so that designers can replace assumptions with their own quotes and re-derive the conditions for their requirement.

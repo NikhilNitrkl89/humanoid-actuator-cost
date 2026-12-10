@@ -1,0 +1,2229 @@
+{
+  "joint_requirement": {
+    "joint_name": "Adult Humanoid Knee Pitch (Sagittal Flexion/Extension)",
+    "reference_humanoid_class": "Full-size adult humanoid (~1.70-1.75 m, ~70-75 kg; e.g., Semasinghe et al. 2025 L03, Qiao et al. 2026 L17)",
+    "peak_torque_nm": {
+      "value": 250.0,
+      "units": "N*m",
+      "tag": "ASSUMED",
+      "low": 200.0,
+      "high": 350.0,
+      "rationale": "Repeated dynamic knee peak torque for walking, squatting, stair climbing, and moderate running in a 70-75 kg adult humanoid (Phase 2 gate locked)."
+    },
+    "momentary_impact_torque_nm": {
+      "value": 350.0,
+      "units": "N*m",
+      "tag": "ASSUMED",
+      "low": 300.0,
+      "high": 450.0,
+      "rationale": "Emergency/landing impact torque check (brackets Section 6 unverified 353 Nm starting point)."
+    },
+    "continuous_torque_nm": {
+      "value": 90.0,
+      "units": "N*m",
+      "tag": "ASSUMED",
+      "low": 70.0,
+      "high": 120.0,
+      "rationale": "Sustained knee crouch/load-holding continuous thermal torque at steady-state winding rise <= 100 C above 25 C ambient (continuous/peak ratio = 0.36)."
+    },
+    "max_angular_velocity_rad_s": {
+      "value": 12.0,
+      "units": "rad/s",
+      "tag": "ASSUMED",
+      "low": 8.0,
+      "high": 15.0,
+      "rationale": "Peak knee swing / dynamic extension angular speed (~115 rpm) for brisk walking and light running."
+    },
+    "rated_angular_velocity_rad_s": {
+      "value": 6.0,
+      "units": "rad/s",
+      "tag": "ASSUMED",
+      "low": 4.0,
+      "high": 8.0,
+      "rationale": "Continuous-duty operating angular velocity under rated load."
+    },
+    "range_of_motion_deg": {
+      "value": 130.0,
+      "units": "deg",
+      "tag": "ASSUMED",
+      "low": 120.0,
+      "high": 140.0,
+      "rationale": "Anthropomorphic knee flexion ROM from 0 deg (straight leg) to 130 deg (deep squat)."
+    },
+    "active_full_torque_rom_deg": {
+      "min_deg": 10.0,
+      "max_deg": 120.0,
+      "units": "deg",
+      "tag": "ASSUMED",
+      "low": 100.0,
+      "high": 130.0,
+      "rationale": "Active load-bearing flexion window over which the linear linkage must maintain full peak & continuous torque without kinematic singularity."
+    },
+    "thermal_constraints": {
+      "ambient_temp_c": {
+        "value": 25.0,
+        "units": "C",
+        "tag": "SOURCED",
+        "source_id": "S04",
+        "page_or_table": "p. 34 (Kollmorgen standard ambient rating condition)",
+        "exact_printed_value": "25 C ambient"
+      },
+      "max_winding_temp_rise_c": {
+        "value": 100.0,
+        "units": "C",
+        "tag": "ASSUMED",
+        "low": 80.0,
+        "high": 130.0,
+        "rationale": "Common continuous-duty thermal ceiling (Tw = 125 C at 25 C ambient; conservative vs 130 C rise / 155 C Class F/H max in S04 p. 34 so all three topologies share an identical thermal margin)."
+      },
+      "copper_temp_coeff_per_c": {
+        "value": 0.00393,
+        "units": "1/C",
+        "tag": "ASSUMED",
+        "low": 0.0039,
+        "high": 0.00395,
+        "rationale": "Standard copper electrical resistivity temperature coefficient alpha_Cu at 20-25 C (IEC 60028)."
+      }
+    },
+    "bus_voltage_v": {
+      "value": 48.0,
+      "units": "V",
+      "tag": "SOURCED",
+      "source_id": "S04",
+      "page_or_table": "p. 34 (TBM2G 48 Vdc) & S12 (AK10-9 48 V)",
+      "exact_printed_value": "48 Vdc"
+    }
+  },
+  "linear_linkage_summary": {
+    "a_m": 0.28,
+    "b_m": 0.068,
+    "phi_min_deg": 20.0,
+    "phi_max_deg": 150.0,
+    "min_length_mm": 217.34880952163647,
+    "max_length_mm": 340.591026564282,
+    "required_stroke_mm": 123.24221704264556,
+    "d_eff_min_full_rom_mm": 27.95141168583673,
+    "d_eff_min_active_rom_mm": 36.53824998362677,
+    "d_eff_mid_rom_mm": 67.1843452679192,
+    "d_eff_max_mm": 67.99996841191748,
+    "peak_force_active_rom_n": 6981.780488409839,
+    "cont_force_active_rom_n": 2513.440975827542,
+    "max_linear_speed_m_s": 0.8159996209430098
+  },
+  "design_basis": "optimized (minimum cost incl. brake at V = 10,000/yr, all constraints met)",
+  "actuators": {
+    "rotary_harmonic": {
+      "topology": "rotary_harmonic",
+      "label": "Rotary: Frameless BLDC + Strain-Wave (50:1, oil)",
+      "design_variables": {
+        "ratio": 50,
+        "lubrication": "oil"
+      },
+      "gear_ratio_or_eq_ratio": 50.0,
+      "reducer_diameter_scale": 1.2533,
+      "reducer_size_number": 31.33,
+      "reducer_sizing_constraint": "repeated_peak",
+      "motor_diameter_scale": 1.0425,
+      "motor_sizing_constraint": "thermal_continuous",
+      "normalized_reducer_od_mm": 106.5,
+      "normalized_motor_od_mm": 88.6,
+      "normalized_mass_no_brake_kg": 3.41,
+      "brake_mass_kg": 0.155,
+      "normalized_mass_with_brake_kg": 3.565,
+      "achieved_peak_torque_nm": 250.0,
+      "achieved_cont_torque_thermal_nm": 90.0,
+      "continuous_to_peak_ratio": 0.36,
+      "peak_torque_density_nm_per_kg": 73.3,
+      "cont_torque_density_nm_per_kg": 26.4,
+      "reflected_inertia_kg_m2": 0.6865,
+      "forward_efficiency": 0.8,
+      "reverse_efficiency": 0.65,
+      "estimated_backdrive_torque_nm": 61.5,
+      "backlash_arcmin": 0.15,
+      "brake_required_for_unpowered_hold": true,
+      "brake_torque_nm": 1.755,
+      "electrical": {
+        "phase_voltage_amp_v": 24.9415,
+        "kt_nm_per_a_amp": 0.0606,
+        "kt_nm_per_a_rms": 0.0857,
+        "peak_current_a_amp": 103.1151,
+        "peak_current_a_rms": 72.9134
+      },
+      "speed": {
+        "max_input_rpm": 5730.0,
+        "limit_rpm": 7041.0,
+        "lubrication": "oil"
+      },
+      "durability": {
+        "l10_h": 29070.0,
+        "impact_fos": 1.361,
+        "basis": "Strain-wave life formula L = 10,000 h (T_r/T_av)^3 (2000/n_av), costed (scaled) reducer",
+        "duty_input_speed_rpm": 955.0
+      },
+      "constraints": {
+        "peak_torque": {
+          "value": 250.0,
+          "limit": 250.0,
+          "type": "min",
+          "unit": "N*m",
+          "ok": true,
+          "margin": 1.0
+        },
+        "continuous_torque_thermal": {
+          "value": 90.0,
+          "limit": 90.0,
+          "type": "min",
+          "unit": "N*m",
+          "ok": true,
+          "margin": 1.0
+        },
+        "impact_torque_momentary": {
+          "value": 1.3611,
+          "limit": 1.0,
+          "type": "min",
+          "unit": "x",
+          "ok": true,
+          "margin": 1.3611
+        },
+        "l10_life": {
+          "value": 29070.3645,
+          "limit": 10000.0,
+          "type": "min",
+          "unit": "h",
+          "ok": true,
+          "margin": 2.907
+        },
+        "reducer_input_speed": {
+          "value": 5729.578,
+          "limit": 7041.4056,
+          "type": "max",
+          "unit": "rpm",
+          "ok": true,
+          "margin": 1.229
+        },
+        "reducer_avg_input_speed": {
+          "value": 954.9297,
+          "limit": 4678.004,
+          "type": "max",
+          "unit": "rpm",
+          "ok": true,
+          "margin": 4.8988
+        },
+        "motor_speed": {
+          "value": 5729.578,
+          "limit": 8000.0,
+          "type": "max",
+          "unit": "rpm",
+          "ok": true,
+          "margin": 1.3963
+        }
+      },
+      "scaled_bom": {
+        "precision_machined": [
+          {
+            "part_id": "rh_flexspline",
+            "name": "SHG-25 Silk-Hat Flexspline (thin-walled precision-hobbed cup)",
+            "material": "4340 / SNCM439 Ni-Cr-Mo Alloy Steel (vacuum heat-treated)",
+            "baseline_mass_kg": 0.145,
+            "mass_scale_factor": 1.9685,
+            "normalized_mass_kg": 0.2854
+          },
+          {
+            "part_id": "rh_circular_spline",
+            "name": "SHG-25 Circular Spline (internal-tooth rigid ring)",
+            "material": "4140 / FCD800 Ductile Iron or Alloy Steel",
+            "baseline_mass_kg": 0.195,
+            "mass_scale_factor": 1.9685,
+            "normalized_mass_kg": 0.3839
+          },
+          {
+            "part_id": "rh_wave_generator_plug",
+            "name": "SHG-25 Wave Generator elliptical cam plug + Oldham hub",
+            "material": "52100 / 4140 Hardened Alloy Steel",
+            "baseline_mass_kg": 0.085,
+            "mass_scale_factor": 1.9685,
+            "normalized_mass_kg": 0.1673
+          },
+          {
+            "part_id": "rh_main_housing",
+            "name": "Integrated motor + reducer outer housing",
+            "material": "7075-T6 Aluminum",
+            "baseline_mass_kg": 0.26,
+            "mass_scale_factor": 1.7783,
+            "normalized_mass_kg": 0.4624
+          },
+          {
+            "part_id": "rh_output_flange",
+            "name": "Output interface flange (clamping flexspline + CRB inner ring)",
+            "material": "7075-T6 Aluminum",
+            "baseline_mass_kg": 0.115,
+            "mass_scale_factor": 1.7783,
+            "normalized_mass_kg": 0.2045
+          },
+          {
+            "part_id": "rh_hollow_rotor_shaft",
+            "name": "Hollow input shaft coupling TBM2G rotor to wave generator",
+            "material": "4140 Alloy Steel",
+            "baseline_mass_kg": 0.105,
+            "mass_scale_factor": 1.0868,
+            "normalized_mass_kg": 0.1141
+          }
+        ],
+        "extruded_sheet_laminations": [
+          {
+            "part_id": "rh_stator_laminations",
+            "name": "TBM2G-08526 stator electrical-steel lamination stack",
+            "material": "M19 / NO20 Silicon Electrical Steel (0.20-0.35 mm)",
+            "baseline_mass_kg": 0.325,
+            "mass_scale_factor": 1.0868,
+            "normalized_mass_kg": 0.3532
+          },
+          {
+            "part_id": "rh_copper_winding",
+            "name": "TBM2G-08526 stator copper magnet-wire windings (Class H)",
+            "material": "Enameled Copper Wire",
+            "baseline_mass_kg": 0.174,
+            "mass_scale_factor": 1.0868,
+            "normalized_mass_kg": 0.1891
+          },
+          {
+            "part_id": "rh_rotor_back_iron",
+            "name": "TBM2G-08526 rotor magnetic back-iron ring",
+            "material": "1018 / Electrical Steel Ring",
+            "baseline_mass_kg": 0.145,
+            "mass_scale_factor": 1.0868,
+            "normalized_mass_kg": 0.1576
+          },
+          {
+            "part_id": "rh_ndfeb_magnets",
+            "name": "TBM2G-08526 sintered NdFeB rotor magnets (20 poles)",
+            "material": "NdFeB Sintered Magnet (High-Temp SH grade)",
+            "baseline_mass_kg": 0.079,
+            "mass_scale_factor": 1.0868,
+            "normalized_mass_kg": 0.0859
+          }
+        ],
+        "molded_additive": [
+          {
+            "part_id": "rh_endcap_and_insulators",
+            "name": "Rear encoder/PCB protective cap, slot liners, potting & grommets",
+            "material": "Glass-filled PA66 + Nomex + Epoxy",
+            "baseline_mass_kg": 0.035,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.035
+          }
+        ],
+        "cots": [
+          {
+            "part_id": "rh_wg_elliptical_bearing",
+            "name": "SHG-25 Wave Generator thin-section elliptical ball bearing",
+            "material": "52100 Bearing Steel",
+            "baseline_mass_kg": 0.055,
+            "mass_scale_factor": 1.9685,
+            "normalized_mass_kg": 0.1083
+          },
+          {
+            "part_id": "rh_output_crossed_roller_bearing",
+            "name": "Output crossed-roller bearing (THK RB7013 / \u00d870x100x13 mm class)",
+            "material": "52100 Bearing Steel",
+            "baseline_mass_kg": 0.35,
+            "mass_scale_factor": 1.7783,
+            "normalized_mass_kg": 0.6224
+          },
+          {
+            "part_id": "rh_rotor_support_bearings",
+            "name": "2x thin-section deep-groove ball bearings (6808 / 6708 class for \u00d842.5 mm hollow shaft)",
+            "material": "52100 Bearing Steel",
+            "baseline_mass_kg": 0.065,
+            "mass_scale_factor": 1.0868,
+            "normalized_mass_kg": 0.0706
+          },
+          {
+            "part_id": "rh_dual_encoders",
+            "name": "Dual absolute encoders (motor-side magnetic ring + output-side 19-bit off-axis magnetic/optical ring + readheads)",
+            "material": "Ferrite/NdFeB multipole ring + Silicon Hall/AMR IC",
+            "baseline_mass_kg": 0.045,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.045
+          },
+          {
+            "part_id": "rh_foc_pcb_bom",
+            "name": "Integrated 48 V FOC Driver PCB (12x BSC026N08NS5 MOSFETs, gate driver, STM32G4 MCU, caps, thermistors, CAN/EtherCAT transceiver, connectors)",
+            "material": "FR4 6L 2oz Cu PCB + Silicon ICs",
+            "baseline_mass_kg": 0.035,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.035
+          },
+          {
+            "part_id": "rh_fasteners_seals_grease",
+            "name": "12.9 socket-head bolts (M4/M5), radial oil seals, Harmonic Grease SK-1A",
+            "material": "Alloy Steel / FKM / Synthetic Grease",
+            "baseline_mass_kg": 0.04,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.04
+          }
+        ],
+        "cost_design": {
+          "inverter_current_a_rms": 72.913,
+          "brake_torque_nm": 1.755,
+          "extra_cots": [
+            {
+              "part_id": "rh_oil_bath_seal_kit",
+              "name": "Oil-bath seals, O-rings and gear oil",
+              "mass_kg": 0.05,
+              "items": [
+                {
+                  "cots_key": "oil_bath_seal_kit",
+                  "qty_mult": 1.0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "feasible": true,
+      "violations": []
+    },
+    "linear_ballscrew": {
+      "topology": "linear_ballscrew",
+      "label": "Linear: Frameless BLDC + Ball Screw (d21, 10 mm lead) + Linkage",
+      "design_variables": {
+        "lead_mm": 10.0,
+        "crank_radius_m": 0.068,
+        "screw_diameter_mm": 20.96
+      },
+      "gear_ratio_or_eq_ratio": 42.21,
+      "eq_ratio_range_over_active_rom": [
+        22.96,
+        42.73
+      ],
+      "screw_diameter_mm": 20.96,
+      "screw_sizing_constraint": "l10_life",
+      "screw_lead_mm": 10.0,
+      "screw_ca_n": 12196.0,
+      "screw_c0a_n": 24172.0,
+      "required_stroke_mm": 123.2,
+      "motor_diameter_scale": 1.2541,
+      "motor_sizing_constraint": "peak_torque",
+      "normalized_motor_od_mm": 106.6,
+      "normalized_mass_no_brake_kg": 4.47,
+      "brake_mass_kg": 0.31,
+      "normalized_mass_with_brake_kg": 4.78,
+      "achieved_peak_torque_nm": 250.0,
+      "achieved_cont_torque_thermal_nm": 96.5,
+      "continuous_to_peak_ratio": 0.386,
+      "peak_torque_density_nm_per_kg": 55.9,
+      "cont_torque_density_nm_per_kg": 21.6,
+      "reflected_inertia_kg_m2": 0.566,
+      "reflected_inertia_max_kg_m2": 0.5798,
+      "forward_efficiency": 0.9,
+      "reverse_efficiency": 0.85,
+      "estimated_backdrive_torque_nm": 9.9,
+      "backlash_arcmin": 0.26,
+      "brake_required_for_unpowered_hold": true,
+      "brake_torque_nm": 5.1,
+      "electrical": {
+        "phase_voltage_amp_v": 24.9415,
+        "kt_nm_per_a_amp": 0.072,
+        "kt_nm_per_a_rms": 0.1018,
+        "peak_current_a_amp": 171.5968,
+        "peak_current_a_rms": 121.3372
+      },
+      "speed": {
+        "max_screw_rpm": 4896.0,
+        "limit_rpm": 5000.0
+      },
+      "durability": {
+        "l10_h": 10000.0,
+        "impact_fos": 2.473,
+        "equivalent_load_n": 1632.6,
+        "mean_screw_rpm": 694.8,
+        "impact_force_worst_lever_n": 9774.5,
+        "basis": "ISO 3408-5 L10 with cubic-mean load over the active ROM at the common duty speed; C0a / F_impact at the worst lever arm"
+      },
+      "linkage": {
+        "a_m": 0.28,
+        "b_m": 0.068,
+        "phi_min_deg": 20.0,
+        "phi_max_deg": 150.0,
+        "min_length_mm": 217.3488,
+        "max_length_mm": 340.591,
+        "required_stroke_mm": 123.2422,
+        "d_eff_min_full_rom_mm": 27.9514,
+        "d_eff_min_active_rom_mm": 36.5382,
+        "d_eff_mid_rom_mm": 67.1843,
+        "d_eff_max_mm": 68.0,
+        "peak_force_active_rom_n": 6981.7805,
+        "cont_force_active_rom_n": 2513.441,
+        "max_linear_speed_m_s": 0.816
+      },
+      "constraints": {
+        "peak_torque": {
+          "value": 250.0,
+          "limit": 250.0,
+          "type": "min",
+          "unit": "N*m",
+          "ok": true,
+          "margin": 1.0
+        },
+        "continuous_torque_thermal": {
+          "value": 96.5061,
+          "limit": 90.0,
+          "type": "min",
+          "unit": "N*m",
+          "ok": true,
+          "margin": 1.0723
+        },
+        "impact_static_fos": {
+          "value": 2.473,
+          "limit": 2.0,
+          "type": "min",
+          "unit": "x",
+          "ok": true,
+          "margin": 1.2365
+        },
+        "l10_life": {
+          "value": 10000.0,
+          "limit": 10000.0,
+          "type": "min",
+          "unit": "h",
+          "ok": true,
+          "margin": 1.0
+        },
+        "screw_speed": {
+          "value": 4895.9977,
+          "limit": 5000.0,
+          "type": "max",
+          "unit": "rpm",
+          "ok": true,
+          "margin": 1.0212
+        },
+        "motor_speed": {
+          "value": 4895.9977,
+          "limit": 8000.0,
+          "type": "max",
+          "unit": "rpm",
+          "ok": true,
+          "margin": 1.634
+        }
+      },
+      "scaled_bom": {
+        "precision_machined": [
+          {
+            "part_id": "lin_ball_screw_shaft",
+            "name": "Precision ground ball screw shaft (THK BNK2010-2.5 class, 220 mm cut length)",
+            "material": "52100 / SUJ2 / S55C Induction-Hardened Bearing Steel",
+            "baseline_mass_kg": 0.398,
+            "mass_scale_factor": 1.1779,
+            "normalized_mass_kg": 0.4688
+          },
+          {
+            "part_id": "lin_ball_screw_nut_body",
+            "name": "Precision ball screw nut body (THK BNK2010-2.5, excluding steel balls & return pipe)",
+            "material": "SCM415 / 20MnCr5 Carburized Alloy Steel",
+            "baseline_mass_kg": 0.545,
+            "mass_scale_factor": 1.1144,
+            "normalized_mass_kg": 0.6073
+          },
+          {
+            "part_id": "lin_cylinder_housing",
+            "name": "Coaxial motor housing + thrust-bearing cartridge + guide cylinder",
+            "material": "7075-T6 Aluminum",
+            "baseline_mass_kg": 0.38,
+            "mass_scale_factor": 1.6674,
+            "normalized_mass_kg": 0.6336
+          },
+          {
+            "part_id": "lin_pushrod_tube",
+            "name": "Actuator pushrod / translating sleeve (coupled to ball-screw nut)",
+            "material": "7075-T6 Aluminum or 4130 Chromoly Tube",
+            "baseline_mass_kg": 0.14,
+            "mass_scale_factor": 1.4869,
+            "normalized_mass_kg": 0.2082
+          },
+          {
+            "part_id": "lin_linkage_clevises_and_pins",
+            "name": "Proximal/distal clevis yokes, knee crank lug, anti-rotation key, and hardened shear pins",
+            "material": "7075-T6 Aluminum (yokes) + 4140 Hardened Steel (pins)",
+            "baseline_mass_kg": 0.21,
+            "mass_scale_factor": 1.5289,
+            "normalized_mass_kg": 0.3211
+          }
+        ],
+        "extruded_sheet_laminations": [
+          {
+            "part_id": "lin_stator_laminations",
+            "name": "TBM2G-08526 stator electrical-steel lamination stack",
+            "material": "M19 / NO20 Silicon Electrical Steel (0.20-0.35 mm)",
+            "baseline_mass_kg": 0.325,
+            "mass_scale_factor": 1.5728,
+            "normalized_mass_kg": 0.5111
+          },
+          {
+            "part_id": "lin_copper_winding",
+            "name": "TBM2G-08526 stator copper magnet-wire windings (Class H)",
+            "material": "Enameled Copper Wire",
+            "baseline_mass_kg": 0.174,
+            "mass_scale_factor": 1.5728,
+            "normalized_mass_kg": 0.2737
+          },
+          {
+            "part_id": "lin_rotor_back_iron",
+            "name": "TBM2G-08526 rotor magnetic back-iron ring",
+            "material": "1018 / Electrical Steel Ring",
+            "baseline_mass_kg": 0.145,
+            "mass_scale_factor": 1.5728,
+            "normalized_mass_kg": 0.228
+          },
+          {
+            "part_id": "lin_ndfeb_magnets",
+            "name": "TBM2G-08526 sintered NdFeB rotor magnets (20 poles)",
+            "material": "NdFeB Sintered Magnet (High-Temp SH grade)",
+            "baseline_mass_kg": 0.079,
+            "mass_scale_factor": 1.5728,
+            "normalized_mass_kg": 0.1242
+          }
+        ],
+        "molded_additive": [
+          {
+            "part_id": "lin_wipers_endcap_guides",
+            "name": "Nut wipers, PTFE/Delrin anti-rotation guide pads, rear PCB cover & grommets",
+            "material": "PA66-GF30 / PTFE-filled Acetal",
+            "baseline_mass_kg": 0.045,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.045
+          }
+        ],
+        "cots": [
+          {
+            "part_id": "lin_precision_balls_return_pipe",
+            "name": "Grade G10 precision chrome-steel balls + return pipe (BNK2010-2.5)",
+            "material": "52100 Bearing Steel",
+            "baseline_mass_kg": 0.035,
+            "mass_scale_factor": 1.1144,
+            "normalized_mass_kg": 0.039
+          },
+          {
+            "part_id": "lin_thrust_bearings_pair",
+            "name": "Back-to-back 60 deg angular-contact thrust bearing pair (NSK 15TAC47B class, \u00d815 mm bore)",
+            "material": "52100 Bearing Steel",
+            "baseline_mass_kg": 0.292,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.292
+          },
+          {
+            "part_id": "lin_linkage_rod_end_bearings",
+            "name": "2x spherical plain bearings / clevis pivot bearings (GE12/GE15 class) + knee joint pivot bearings",
+            "material": "52100 Steel / PTFE liner",
+            "baseline_mass_kg": 0.11,
+            "mass_scale_factor": 1.5289,
+            "normalized_mass_kg": 0.1682
+          },
+          {
+            "part_id": "lin_dual_encoders",
+            "name": "Motor-side magnetic encoder + joint/linear position sensor (rotary joint encoder or linear Hall/magnetic strip)",
+            "material": "Magnetic target + Silicon Hall/AMR IC",
+            "baseline_mass_kg": 0.04,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.04
+          },
+          {
+            "part_id": "lin_foc_pcb_bom",
+            "name": "Integrated 48 V FOC Driver PCB (12x BSC026N08NS5 MOSFETs, gate driver, STM32G4 MCU, caps, thermistors, CAN/EtherCAT, connectors)",
+            "material": "FR4 6L 2oz Cu PCB + Silicon ICs",
+            "baseline_mass_kg": 0.035,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.035
+          },
+          {
+            "part_id": "lin_fasteners_locknut_seals",
+            "name": "M15x1 precision locknut (S05 p. 1), socket screws, shaft/rod seals, grease",
+            "material": "Alloy Steel / NBR / Grease",
+            "baseline_mass_kg": 0.055,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.055
+          }
+        ],
+        "cost_design": {
+          "inverter_current_a_rms": 121.337,
+          "brake_torque_nm": 5.1003,
+          "extra_cots": [
+            {
+              "part_id": "lin_knee_pivot_bearing",
+              "name": "Knee pivot joint bearing (equal joint-load boundary: rotary designs' output bearing is the joint bearing)",
+              "mass_kg": 0.42,
+              "items": [
+                {
+                  "cots_key": "bearing_crossed_roller_output",
+                  "qty_mult": 1.0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "feasible": true,
+      "violations": []
+    },
+    "linear_roller_screw": {
+      "topology": "linear_roller_screw",
+      "label": "Linear (sensitivity): Frameless BLDC + Planetary Roller Screw (d15, 10 mm lead) + Linkage",
+      "design_variables": {
+        "lead_mm": 10.0,
+        "crank_radius_m": 0.068,
+        "screw_diameter_mm": 15.0
+      },
+      "gear_ratio_or_eq_ratio": 42.21,
+      "eq_ratio_range_over_active_rom": [
+        22.96,
+        42.73
+      ],
+      "screw_diameter_mm": 15.0,
+      "screw_sizing_constraint": "min_catalog_diameter",
+      "screw_lead_mm": 10.0,
+      "screw_ca_n": 28591.0,
+      "screw_c0a_n": 43805.0,
+      "required_stroke_mm": 123.2,
+      "motor_diameter_scale": 1.2654,
+      "motor_sizing_constraint": "peak_torque",
+      "normalized_motor_od_mm": 107.6,
+      "normalized_mass_no_brake_kg": 3.929,
+      "brake_mass_kg": 0.313,
+      "normalized_mass_with_brake_kg": 4.242,
+      "achieved_peak_torque_nm": 250.0,
+      "achieved_cont_torque_thermal_nm": 96.0,
+      "continuous_to_peak_ratio": 0.384,
+      "peak_torque_density_nm_per_kg": 63.6,
+      "cont_torque_density_nm_per_kg": 24.4,
+      "reflected_inertia_kg_m2": 0.5333,
+      "reflected_inertia_max_kg_m2": 0.5464,
+      "forward_efficiency": 0.88,
+      "reverse_efficiency": 0.86,
+      "estimated_backdrive_torque_nm": 9.8,
+      "backlash_arcmin": 2.56,
+      "brake_required_for_unpowered_hold": true,
+      "brake_torque_nm": 5.16,
+      "electrical": {
+        "phase_voltage_amp_v": 24.9415,
+        "kt_nm_per_a_amp": 0.072,
+        "kt_nm_per_a_rms": 0.1018,
+        "peak_current_a_amp": 175.4422,
+        "peak_current_a_rms": 124.0564
+      },
+      "speed": {
+        "max_screw_rpm": 4896.0,
+        "limit_rpm": 5000.0
+      },
+      "durability": {
+        "l10_h": 128837.0,
+        "impact_fos": 4.482,
+        "equivalent_load_n": 1632.6,
+        "mean_screw_rpm": 694.8,
+        "impact_force_worst_lever_n": 9774.5,
+        "basis": "ISO 3408-5 L10 with cubic-mean load over the active ROM at the common duty speed; C0a / F_impact at the worst lever arm"
+      },
+      "linkage": {
+        "a_m": 0.28,
+        "b_m": 0.068,
+        "phi_min_deg": 20.0,
+        "phi_max_deg": 150.0,
+        "min_length_mm": 217.3488,
+        "max_length_mm": 340.591,
+        "required_stroke_mm": 123.2422,
+        "d_eff_min_full_rom_mm": 27.9514,
+        "d_eff_min_active_rom_mm": 36.5382,
+        "d_eff_mid_rom_mm": 67.1843,
+        "d_eff_max_mm": 68.0,
+        "peak_force_active_rom_n": 6981.7805,
+        "cont_force_active_rom_n": 2513.441,
+        "max_linear_speed_m_s": 0.816
+      },
+      "constraints": {
+        "peak_torque": {
+          "value": 250.0,
+          "limit": 250.0,
+          "type": "min",
+          "unit": "N*m",
+          "ok": true,
+          "margin": 1.0
+        },
+        "continuous_torque_thermal": {
+          "value": 96.0261,
+          "limit": 90.0,
+          "type": "min",
+          "unit": "N*m",
+          "ok": true,
+          "margin": 1.067
+        },
+        "impact_static_fos": {
+          "value": 4.4816,
+          "limit": 2.0,
+          "type": "min",
+          "unit": "x",
+          "ok": true,
+          "margin": 2.2408
+        },
+        "l10_life": {
+          "value": 128836.7662,
+          "limit": 10000.0,
+          "type": "min",
+          "unit": "h",
+          "ok": true,
+          "margin": 12.8837
+        },
+        "screw_speed": {
+          "value": 4895.9977,
+          "limit": 5000.0,
+          "type": "max",
+          "unit": "rpm",
+          "ok": true,
+          "margin": 1.0212
+        },
+        "motor_speed": {
+          "value": 4895.9977,
+          "limit": 8000.0,
+          "type": "max",
+          "unit": "rpm",
+          "ok": true,
+          "margin": 1.634
+        }
+      },
+      "scaled_bom": {
+        "precision_machined": [
+          {
+            "part_id": "prs_screw_shaft",
+            "name": "Planetary roller screw multi-start shaft",
+            "material": "52100 / SUJ2 / S55C Induction-Hardened Bearing Steel",
+            "baseline_mass_kg": 0.398,
+            "mass_scale_factor": 0.635,
+            "normalized_mass_kg": 0.2527
+          },
+          {
+            "part_id": "prs_nut_and_rollers",
+            "name": "Planetary roller screw nut + 5 rollers + timing rings",
+            "material": "SCM415 / 20MnCr5 Carburized Alloy Steel",
+            "baseline_mass_kg": 0.545,
+            "mass_scale_factor": 0.4761,
+            "normalized_mass_kg": 0.2595
+          },
+          {
+            "part_id": "lin_cylinder_housing",
+            "name": "Coaxial motor housing + thrust-bearing cartridge + guide cylinder",
+            "material": "7075-T6 Aluminum",
+            "baseline_mass_kg": 0.38,
+            "mass_scale_factor": 1.6977,
+            "normalized_mass_kg": 0.6451
+          },
+          {
+            "part_id": "lin_pushrod_tube",
+            "name": "Actuator pushrod / translating sleeve (coupled to ball-screw nut)",
+            "material": "7075-T6 Aluminum or 4130 Chromoly Tube",
+            "baseline_mass_kg": 0.14,
+            "mass_scale_factor": 1.4869,
+            "normalized_mass_kg": 0.2082
+          },
+          {
+            "part_id": "lin_linkage_clevises_and_pins",
+            "name": "Proximal/distal clevis yokes, knee crank lug, anti-rotation key, and hardened shear pins",
+            "material": "7075-T6 Aluminum (yokes) + 4140 Hardened Steel (pins)",
+            "baseline_mass_kg": 0.21,
+            "mass_scale_factor": 1.5289,
+            "normalized_mass_kg": 0.3211
+          }
+        ],
+        "extruded_sheet_laminations": [
+          {
+            "part_id": "lin_stator_laminations",
+            "name": "TBM2G-08526 stator electrical-steel lamination stack",
+            "material": "M19 / NO20 Silicon Electrical Steel (0.20-0.35 mm)",
+            "baseline_mass_kg": 0.325,
+            "mass_scale_factor": 1.6013,
+            "normalized_mass_kg": 0.5204
+          },
+          {
+            "part_id": "lin_copper_winding",
+            "name": "TBM2G-08526 stator copper magnet-wire windings (Class H)",
+            "material": "Enameled Copper Wire",
+            "baseline_mass_kg": 0.174,
+            "mass_scale_factor": 1.6013,
+            "normalized_mass_kg": 0.2786
+          },
+          {
+            "part_id": "lin_rotor_back_iron",
+            "name": "TBM2G-08526 rotor magnetic back-iron ring",
+            "material": "1018 / Electrical Steel Ring",
+            "baseline_mass_kg": 0.145,
+            "mass_scale_factor": 1.6013,
+            "normalized_mass_kg": 0.2322
+          },
+          {
+            "part_id": "lin_ndfeb_magnets",
+            "name": "TBM2G-08526 sintered NdFeB rotor magnets (20 poles)",
+            "material": "NdFeB Sintered Magnet (High-Temp SH grade)",
+            "baseline_mass_kg": 0.079,
+            "mass_scale_factor": 1.6013,
+            "normalized_mass_kg": 0.1265
+          }
+        ],
+        "molded_additive": [
+          {
+            "part_id": "lin_wipers_endcap_guides",
+            "name": "Nut wipers, PTFE/Delrin anti-rotation guide pads, rear PCB cover & grommets",
+            "material": "PA66-GF30 / PTFE-filled Acetal",
+            "baseline_mass_kg": 0.045,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.045
+          }
+        ],
+        "cots": [
+          {
+            "part_id": "prs_retainer_cages",
+            "name": "Planetary roller screw retainer cages & retaining clips",
+            "material": "52100 Bearing Steel",
+            "baseline_mass_kg": 0.035,
+            "mass_scale_factor": 0.85,
+            "normalized_mass_kg": 0.0298
+          },
+          {
+            "part_id": "lin_thrust_bearings_pair",
+            "name": "Back-to-back 60 deg angular-contact thrust bearing pair (NSK 15TAC47B class, \u00d815 mm bore)",
+            "material": "52100 Bearing Steel",
+            "baseline_mass_kg": 0.292,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.292
+          },
+          {
+            "part_id": "lin_linkage_rod_end_bearings",
+            "name": "2x spherical plain bearings / clevis pivot bearings (GE12/GE15 class) + knee joint pivot bearings",
+            "material": "52100 Steel / PTFE liner",
+            "baseline_mass_kg": 0.11,
+            "mass_scale_factor": 1.5289,
+            "normalized_mass_kg": 0.1682
+          },
+          {
+            "part_id": "lin_dual_encoders",
+            "name": "Motor-side magnetic encoder + joint/linear position sensor (rotary joint encoder or linear Hall/magnetic strip)",
+            "material": "Magnetic target + Silicon Hall/AMR IC",
+            "baseline_mass_kg": 0.04,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.04
+          },
+          {
+            "part_id": "lin_foc_pcb_bom",
+            "name": "Integrated 48 V FOC Driver PCB (12x BSC026N08NS5 MOSFETs, gate driver, STM32G4 MCU, caps, thermistors, CAN/EtherCAT, connectors)",
+            "material": "FR4 6L 2oz Cu PCB + Silicon ICs",
+            "baseline_mass_kg": 0.035,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.035
+          },
+          {
+            "part_id": "lin_fasteners_locknut_seals",
+            "name": "M15x1 precision locknut (S05 p. 1), socket screws, shaft/rod seals, grease",
+            "material": "Alloy Steel / NBR / Grease",
+            "baseline_mass_kg": 0.055,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.055
+          }
+        ],
+        "cost_design": {
+          "inverter_current_a_rms": 124.056,
+          "brake_torque_nm": 5.1603,
+          "extra_cots": [
+            {
+              "part_id": "lin_knee_pivot_bearing",
+              "name": "Knee pivot joint bearing (equal joint-load boundary: rotary designs' output bearing is the joint bearing)",
+              "mass_kg": 0.42,
+              "items": [
+                {
+                  "cots_key": "bearing_crossed_roller_output",
+                  "qty_mult": 1.0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "feasible": true,
+      "violations": []
+    },
+    "qdd_planetary": {
+      "topology": "qdd_planetary",
+      "label": "QDD: Outrunner BLDC + Single-Stage Planetary (10:1)",
+      "design_variables": {
+        "ratio": 10.0,
+        "gear_capacity_rule": true
+      },
+      "gear_ratio_or_eq_ratio": 10.0,
+      "geometric_scale_s": 1.5549,
+      "gear_stage_scale_s_g": 1.7334,
+      "motor_sizing_constraint": "peak_torque",
+      "baseline_km_derived_nm_sqrtw": 0.494,
+      "normalized_od_mm": 169.9,
+      "normalized_length_mm": 84.8,
+      "normalized_mass_no_brake_kg": 4.133,
+      "brake_mass_kg": 0.548,
+      "normalized_mass_with_brake_kg": 4.681,
+      "achieved_peak_torque_nm": 250.0,
+      "achieved_cont_torque_thermal_nm": 98.0,
+      "continuous_to_peak_ratio": 0.392,
+      "peak_torque_density_nm_per_kg": 60.5,
+      "cont_torque_density_nm_per_kg": 23.7,
+      "reflected_inertia_kg_m2": 0.1636,
+      "forward_efficiency": 0.94,
+      "reverse_efficiency": 0.91,
+      "estimated_backdrive_torque_nm": 1.9,
+      "backlash_arcmin": 19.8,
+      "brake_required_for_unpowered_hold": true,
+      "brake_torque_nm": 12.285,
+      "electrical": {
+        "phase_voltage_amp_v": 24.9415,
+        "kt_nm_per_a_amp": 0.3003,
+        "kt_nm_per_a_rms": 0.4246,
+        "peak_current_a_amp": 88.5726,
+        "peak_current_a_rms": 62.6303
+      },
+      "speed": {
+        "max_motor_rpm": 1146.0
+      },
+      "durability": {
+        "l10_h": null,
+        "impact_fos": 1.143,
+        "gear_peak_capacity_nm": 250.0,
+        "basis": "No catalog L10 basis for a custom planetary stage; gear stage sized so repeated-peak capacity (48 N*m x s_g^3, AK10-9) >= peak torque and momentary capacity >= impact torque"
+      },
+      "constraints": {
+        "peak_torque": {
+          "value": 250.0,
+          "limit": 250.0,
+          "type": "min",
+          "unit": "N*m",
+          "ok": true,
+          "margin": 1.0
+        },
+        "continuous_torque_thermal": {
+          "value": 98.0235,
+          "limit": 90.0,
+          "type": "min",
+          "unit": "N*m",
+          "ok": true,
+          "margin": 1.0892
+        },
+        "gear_peak_capacity": {
+          "value": 250.0,
+          "limit": 250.0,
+          "type": "min",
+          "unit": "N*m",
+          "ok": true,
+          "margin": 1.0
+        },
+        "gear_impact_capacity": {
+          "value": 1.1429,
+          "limit": 1.0,
+          "type": "min",
+          "unit": "x",
+          "ok": true,
+          "margin": 1.1429
+        },
+        "qdd_ratio_definition": {
+          "value": 10.0,
+          "limit": 10.0,
+          "type": "max",
+          "unit": ":1",
+          "ok": true,
+          "margin": 1.0
+        }
+      },
+      "scaled_bom": {
+        "precision_machined": [
+          {
+            "part_id": "qdd_housing_shell",
+            "name": "Main stator/gearbox housing & front flange",
+            "material": "7075-T6 Aluminum",
+            "baseline_mass_kg": 0.165,
+            "mass_scale_factor": 5.2083,
+            "normalized_mass_kg": 0.8594
+          },
+          {
+            "part_id": "qdd_rear_cover",
+            "name": "Rear driver enclosure / heatsink cover",
+            "material": "6061-T6 Aluminum",
+            "baseline_mass_kg": 0.045,
+            "mass_scale_factor": 3.7592,
+            "normalized_mass_kg": 0.1692
+          },
+          {
+            "part_id": "qdd_sun_gear",
+            "name": "Sun gear (integrated with rotor shaft)",
+            "material": "4340 / 20MnCr5 Alloy Steel (case hardened)",
+            "baseline_mass_kg": 0.025,
+            "mass_scale_factor": 5.2083,
+            "normalized_mass_kg": 0.1302
+          },
+          {
+            "part_id": "qdd_planet_gears",
+            "name": "Planet gears (3x)",
+            "material": "4340 / 20MnCr5 Alloy Steel (case hardened)",
+            "baseline_mass_kg": 0.075,
+            "mass_scale_factor": 5.2083,
+            "normalized_mass_kg": 0.3906
+          },
+          {
+            "part_id": "qdd_ring_gear",
+            "name": "Internal ring gear",
+            "material": "4140 / 20MnCr5 Alloy Steel (hardened)",
+            "baseline_mass_kg": 0.095,
+            "mass_scale_factor": 5.2083,
+            "normalized_mass_kg": 0.4948
+          },
+          {
+            "part_id": "qdd_planet_carrier",
+            "name": "Planet carrier & output flange",
+            "material": "7075-T6 Aluminum / 4140 Steel hybrid",
+            "baseline_mass_kg": 0.07,
+            "mass_scale_factor": 5.2083,
+            "normalized_mass_kg": 0.3646
+          },
+          {
+            "part_id": "qdd_rotor_bell",
+            "name": "Outrunner rotor bell / magnetic back-iron",
+            "material": "1018 Low-Carbon Steel",
+            "baseline_mass_kg": 0.09,
+            "mass_scale_factor": 3.7592,
+            "normalized_mass_kg": 0.3383
+          }
+        ],
+        "extruded_sheet_laminations": [
+          {
+            "part_id": "qdd_stator_laminations",
+            "name": "Outrunner stator electrical-steel lamination stack",
+            "material": "M19 / NO20 Silicon Electrical Steel (0.20-0.35 mm)",
+            "baseline_mass_kg": 0.135,
+            "mass_scale_factor": 3.7592,
+            "normalized_mass_kg": 0.5075
+          },
+          {
+            "part_id": "qdd_copper_winding",
+            "name": "Stator copper magnet-wire windings (Class H)",
+            "material": "Enameled Copper Wire (AWG ~18-20)",
+            "baseline_mass_kg": 0.085,
+            "mass_scale_factor": 3.7592,
+            "normalized_mass_kg": 0.3195
+          },
+          {
+            "part_id": "qdd_ndfeb_magnets",
+            "name": "Sintered NdFeB permanent magnet arc segments (N48SH/N52H)",
+            "material": "NdFeB Sintered Magnet (High-Temp SH/H grade)",
+            "baseline_mass_kg": 0.05,
+            "mass_scale_factor": 3.7592,
+            "normalized_mass_kg": 0.188
+          }
+        ],
+        "molded_additive": [
+          {
+            "part_id": "qdd_insulation_potting",
+            "name": "Stator slot liners, end-turn insulators, PCB potting & wire grommets",
+            "material": "Nomex/PA66 + Thermal Epoxy Potting",
+            "baseline_mass_kg": 0.015,
+            "mass_scale_factor": 2.4177,
+            "normalized_mass_kg": 0.0363
+          }
+        ],
+        "cots": [
+          {
+            "part_id": "qdd_output_bearing",
+            "name": "Thin-section output support bearing (crossed-roller or 6812/6813 class)",
+            "material": "52100 Bearing Steel",
+            "baseline_mass_kg": 0.045,
+            "mass_scale_factor": 3.7592,
+            "normalized_mass_kg": 0.1692
+          },
+          {
+            "part_id": "qdd_planet_and_rotor_bearings",
+            "name": "3x planet needle bearings + pins + 2x rotor support ball bearings",
+            "material": "52100 Bearing Steel",
+            "baseline_mass_kg": 0.03,
+            "mass_scale_factor": 3.7592,
+            "normalized_mass_kg": 0.1128
+          },
+          {
+            "part_id": "qdd_foc_pcb_bom",
+            "name": "Integrated 48 V FOC Driver PCB (12x Infineon BSC026N08NS5 MOSFETs, 3-ph gate driver, STM32 MCU, 2x 120uF 63V caps, 2x MF51B103F3950 thermistors, 14-bit magnetic encoder, CAN transceiver, XT30/JST connectors)",
+            "material": "FR4 4-6L 2oz Cu PCB + Silicon ICs + Silicone/Teflon leads",
+            "baseline_mass_kg": 0.025,
+            "mass_scale_factor": 1.5,
+            "normalized_mass_kg": 0.0375
+          },
+          {
+            "part_id": "qdd_fasteners_seals",
+            "name": "Socket head cap screws, retaining rings, shaft O-rings/seals, grease",
+            "material": "12.9 Alloy Steel / NBR",
+            "baseline_mass_kg": 0.01,
+            "mass_scale_factor": 1.5,
+            "normalized_mass_kg": 0.015
+          }
+        ],
+        "cost_design": {
+          "inverter_current_a_rms": 62.63,
+          "brake_torque_nm": 12.285,
+          "extra_cots": []
+        }
+      },
+      "feasible": true,
+      "violations": []
+    }
+  },
+  "reference_actuators": {
+    "rotary_harmonic": {
+      "topology": "rotary_harmonic",
+      "label": "Rotary: Frameless BLDC + Strain-Wave (50:1, grease)",
+      "design_variables": {
+        "ratio": 50,
+        "lubrication": "grease"
+      },
+      "gear_ratio_or_eq_ratio": 50.0,
+      "reducer_diameter_scale": 1.2533,
+      "reducer_size_number": 31.33,
+      "reducer_sizing_constraint": "repeated_peak",
+      "motor_diameter_scale": 1.0425,
+      "motor_sizing_constraint": "thermal_continuous",
+      "normalized_reducer_od_mm": 106.5,
+      "normalized_motor_od_mm": 88.6,
+      "normalized_mass_no_brake_kg": 3.36,
+      "brake_mass_kg": 0.155,
+      "normalized_mass_with_brake_kg": 3.515,
+      "achieved_peak_torque_nm": 250.0,
+      "achieved_cont_torque_thermal_nm": 90.0,
+      "continuous_to_peak_ratio": 0.36,
+      "peak_torque_density_nm_per_kg": 74.4,
+      "cont_torque_density_nm_per_kg": 26.8,
+      "reflected_inertia_kg_m2": 0.6865,
+      "forward_efficiency": 0.8,
+      "reverse_efficiency": 0.65,
+      "estimated_backdrive_torque_nm": 61.5,
+      "backlash_arcmin": 0.15,
+      "brake_required_for_unpowered_hold": true,
+      "brake_torque_nm": 1.755,
+      "electrical": {
+        "phase_voltage_amp_v": 24.9415,
+        "kt_nm_per_a_amp": 0.0606,
+        "kt_nm_per_a_rms": 0.0857,
+        "peak_current_a_amp": 103.1151,
+        "peak_current_a_rms": 72.9134
+      },
+      "speed": {
+        "max_input_rpm": 5730.0,
+        "limit_rpm": 4864.0,
+        "lubrication": "grease"
+      },
+      "durability": {
+        "l10_h": 29070.0,
+        "impact_fos": 1.361,
+        "basis": "Strain-wave life formula L = 10,000 h (T_r/T_av)^3 (2000/n_av), costed (scaled) reducer",
+        "duty_input_speed_rpm": 955.0
+      },
+      "constraints": {
+        "peak_torque": {
+          "value": 250.0,
+          "limit": 250.0,
+          "type": "min",
+          "unit": "N*m",
+          "ok": true,
+          "margin": 1.0
+        },
+        "continuous_torque_thermal": {
+          "value": 90.0,
+          "limit": 90.0,
+          "type": "min",
+          "unit": "N*m",
+          "ok": true,
+          "margin": 1.0
+        },
+        "impact_torque_momentary": {
+          "value": 1.3611,
+          "limit": 1.0,
+          "type": "min",
+          "unit": "x",
+          "ok": true,
+          "margin": 1.3611
+        },
+        "l10_life": {
+          "value": 29070.3645,
+          "limit": 10000.0,
+          "type": "min",
+          "unit": "h",
+          "ok": true,
+          "margin": 2.907
+        },
+        "reducer_input_speed": {
+          "value": 5729.578,
+          "limit": 4863.6688,
+          "type": "max",
+          "unit": "rpm",
+          "ok": false,
+          "margin": 0.8489
+        },
+        "reducer_avg_input_speed": {
+          "value": 954.9297,
+          "limit": 3039.793,
+          "type": "max",
+          "unit": "rpm",
+          "ok": true,
+          "margin": 3.1833
+        },
+        "motor_speed": {
+          "value": 5729.578,
+          "limit": 8000.0,
+          "type": "max",
+          "unit": "rpm",
+          "ok": true,
+          "margin": 1.3963
+        }
+      },
+      "scaled_bom": {
+        "precision_machined": [
+          {
+            "part_id": "rh_flexspline",
+            "name": "SHG-25 Silk-Hat Flexspline (thin-walled precision-hobbed cup)",
+            "material": "4340 / SNCM439 Ni-Cr-Mo Alloy Steel (vacuum heat-treated)",
+            "baseline_mass_kg": 0.145,
+            "mass_scale_factor": 1.9685,
+            "normalized_mass_kg": 0.2854
+          },
+          {
+            "part_id": "rh_circular_spline",
+            "name": "SHG-25 Circular Spline (internal-tooth rigid ring)",
+            "material": "4140 / FCD800 Ductile Iron or Alloy Steel",
+            "baseline_mass_kg": 0.195,
+            "mass_scale_factor": 1.9685,
+            "normalized_mass_kg": 0.3839
+          },
+          {
+            "part_id": "rh_wave_generator_plug",
+            "name": "SHG-25 Wave Generator elliptical cam plug + Oldham hub",
+            "material": "52100 / 4140 Hardened Alloy Steel",
+            "baseline_mass_kg": 0.085,
+            "mass_scale_factor": 1.9685,
+            "normalized_mass_kg": 0.1673
+          },
+          {
+            "part_id": "rh_main_housing",
+            "name": "Integrated motor + reducer outer housing",
+            "material": "7075-T6 Aluminum",
+            "baseline_mass_kg": 0.26,
+            "mass_scale_factor": 1.7783,
+            "normalized_mass_kg": 0.4624
+          },
+          {
+            "part_id": "rh_output_flange",
+            "name": "Output interface flange (clamping flexspline + CRB inner ring)",
+            "material": "7075-T6 Aluminum",
+            "baseline_mass_kg": 0.115,
+            "mass_scale_factor": 1.7783,
+            "normalized_mass_kg": 0.2045
+          },
+          {
+            "part_id": "rh_hollow_rotor_shaft",
+            "name": "Hollow input shaft coupling TBM2G rotor to wave generator",
+            "material": "4140 Alloy Steel",
+            "baseline_mass_kg": 0.105,
+            "mass_scale_factor": 1.0868,
+            "normalized_mass_kg": 0.1141
+          }
+        ],
+        "extruded_sheet_laminations": [
+          {
+            "part_id": "rh_stator_laminations",
+            "name": "TBM2G-08526 stator electrical-steel lamination stack",
+            "material": "M19 / NO20 Silicon Electrical Steel (0.20-0.35 mm)",
+            "baseline_mass_kg": 0.325,
+            "mass_scale_factor": 1.0868,
+            "normalized_mass_kg": 0.3532
+          },
+          {
+            "part_id": "rh_copper_winding",
+            "name": "TBM2G-08526 stator copper magnet-wire windings (Class H)",
+            "material": "Enameled Copper Wire",
+            "baseline_mass_kg": 0.174,
+            "mass_scale_factor": 1.0868,
+            "normalized_mass_kg": 0.1891
+          },
+          {
+            "part_id": "rh_rotor_back_iron",
+            "name": "TBM2G-08526 rotor magnetic back-iron ring",
+            "material": "1018 / Electrical Steel Ring",
+            "baseline_mass_kg": 0.145,
+            "mass_scale_factor": 1.0868,
+            "normalized_mass_kg": 0.1576
+          },
+          {
+            "part_id": "rh_ndfeb_magnets",
+            "name": "TBM2G-08526 sintered NdFeB rotor magnets (20 poles)",
+            "material": "NdFeB Sintered Magnet (High-Temp SH grade)",
+            "baseline_mass_kg": 0.079,
+            "mass_scale_factor": 1.0868,
+            "normalized_mass_kg": 0.0859
+          }
+        ],
+        "molded_additive": [
+          {
+            "part_id": "rh_endcap_and_insulators",
+            "name": "Rear encoder/PCB protective cap, slot liners, potting & grommets",
+            "material": "Glass-filled PA66 + Nomex + Epoxy",
+            "baseline_mass_kg": 0.035,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.035
+          }
+        ],
+        "cots": [
+          {
+            "part_id": "rh_wg_elliptical_bearing",
+            "name": "SHG-25 Wave Generator thin-section elliptical ball bearing",
+            "material": "52100 Bearing Steel",
+            "baseline_mass_kg": 0.055,
+            "mass_scale_factor": 1.9685,
+            "normalized_mass_kg": 0.1083
+          },
+          {
+            "part_id": "rh_output_crossed_roller_bearing",
+            "name": "Output crossed-roller bearing (THK RB7013 / \u00d870x100x13 mm class)",
+            "material": "52100 Bearing Steel",
+            "baseline_mass_kg": 0.35,
+            "mass_scale_factor": 1.7783,
+            "normalized_mass_kg": 0.6224
+          },
+          {
+            "part_id": "rh_rotor_support_bearings",
+            "name": "2x thin-section deep-groove ball bearings (6808 / 6708 class for \u00d842.5 mm hollow shaft)",
+            "material": "52100 Bearing Steel",
+            "baseline_mass_kg": 0.065,
+            "mass_scale_factor": 1.0868,
+            "normalized_mass_kg": 0.0706
+          },
+          {
+            "part_id": "rh_dual_encoders",
+            "name": "Dual absolute encoders (motor-side magnetic ring + output-side 19-bit off-axis magnetic/optical ring + readheads)",
+            "material": "Ferrite/NdFeB multipole ring + Silicon Hall/AMR IC",
+            "baseline_mass_kg": 0.045,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.045
+          },
+          {
+            "part_id": "rh_foc_pcb_bom",
+            "name": "Integrated 48 V FOC Driver PCB (12x BSC026N08NS5 MOSFETs, gate driver, STM32G4 MCU, caps, thermistors, CAN/EtherCAT transceiver, connectors)",
+            "material": "FR4 6L 2oz Cu PCB + Silicon ICs",
+            "baseline_mass_kg": 0.035,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.035
+          },
+          {
+            "part_id": "rh_fasteners_seals_grease",
+            "name": "12.9 socket-head bolts (M4/M5), radial oil seals, Harmonic Grease SK-1A",
+            "material": "Alloy Steel / FKM / Synthetic Grease",
+            "baseline_mass_kg": 0.04,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.04
+          }
+        ],
+        "cost_design": {
+          "inverter_current_a_rms": 72.913,
+          "brake_torque_nm": 1.755,
+          "extra_cots": []
+        }
+      },
+      "feasible": false,
+      "violations": [
+        "reducer_input_speed"
+      ]
+    },
+    "linear_ballscrew": {
+      "topology": "linear_ballscrew",
+      "label": "Linear: Frameless BLDC + Ball Screw (d21, 10 mm lead) + Linkage",
+      "design_variables": {
+        "lead_mm": 10.0,
+        "crank_radius_m": 0.068,
+        "screw_diameter_mm": 21.0
+      },
+      "gear_ratio_or_eq_ratio": 42.21,
+      "eq_ratio_range_over_active_rom": [
+        22.96,
+        42.73
+      ],
+      "screw_diameter_mm": 21.0,
+      "screw_sizing_constraint": "fixed_reference",
+      "screw_lead_mm": 10.0,
+      "screw_ca_n": 12238.0,
+      "screw_c0a_n": 24255.0,
+      "required_stroke_mm": 123.2,
+      "motor_diameter_scale": 1.2541,
+      "motor_sizing_constraint": "peak_torque",
+      "normalized_motor_od_mm": 106.6,
+      "normalized_mass_no_brake_kg": 4.475,
+      "brake_mass_kg": 0.31,
+      "normalized_mass_with_brake_kg": 4.785,
+      "achieved_peak_torque_nm": 250.0,
+      "achieved_cont_torque_thermal_nm": 96.5,
+      "continuous_to_peak_ratio": 0.386,
+      "peak_torque_density_nm_per_kg": 55.9,
+      "cont_torque_density_nm_per_kg": 21.6,
+      "reflected_inertia_kg_m2": 0.5664,
+      "reflected_inertia_max_kg_m2": 0.5803,
+      "forward_efficiency": 0.9,
+      "reverse_efficiency": 0.85,
+      "estimated_backdrive_torque_nm": 9.9,
+      "backlash_arcmin": 0.26,
+      "brake_required_for_unpowered_hold": true,
+      "brake_torque_nm": 5.1,
+      "electrical": {
+        "phase_voltage_amp_v": 24.9415,
+        "kt_nm_per_a_amp": 0.072,
+        "kt_nm_per_a_rms": 0.1018,
+        "peak_current_a_amp": 171.5968,
+        "peak_current_a_rms": 121.3372
+      },
+      "speed": {
+        "max_screw_rpm": 4896.0,
+        "limit_rpm": 5000.0
+      },
+      "durability": {
+        "l10_h": 10103.0,
+        "impact_fos": 2.481,
+        "equivalent_load_n": 1632.6,
+        "mean_screw_rpm": 694.8,
+        "impact_force_worst_lever_n": 9774.5,
+        "basis": "ISO 3408-5 L10 with cubic-mean load over the active ROM at the common duty speed; C0a / F_impact at the worst lever arm"
+      },
+      "linkage": {
+        "a_m": 0.28,
+        "b_m": 0.068,
+        "phi_min_deg": 20.0,
+        "phi_max_deg": 150.0,
+        "min_length_mm": 217.3488,
+        "max_length_mm": 340.591,
+        "required_stroke_mm": 123.2422,
+        "d_eff_min_full_rom_mm": 27.9514,
+        "d_eff_min_active_rom_mm": 36.5382,
+        "d_eff_mid_rom_mm": 67.1843,
+        "d_eff_max_mm": 68.0,
+        "peak_force_active_rom_n": 6981.7805,
+        "cont_force_active_rom_n": 2513.441,
+        "max_linear_speed_m_s": 0.816
+      },
+      "constraints": {
+        "peak_torque": {
+          "value": 250.0,
+          "limit": 250.0,
+          "type": "min",
+          "unit": "N*m",
+          "ok": true,
+          "margin": 1.0
+        },
+        "continuous_torque_thermal": {
+          "value": 96.5061,
+          "limit": 90.0,
+          "type": "min",
+          "unit": "N*m",
+          "ok": true,
+          "margin": 1.0723
+        },
+        "impact_static_fos": {
+          "value": 2.4815,
+          "limit": 2.0,
+          "type": "min",
+          "unit": "x",
+          "ok": true,
+          "margin": 1.2407
+        },
+        "l10_life": {
+          "value": 10103.158,
+          "limit": 10000.0,
+          "type": "min",
+          "unit": "h",
+          "ok": true,
+          "margin": 1.0103
+        },
+        "screw_speed": {
+          "value": 4895.9977,
+          "limit": 5000.0,
+          "type": "max",
+          "unit": "rpm",
+          "ok": true,
+          "margin": 1.0212
+        },
+        "motor_speed": {
+          "value": 4895.9977,
+          "limit": 8000.0,
+          "type": "max",
+          "unit": "rpm",
+          "ok": true,
+          "margin": 1.634
+        }
+      },
+      "scaled_bom": {
+        "precision_machined": [
+          {
+            "part_id": "lin_ball_screw_shaft",
+            "name": "Precision ground ball screw shaft (THK BNK2010-2.5 class, 220 mm cut length)",
+            "material": "52100 / SUJ2 / S55C Induction-Hardened Bearing Steel",
+            "baseline_mass_kg": 0.398,
+            "mass_scale_factor": 1.1824,
+            "normalized_mass_kg": 0.4706
+          },
+          {
+            "part_id": "lin_ball_screw_nut_body",
+            "name": "Precision ball screw nut body (THK BNK2010-2.5, excluding steel balls & return pipe)",
+            "material": "SCM415 / 20MnCr5 Carburized Alloy Steel",
+            "baseline_mass_kg": 0.545,
+            "mass_scale_factor": 1.1188,
+            "normalized_mass_kg": 0.6097
+          },
+          {
+            "part_id": "lin_cylinder_housing",
+            "name": "Coaxial motor housing + thrust-bearing cartridge + guide cylinder",
+            "material": "7075-T6 Aluminum",
+            "baseline_mass_kg": 0.38,
+            "mass_scale_factor": 1.6674,
+            "normalized_mass_kg": 0.6336
+          },
+          {
+            "part_id": "lin_pushrod_tube",
+            "name": "Actuator pushrod / translating sleeve (coupled to ball-screw nut)",
+            "material": "7075-T6 Aluminum or 4130 Chromoly Tube",
+            "baseline_mass_kg": 0.14,
+            "mass_scale_factor": 1.4869,
+            "normalized_mass_kg": 0.2082
+          },
+          {
+            "part_id": "lin_linkage_clevises_and_pins",
+            "name": "Proximal/distal clevis yokes, knee crank lug, anti-rotation key, and hardened shear pins",
+            "material": "7075-T6 Aluminum (yokes) + 4140 Hardened Steel (pins)",
+            "baseline_mass_kg": 0.21,
+            "mass_scale_factor": 1.5289,
+            "normalized_mass_kg": 0.3211
+          }
+        ],
+        "extruded_sheet_laminations": [
+          {
+            "part_id": "lin_stator_laminations",
+            "name": "TBM2G-08526 stator electrical-steel lamination stack",
+            "material": "M19 / NO20 Silicon Electrical Steel (0.20-0.35 mm)",
+            "baseline_mass_kg": 0.325,
+            "mass_scale_factor": 1.5728,
+            "normalized_mass_kg": 0.5111
+          },
+          {
+            "part_id": "lin_copper_winding",
+            "name": "TBM2G-08526 stator copper magnet-wire windings (Class H)",
+            "material": "Enameled Copper Wire",
+            "baseline_mass_kg": 0.174,
+            "mass_scale_factor": 1.5728,
+            "normalized_mass_kg": 0.2737
+          },
+          {
+            "part_id": "lin_rotor_back_iron",
+            "name": "TBM2G-08526 rotor magnetic back-iron ring",
+            "material": "1018 / Electrical Steel Ring",
+            "baseline_mass_kg": 0.145,
+            "mass_scale_factor": 1.5728,
+            "normalized_mass_kg": 0.228
+          },
+          {
+            "part_id": "lin_ndfeb_magnets",
+            "name": "TBM2G-08526 sintered NdFeB rotor magnets (20 poles)",
+            "material": "NdFeB Sintered Magnet (High-Temp SH grade)",
+            "baseline_mass_kg": 0.079,
+            "mass_scale_factor": 1.5728,
+            "normalized_mass_kg": 0.1242
+          }
+        ],
+        "molded_additive": [
+          {
+            "part_id": "lin_wipers_endcap_guides",
+            "name": "Nut wipers, PTFE/Delrin anti-rotation guide pads, rear PCB cover & grommets",
+            "material": "PA66-GF30 / PTFE-filled Acetal",
+            "baseline_mass_kg": 0.045,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.045
+          }
+        ],
+        "cots": [
+          {
+            "part_id": "lin_precision_balls_return_pipe",
+            "name": "Grade G10 precision chrome-steel balls + return pipe (BNK2010-2.5)",
+            "material": "52100 Bearing Steel",
+            "baseline_mass_kg": 0.035,
+            "mass_scale_factor": 1.1188,
+            "normalized_mass_kg": 0.0392
+          },
+          {
+            "part_id": "lin_thrust_bearings_pair",
+            "name": "Back-to-back 60 deg angular-contact thrust bearing pair (NSK 15TAC47B class, \u00d815 mm bore)",
+            "material": "52100 Bearing Steel",
+            "baseline_mass_kg": 0.292,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.292
+          },
+          {
+            "part_id": "lin_linkage_rod_end_bearings",
+            "name": "2x spherical plain bearings / clevis pivot bearings (GE12/GE15 class) + knee joint pivot bearings",
+            "material": "52100 Steel / PTFE liner",
+            "baseline_mass_kg": 0.11,
+            "mass_scale_factor": 1.5289,
+            "normalized_mass_kg": 0.1682
+          },
+          {
+            "part_id": "lin_dual_encoders",
+            "name": "Motor-side magnetic encoder + joint/linear position sensor (rotary joint encoder or linear Hall/magnetic strip)",
+            "material": "Magnetic target + Silicon Hall/AMR IC",
+            "baseline_mass_kg": 0.04,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.04
+          },
+          {
+            "part_id": "lin_foc_pcb_bom",
+            "name": "Integrated 48 V FOC Driver PCB (12x BSC026N08NS5 MOSFETs, gate driver, STM32G4 MCU, caps, thermistors, CAN/EtherCAT, connectors)",
+            "material": "FR4 6L 2oz Cu PCB + Silicon ICs",
+            "baseline_mass_kg": 0.035,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.035
+          },
+          {
+            "part_id": "lin_fasteners_locknut_seals",
+            "name": "M15x1 precision locknut (S05 p. 1), socket screws, shaft/rod seals, grease",
+            "material": "Alloy Steel / NBR / Grease",
+            "baseline_mass_kg": 0.055,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.055
+          }
+        ],
+        "cost_design": {
+          "inverter_current_a_rms": 121.337,
+          "brake_torque_nm": 5.1003,
+          "extra_cots": [
+            {
+              "part_id": "lin_knee_pivot_bearing",
+              "name": "Knee pivot joint bearing (equal joint-load boundary: rotary designs' output bearing is the joint bearing)",
+              "mass_kg": 0.42,
+              "items": [
+                {
+                  "cots_key": "bearing_crossed_roller_output",
+                  "qty_mult": 1.0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "feasible": true,
+      "violations": []
+    },
+    "linear_roller_screw": {
+      "topology": "linear_roller_screw",
+      "label": "Linear (sensitivity): Frameless BLDC + Planetary Roller Screw (d18, 10 mm lead) + Linkage",
+      "design_variables": {
+        "lead_mm": 10.0,
+        "crank_radius_m": 0.068,
+        "screw_diameter_mm": 18.0
+      },
+      "gear_ratio_or_eq_ratio": 42.21,
+      "eq_ratio_range_over_active_rom": [
+        22.96,
+        42.73
+      ],
+      "screw_diameter_mm": 18.0,
+      "screw_sizing_constraint": "fixed_reference",
+      "screw_lead_mm": 10.0,
+      "screw_ca_n": 42700.0,
+      "screw_c0a_n": 69100.0,
+      "required_stroke_mm": 123.2,
+      "motor_diameter_scale": 1.2654,
+      "motor_sizing_constraint": "peak_torque",
+      "normalized_motor_od_mm": 107.6,
+      "normalized_mass_no_brake_kg": 4.19,
+      "brake_mass_kg": 0.313,
+      "normalized_mass_with_brake_kg": 4.502,
+      "achieved_peak_torque_nm": 250.0,
+      "achieved_cont_torque_thermal_nm": 96.0,
+      "continuous_to_peak_ratio": 0.384,
+      "peak_torque_density_nm_per_kg": 59.7,
+      "cont_torque_density_nm_per_kg": 22.9,
+      "reflected_inertia_kg_m2": 0.5517,
+      "reflected_inertia_max_kg_m2": 0.5652,
+      "forward_efficiency": 0.88,
+      "reverse_efficiency": 0.86,
+      "estimated_backdrive_torque_nm": 9.8,
+      "backlash_arcmin": 2.56,
+      "brake_required_for_unpowered_hold": true,
+      "brake_torque_nm": 5.16,
+      "electrical": {
+        "phase_voltage_amp_v": 24.9415,
+        "kt_nm_per_a_amp": 0.072,
+        "kt_nm_per_a_rms": 0.1018,
+        "peak_current_a_amp": 175.4422,
+        "peak_current_a_rms": 124.0564
+      },
+      "speed": {
+        "max_screw_rpm": 4896.0,
+        "limit_rpm": 5000.0
+      },
+      "durability": {
+        "l10_h": 429177.0,
+        "impact_fos": 7.069,
+        "equivalent_load_n": 1632.6,
+        "mean_screw_rpm": 694.8,
+        "impact_force_worst_lever_n": 9774.5,
+        "basis": "ISO 3408-5 L10 with cubic-mean load over the active ROM at the common duty speed; C0a / F_impact at the worst lever arm"
+      },
+      "linkage": {
+        "a_m": 0.28,
+        "b_m": 0.068,
+        "phi_min_deg": 20.0,
+        "phi_max_deg": 150.0,
+        "min_length_mm": 217.3488,
+        "max_length_mm": 340.591,
+        "required_stroke_mm": 123.2422,
+        "d_eff_min_full_rom_mm": 27.9514,
+        "d_eff_min_active_rom_mm": 36.5382,
+        "d_eff_mid_rom_mm": 67.1843,
+        "d_eff_max_mm": 68.0,
+        "peak_force_active_rom_n": 6981.7805,
+        "cont_force_active_rom_n": 2513.441,
+        "max_linear_speed_m_s": 0.816
+      },
+      "constraints": {
+        "peak_torque": {
+          "value": 250.0,
+          "limit": 250.0,
+          "type": "min",
+          "unit": "N*m",
+          "ok": true,
+          "margin": 1.0
+        },
+        "continuous_torque_thermal": {
+          "value": 96.0261,
+          "limit": 90.0,
+          "type": "min",
+          "unit": "N*m",
+          "ok": true,
+          "margin": 1.067
+        },
+        "impact_static_fos": {
+          "value": 7.0694,
+          "limit": 2.0,
+          "type": "min",
+          "unit": "x",
+          "ok": true,
+          "margin": 3.5347
+        },
+        "l10_life": {
+          "value": 429176.6044,
+          "limit": 10000.0,
+          "type": "min",
+          "unit": "h",
+          "ok": true,
+          "margin": 42.9177
+        },
+        "screw_speed": {
+          "value": 4895.9977,
+          "limit": 5000.0,
+          "type": "max",
+          "unit": "rpm",
+          "ok": true,
+          "margin": 1.0212
+        },
+        "motor_speed": {
+          "value": 4895.9977,
+          "limit": 8000.0,
+          "type": "max",
+          "unit": "rpm",
+          "ok": true,
+          "margin": 1.634
+        }
+      },
+      "scaled_bom": {
+        "precision_machined": [
+          {
+            "part_id": "prs_screw_shaft",
+            "name": "Planetary roller screw multi-start shaft",
+            "material": "52100 / SUJ2 / S55C Induction-Hardened Bearing Steel",
+            "baseline_mass_kg": 0.398,
+            "mass_scale_factor": 0.9494,
+            "normalized_mass_kg": 0.3779
+          },
+          {
+            "part_id": "prs_nut_and_rollers",
+            "name": "Planetary roller screw nut + 5 rollers + timing rings",
+            "material": "SCM415 / 20MnCr5 Carburized Alloy Steel",
+            "baseline_mass_kg": 0.545,
+            "mass_scale_factor": 0.7241,
+            "normalized_mass_kg": 0.3947
+          },
+          {
+            "part_id": "lin_cylinder_housing",
+            "name": "Coaxial motor housing + thrust-bearing cartridge + guide cylinder",
+            "material": "7075-T6 Aluminum",
+            "baseline_mass_kg": 0.38,
+            "mass_scale_factor": 1.6977,
+            "normalized_mass_kg": 0.6451
+          },
+          {
+            "part_id": "lin_pushrod_tube",
+            "name": "Actuator pushrod / translating sleeve (coupled to ball-screw nut)",
+            "material": "7075-T6 Aluminum or 4130 Chromoly Tube",
+            "baseline_mass_kg": 0.14,
+            "mass_scale_factor": 1.4869,
+            "normalized_mass_kg": 0.2082
+          },
+          {
+            "part_id": "lin_linkage_clevises_and_pins",
+            "name": "Proximal/distal clevis yokes, knee crank lug, anti-rotation key, and hardened shear pins",
+            "material": "7075-T6 Aluminum (yokes) + 4140 Hardened Steel (pins)",
+            "baseline_mass_kg": 0.21,
+            "mass_scale_factor": 1.5289,
+            "normalized_mass_kg": 0.3211
+          }
+        ],
+        "extruded_sheet_laminations": [
+          {
+            "part_id": "lin_stator_laminations",
+            "name": "TBM2G-08526 stator electrical-steel lamination stack",
+            "material": "M19 / NO20 Silicon Electrical Steel (0.20-0.35 mm)",
+            "baseline_mass_kg": 0.325,
+            "mass_scale_factor": 1.6013,
+            "normalized_mass_kg": 0.5204
+          },
+          {
+            "part_id": "lin_copper_winding",
+            "name": "TBM2G-08526 stator copper magnet-wire windings (Class H)",
+            "material": "Enameled Copper Wire",
+            "baseline_mass_kg": 0.174,
+            "mass_scale_factor": 1.6013,
+            "normalized_mass_kg": 0.2786
+          },
+          {
+            "part_id": "lin_rotor_back_iron",
+            "name": "TBM2G-08526 rotor magnetic back-iron ring",
+            "material": "1018 / Electrical Steel Ring",
+            "baseline_mass_kg": 0.145,
+            "mass_scale_factor": 1.6013,
+            "normalized_mass_kg": 0.2322
+          },
+          {
+            "part_id": "lin_ndfeb_magnets",
+            "name": "TBM2G-08526 sintered NdFeB rotor magnets (20 poles)",
+            "material": "NdFeB Sintered Magnet (High-Temp SH grade)",
+            "baseline_mass_kg": 0.079,
+            "mass_scale_factor": 1.6013,
+            "normalized_mass_kg": 0.1265
+          }
+        ],
+        "molded_additive": [
+          {
+            "part_id": "lin_wipers_endcap_guides",
+            "name": "Nut wipers, PTFE/Delrin anti-rotation guide pads, rear PCB cover & grommets",
+            "material": "PA66-GF30 / PTFE-filled Acetal",
+            "baseline_mass_kg": 0.045,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.045
+          }
+        ],
+        "cots": [
+          {
+            "part_id": "prs_retainer_cages",
+            "name": "Planetary roller screw retainer cages & retaining clips",
+            "material": "52100 Bearing Steel",
+            "baseline_mass_kg": 0.035,
+            "mass_scale_factor": 0.85,
+            "normalized_mass_kg": 0.0298
+          },
+          {
+            "part_id": "lin_thrust_bearings_pair",
+            "name": "Back-to-back 60 deg angular-contact thrust bearing pair (NSK 15TAC47B class, \u00d815 mm bore)",
+            "material": "52100 Bearing Steel",
+            "baseline_mass_kg": 0.292,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.292
+          },
+          {
+            "part_id": "lin_linkage_rod_end_bearings",
+            "name": "2x spherical plain bearings / clevis pivot bearings (GE12/GE15 class) + knee joint pivot bearings",
+            "material": "52100 Steel / PTFE liner",
+            "baseline_mass_kg": 0.11,
+            "mass_scale_factor": 1.5289,
+            "normalized_mass_kg": 0.1682
+          },
+          {
+            "part_id": "lin_dual_encoders",
+            "name": "Motor-side magnetic encoder + joint/linear position sensor (rotary joint encoder or linear Hall/magnetic strip)",
+            "material": "Magnetic target + Silicon Hall/AMR IC",
+            "baseline_mass_kg": 0.04,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.04
+          },
+          {
+            "part_id": "lin_foc_pcb_bom",
+            "name": "Integrated 48 V FOC Driver PCB (12x BSC026N08NS5 MOSFETs, gate driver, STM32G4 MCU, caps, thermistors, CAN/EtherCAT, connectors)",
+            "material": "FR4 6L 2oz Cu PCB + Silicon ICs",
+            "baseline_mass_kg": 0.035,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.035
+          },
+          {
+            "part_id": "lin_fasteners_locknut_seals",
+            "name": "M15x1 precision locknut (S05 p. 1), socket screws, shaft/rod seals, grease",
+            "material": "Alloy Steel / NBR / Grease",
+            "baseline_mass_kg": 0.055,
+            "mass_scale_factor": 1.0,
+            "normalized_mass_kg": 0.055
+          }
+        ],
+        "cost_design": {
+          "inverter_current_a_rms": 124.056,
+          "brake_torque_nm": 5.1603,
+          "extra_cots": [
+            {
+              "part_id": "lin_knee_pivot_bearing",
+              "name": "Knee pivot joint bearing (equal joint-load boundary: rotary designs' output bearing is the joint bearing)",
+              "mass_kg": 0.42,
+              "items": [
+                {
+                  "cots_key": "bearing_crossed_roller_output",
+                  "qty_mult": 1.0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "feasible": true,
+      "violations": []
+    },
+    "qdd_planetary": {
+      "topology": "qdd_planetary",
+      "label": "QDD: Outrunner BLDC + Single-Stage Planetary (9:1)",
+      "design_variables": {
+        "ratio": 9.0,
+        "gear_capacity_rule": false
+      },
+      "gear_ratio_or_eq_ratio": 9.0,
+      "geometric_scale_s": 1.6024,
+      "gear_stage_scale_s_g": 1.6024,
+      "motor_sizing_constraint": "peak_torque",
+      "baseline_km_derived_nm_sqrtw": 0.494,
+      "normalized_od_mm": 157.0,
+      "normalized_length_mm": 86.8,
+      "normalized_mass_no_brake_kg": 3.835,
+      "brake_mass_kg": 0.587,
+      "normalized_mass_with_brake_kg": 4.423,
+      "achieved_peak_torque_nm": 197.5,
+      "achieved_cont_torque_thermal_nm": 99.0,
+      "continuous_to_peak_ratio": 0.501,
+      "peak_torque_density_nm_per_kg": 51.5,
+      "cont_torque_density_nm_per_kg": 25.8,
+      "reflected_inertia_kg_m2": 0.154,
+      "forward_efficiency": 0.94,
+      "reverse_efficiency": 0.91,
+      "estimated_backdrive_torque_nm": 2.1,
+      "backlash_arcmin": 19.8,
+      "brake_required_for_unpowered_hold": true,
+      "brake_torque_nm": 13.65,
+      "electrical": {
+        "phase_voltage_amp_v": 24.9415,
+        "kt_nm_per_a_amp": 0.3333,
+        "kt_nm_per_a_rms": 0.4713,
+        "peak_current_a_amp": 88.6724,
+        "peak_current_a_rms": 62.7009
+      },
+      "speed": {
+        "max_motor_rpm": 1031.0
+      },
+      "durability": {
+        "l10_h": null,
+        "impact_fos": 0.903,
+        "gear_peak_capacity_nm": 197.5,
+        "basis": "No catalog L10 basis for a custom planetary stage; gear stage sized so repeated-peak capacity (48 N*m x s_g^3, AK10-9) >= peak torque and momentary capacity >= impact torque"
+      },
+      "constraints": {
+        "peak_torque": {
+          "value": 250.0,
+          "limit": 250.0,
+          "type": "min",
+          "unit": "N*m",
+          "ok": true,
+          "margin": 1.0
+        },
+        "continuous_torque_thermal": {
+          "value": 99.0157,
+          "limit": 90.0,
+          "type": "min",
+          "unit": "N*m",
+          "ok": true,
+          "margin": 1.1002
+        },
+        "gear_peak_capacity": {
+          "value": 197.4943,
+          "limit": 250.0,
+          "type": "min",
+          "unit": "N*m",
+          "ok": false,
+          "margin": 0.79
+        },
+        "gear_impact_capacity": {
+          "value": 0.9028,
+          "limit": 1.0,
+          "type": "min",
+          "unit": "x",
+          "ok": false,
+          "margin": 0.9028
+        },
+        "qdd_ratio_definition": {
+          "value": 9.0,
+          "limit": 10.0,
+          "type": "max",
+          "unit": ":1",
+          "ok": true,
+          "margin": 1.1111
+        }
+      },
+      "scaled_bom": {
+        "precision_machined": [
+          {
+            "part_id": "qdd_housing_shell",
+            "name": "Main stator/gearbox housing & front flange",
+            "material": "7075-T6 Aluminum",
+            "baseline_mass_kg": 0.165,
+            "mass_scale_factor": 4.1145,
+            "normalized_mass_kg": 0.6789
+          },
+          {
+            "part_id": "qdd_rear_cover",
+            "name": "Rear driver enclosure / heatsink cover",
+            "material": "6061-T6 Aluminum",
+            "baseline_mass_kg": 0.045,
+            "mass_scale_factor": 4.1145,
+            "normalized_mass_kg": 0.1852
+          },
+          {
+            "part_id": "qdd_sun_gear",
+            "name": "Sun gear (integrated with rotor shaft)",
+            "material": "4340 / 20MnCr5 Alloy Steel (case hardened)",
+            "baseline_mass_kg": 0.025,
+            "mass_scale_factor": 4.1145,
+            "normalized_mass_kg": 0.1029
+          },
+          {
+            "part_id": "qdd_planet_gears",
+            "name": "Planet gears (3x)",
+            "material": "4340 / 20MnCr5 Alloy Steel (case hardened)",
+            "baseline_mass_kg": 0.075,
+            "mass_scale_factor": 4.1145,
+            "normalized_mass_kg": 0.3086
+          },
+          {
+            "part_id": "qdd_ring_gear",
+            "name": "Internal ring gear",
+            "material": "4140 / 20MnCr5 Alloy Steel (hardened)",
+            "baseline_mass_kg": 0.095,
+            "mass_scale_factor": 4.1145,
+            "normalized_mass_kg": 0.3909
+          },
+          {
+            "part_id": "qdd_planet_carrier",
+            "name": "Planet carrier & output flange",
+            "material": "7075-T6 Aluminum / 4140 Steel hybrid",
+            "baseline_mass_kg": 0.07,
+            "mass_scale_factor": 4.1145,
+            "normalized_mass_kg": 0.288
+          },
+          {
+            "part_id": "qdd_rotor_bell",
+            "name": "Outrunner rotor bell / magnetic back-iron",
+            "material": "1018 Low-Carbon Steel",
+            "baseline_mass_kg": 0.09,
+            "mass_scale_factor": 4.1145,
+            "normalized_mass_kg": 0.3703
+          }
+        ],
+        "extruded_sheet_laminations": [
+          {
+            "part_id": "qdd_stator_laminations",
+            "name": "Outrunner stator electrical-steel lamination stack",
+            "material": "M19 / NO20 Silicon Electrical Steel (0.20-0.35 mm)",
+            "baseline_mass_kg": 0.135,
+            "mass_scale_factor": 4.1145,
+            "normalized_mass_kg": 0.5555
+          },
+          {
+            "part_id": "qdd_copper_winding",
+            "name": "Stator copper magnet-wire windings (Class H)",
+            "material": "Enameled Copper Wire (AWG ~18-20)",
+            "baseline_mass_kg": 0.085,
+            "mass_scale_factor": 4.1145,
+            "normalized_mass_kg": 0.3497
+          },
+          {
+            "part_id": "qdd_ndfeb_magnets",
+            "name": "Sintered NdFeB permanent magnet arc segments (N48SH/N52H)",
+            "material": "NdFeB Sintered Magnet (High-Temp SH/H grade)",
+            "baseline_mass_kg": 0.05,
+            "mass_scale_factor": 4.1145,
+            "normalized_mass_kg": 0.2057
+          }
+        ],
+        "molded_additive": [
+          {
+            "part_id": "qdd_insulation_potting",
+            "name": "Stator slot liners, end-turn insulators, PCB potting & wire grommets",
+            "material": "Nomex/PA66 + Thermal Epoxy Potting",
+            "baseline_mass_kg": 0.015,
+            "mass_scale_factor": 2.5677,
+            "normalized_mass_kg": 0.0385
+          }
+        ],
+        "cots": [
+          {
+            "part_id": "qdd_output_bearing",
+            "name": "Thin-section output support bearing (crossed-roller or 6812/6813 class)",
+            "material": "52100 Bearing Steel",
+            "baseline_mass_kg": 0.045,
+            "mass_scale_factor": 4.1145,
+            "normalized_mass_kg": 0.1852
+          },
+          {
+            "part_id": "qdd_planet_and_rotor_bearings",
+            "name": "3x planet needle bearings + pins + 2x rotor support ball bearings",
+            "material": "52100 Bearing Steel",
+            "baseline_mass_kg": 0.03,
+            "mass_scale_factor": 4.1145,
+            "normalized_mass_kg": 0.1234
+          },
+          {
+            "part_id": "qdd_foc_pcb_bom",
+            "name": "Integrated 48 V FOC Driver PCB (12x Infineon BSC026N08NS5 MOSFETs, 3-ph gate driver, STM32 MCU, 2x 120uF 63V caps, 2x MF51B103F3950 thermistors, 14-bit magnetic encoder, CAN transceiver, XT30/JST connectors)",
+            "material": "FR4 4-6L 2oz Cu PCB + Silicon ICs + Silicone/Teflon leads",
+            "baseline_mass_kg": 0.025,
+            "mass_scale_factor": 1.5,
+            "normalized_mass_kg": 0.0375
+          },
+          {
+            "part_id": "qdd_fasteners_seals",
+            "name": "Socket head cap screws, retaining rings, shaft O-rings/seals, grease",
+            "material": "12.9 Alloy Steel / NBR",
+            "baseline_mass_kg": 0.01,
+            "mass_scale_factor": 1.5,
+            "normalized_mass_kg": 0.015
+          }
+        ],
+        "cost_design": {
+          "inverter_current_a_rms": 62.701,
+          "brake_torque_nm": 13.65,
+          "extra_cots": []
+        }
+      },
+      "feasible": false,
+      "violations": [
+        "gear_peak_capacity",
+        "gear_impact_capacity"
+      ]
+    }
+  }
+}

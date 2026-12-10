@@ -1,0 +1,109 @@
+# Regional Sensitivity Configuration: China Coastal Precision Manufacturing Hub (Phase 6 Scenario)
+# Swapped into Phase 4 engine to test whether topology rankings and crossover volumes survive regional rate shifts.
+
+region:
+  name: "China (Tier-1 Coastal Hub)"
+  code: "CN"
+  currency: "USD"
+
+labor:
+  burden_multiplier:
+    value: 1.38
+    units: "multiplier"
+    tag: "ASSUMED"
+    low: 1.30
+    high: 1.48
+    rationale: "Statutory China social insurance + housing fund employer contributions (~35-42% on top of base wage)."
+  machinist_base_usd_hr:
+    value: 6.50
+    units: "USD/hr"
+    tag: "ASSUMED"
+    low: 4.50
+    high: 9.00
+    rationale: "Coastal Tier-1 precision CNC machinist wage (~45-50 CNY/hr, consistent with China NBS 2024-2025 manufacturing wages ~108k-114k CNY/yr)."
+  cnc_operator_base_usd_hr:
+    value: 5.50
+    units: "USD/hr"
+    tag: "ASSUMED"
+    low: 3.80
+    high: 7.50
+    rationale: "Standard CNC operator wage in Yangtze River Delta / Shenzhen manufacturing hubs (~38-45 CNY/hr)."
+  assembler_base_usd_hr:
+    value: 4.80
+    units: "USD/hr"
+    tag: "ASSUMED"
+    low: 3.50
+    high: 6.50
+    rationale: "Electromechanical precision assembly technician (~35 CNY/hr)."
+  test_technician_base_usd_hr:
+    value: 7.50
+    units: "USD/hr"
+    tag: "ASSUMED"
+    low: 5.50
+    high: 10.50
+    rationale: "Metrology and EOL dynamometer test engineer/technician in coastal hub."
+
+facility_and_capital:
+  hours_per_shift_year:
+    value: 2000.0
+    units: "hr/yr"
+    tag: "ASSUMED"
+    low: 1820.0
+    high: 2200.0
+    rationale: "Standard Chinese manufacturing shift calendar (~250 working days x 8 hr)."
+  max_equipment_utilization:
+    value: 0.85
+    units: "fraction"
+    tag: "ASSUMED"
+    low: 0.75
+    high: 0.90
+    rationale: "Same target equipment uptime as US baseline."
+  shared_jobshop_utilization:
+    value: 0.75
+    units: "fraction"
+    tag: "ASSUMED"
+    low: 0.60
+    high: 0.85
+    rationale: "High job-shop machine density and multi-shift sharing in coastal machining clusters."
+  imputed_interest_rate:
+    value: 0.055
+    units: "fraction/yr"
+    tag: "ASSUMED"
+    low: 0.040
+    high: 0.080
+    rationale: "Chinese industrial manufacturing financing rate."
+  electricity_usd_kwh:
+    value: 0.095
+    units: "USD/kWh"
+    tag: "ASSUMED"
+    low: 0.075
+    high: 0.120
+    rationale: "Coastal industrial commercial electricity rate (~0.65-0.75 CNY/kWh)."
+  floor_space_usd_m2_yr:
+    value: 140.0
+    units: "USD/m^2/yr"
+    tag: "ASSUMED"
+    low: 90.0
+    high: 210.0
+    rationale: "Tier-1/Tier-2 industrial park facility lease + utilities."
+  equipment_capex_regional_factor:
+    value: 0.80
+    units: "multiplier"
+    tag: "ASSUMED"
+    low: 0.65
+    high: 0.95
+    rationale: "Blend of imported European/Japanese precision thread/gear grinders (1.0x) and domestic Chinese CNC/press/winding equipment (~0.55-0.70x)."
+  tooling_cost_regional_factor:
+    value: 0.55
+    units: "multiplier"
+    tag: "ASSUMED"
+    low: 0.40
+    high: 0.75
+    rationale: "Well-documented 40-55% lower die/mold/fixture fabrication cost in China coastal tool shops."
+  cots_regional_factor:
+    value: 0.80
+    units: "multiplier"
+    tag: "ASSUMED"
+    low: 0.65
+    high: 0.95
+    rationale: "Localized bearings/encoders/PCB/passives supply chain savings (cross-checked against Berkeley Humanoid Lite Table III L32: China BOM = 0.75x US BOM)."

@@ -1,0 +1,21 @@
+region,topology,label,annual_volume,cumulative_volume,total_excl_brake_usd,brake_addon_usd,total_incl_brake_usd,vol_reduction_vs_v100_excl_brake_pct,vol_penalty_ratio_vs_v1m_excl_brake,vol_penalty_ratio_vs_v1m_incl_brake,peak_torque_per_usd_excl_brake,peak_torque_per_usd_incl_brake,cont_torque_per_usd_excl_brake
+US,rotary_harmonic,"Rotary: Frameless BLDC + Strain-Wave (50:1, oil)",100,500,1537.12,48.24,1585.36,0.0,8.161,7.981,0.1626,0.1577,0.0586
+US,rotary_harmonic,"Rotary: Frameless BLDC + Strain-Wave (50:1, oil)",1000,5000,780.11,28.21,808.31,49.25,4.142,4.069,0.3205,0.3093,0.1154
+US,rotary_harmonic,"Rotary: Frameless BLDC + Strain-Wave (50:1, oil)",10000,50000,337.94,16.44,354.38,78.01,1.794,1.784,0.7398,0.7055,0.2663
+US,rotary_harmonic,"Rotary: Frameless BLDC + Strain-Wave (50:1, oil)",100000,500000,221.47,10.28,231.75,85.59,1.176,1.167,1.1288,1.0787,0.4064
+US,rotary_harmonic,"Rotary: Frameless BLDC + Strain-Wave (50:1, oil)",1000000,5000000,188.35,10.28,198.63,87.75,1.0,1.0,1.3273,1.2586,0.4778
+US,linear_ballscrew,"Linear: Frameless BLDC + Ball Screw (d21, 10 mm lead) + Linkage",100,500,1372.14,76.76,1448.9,0.0,6.99,6.812,0.1822,0.1725,0.0703
+US,linear_ballscrew,"Linear: Frameless BLDC + Ball Screw (d21, 10 mm lead) + Linkage",1000,5000,737.84,44.96,782.8,46.23,3.759,3.68,0.3388,0.3194,0.1308
+US,linear_ballscrew,"Linear: Frameless BLDC + Ball Screw (d21, 10 mm lead) + Linkage",10000,50000,339.7,26.2,365.9,75.24,1.73,1.72,0.7359,0.6832,0.2841
+US,linear_ballscrew,"Linear: Frameless BLDC + Ball Screw (d21, 10 mm lead) + Linkage",100000,500000,226.19,16.39,242.59,83.52,1.152,1.141,1.1052,1.0306,0.4266
+US,linear_ballscrew,"Linear: Frameless BLDC + Ball Screw (d21, 10 mm lead) + Linkage",1000000,5000000,196.31,16.39,212.7,85.69,1.0,1.0,1.2735,1.1754,0.4916
+US,linear_roller_screw,"Linear (sensitivity): Frameless BLDC + Planetary Roller Screw (d15, 10 mm lead) + Linkage",100,500,1870.43,77.15,1947.58,0.0,7.39,7.224,0.1337,0.1284,0.0513
+US,linear_roller_screw,"Linear (sensitivity): Frameless BLDC + Planetary Roller Screw (d15, 10 mm lead) + Linkage",1000,5000,952.29,45.19,997.48,49.09,3.762,3.7,0.2625,0.2506,0.1008
+US,linear_roller_screw,"Linear (sensitivity): Frameless BLDC + Planetary Roller Screw (d15, 10 mm lead) + Linkage",10000,50000,446.25,26.34,472.59,76.14,1.763,1.753,0.5602,0.529,0.2151
+US,linear_roller_screw,"Linear (sensitivity): Frameless BLDC + Planetary Roller Screw (d15, 10 mm lead) + Linkage",100000,500000,283.33,16.48,299.8,84.85,1.119,1.112,0.8824,0.8339,0.3388
+US,linear_roller_screw,"Linear (sensitivity): Frameless BLDC + Planetary Roller Screw (d15, 10 mm lead) + Linkage",1000000,5000000,253.12,16.48,269.59,86.47,1.0,1.0,0.9877,0.9273,0.3793
+US,qdd_planetary,QDD: Outrunner BLDC + Single-Stage Planetary (10:1),100,500,1534.83,112.55,1647.38,0.0,8.718,8.231,0.1629,0.1518,0.0639
+US,qdd_planetary,QDD: Outrunner BLDC + Single-Stage Planetary (10:1),1000,5000,757.87,66.02,823.89,50.62,4.305,4.117,0.3299,0.3034,0.1293
+US,qdd_planetary,QDD: Outrunner BLDC + Single-Stage Planetary (10:1),10000,50000,324.01,38.48,362.48,78.89,1.84,1.811,0.7716,0.6897,0.3025
+US,qdd_planetary,QDD: Outrunner BLDC + Single-Stage Planetary (10:1),100000,500000,204.82,24.07,228.89,86.66,1.163,1.144,1.2206,1.0922,0.4785
+US,qdd_planetary,QDD: Outrunner BLDC + Single-Stage Planetary (10:1),1000000,5000000,176.06,24.07,200.13,88.53,1.0,1.0,1.42,1.2492,0.5566

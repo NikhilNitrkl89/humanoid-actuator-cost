@@ -1,0 +1,26 @@
+\begin{table*}[htbp]
+\centering
+\caption{Representative process switch-over volumes $V^*$ (annual) and $N^*_{\text{cum}}=5V^*$ at which the high-volume route becomes cheaper than the low-volume route; both routes are costed at every $V$ and the cheaper is used.}
+\label{tab:switchovers}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lp{4.6cm}p{4.8cm}rr}
+\toprule
+Part / stage & Low-volume route & High-volume route & $V^*$ (/yr) & $N_{\text{cum}}^*$ \\
+\midrule
+lin\_ball\_screw\_shaft & CNC Turn + Induction HT + Multi-Pass Thread Grind & Precision Thread Roll + Induction HT + Fast Finish Grind & 108 & 539 \\
+prs\_nut\_and\_rollers & Billet Turn + Internal Multi-Start Thread Grind + 5x Roller Grind + Gear Hob + Selective Match & Forged Nut + Dedicated Auto Internal/Roller CBN Thread Grinding + Auto Match & 129 & 645 \\
+rh\_flexspline & Billet Deep-Bore CNC + Precision Hob + Vacuum HT + Grind & Precision Warm-Forge Cup + Auto CNC + Dedicated Hob + HT + Grind & 158 & 792 \\
+qdd\_planet\_gears & Billet Turn + Hob/Shape + Carburize + Finish Grind & Cold Forge + Auto Bore Turn + High-Speed Hob/Skive + HT + Shave & 141 & 705 \\
+rh\_endcap\_and\_insulators & Industrial SLS 3D Printing & Multi-Cavity Injection Molding & 213 & 1,065 \\
+rh\_main\_housing & Billet 5-Axis CNC & HPDC / Forging + Finish CNC & 518 & 2,590 \\
+rh\_copper\_winding & Semi-Auto Needle Winding + Manual Termination \& Varnish & Automated Multi-Spindle Needle Winding + Laser Terminate + Trickle Impregnate & 700 & 3,498 \\
+rh\_stator\_laminations & Fiber Laser Cut + Manual Adhesive Stack & Carbide Progressive Stamping + Automated Interlock Stack & 2,976 & 14,883 \\
+rotary\_harmonic\_assembly\_eol & Clean-Bench Manual Assembly + Single-Station Dyno EOL & Semi-Automated Assembly Line + Multi-Station Automated EOL & 5,463 & 27,313 \\
+qdd\_planetary\_assembly\_eol & Bench QDD Assembly + Single-Station Dyno EOL & Semi-Automated QDD Line + Auto Dyno EOL & 7,852 & 39,259 \\
+qdd\_ndfeb\_magnets & Wire-Cut / Custom-Ground NdFeB Arcs + Manual Rotor Bonding & Near-Net Pressed NdFeB Arcs + Automated Magnet Insertion \& Pulse Magnetize & 24,814 & 124,067 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

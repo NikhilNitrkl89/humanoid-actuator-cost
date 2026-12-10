@@ -1,0 +1,23 @@
+{
+  "n_checks": 48,
+  "mean_abs_error_pct": 6.74,
+  "median_abs_error_pct": 6.54,
+  "max_abs_error_pct": 18.94,
+  "share_within_10pct": 72.9,
+  "by_family_mean_abs_pct": {
+    "Harmonic Drive SHG-2A": 7.83,
+    "Kollmorgen TBM2G (fixed L)": 4.99,
+    "Kollmorgen Thermal Model": 0.29,
+    "THK SBN Ball Screw": 8.17,
+    "Rollvis RV Roller Screw": 9.36,
+    "CubeMars AK QDD (9:1)": 8.78
+  },
+  "by_family_max_abs_pct": {
+    "Harmonic Drive SHG-2A": 18.94,
+    "Kollmorgen TBM2G (fixed L)": 11.69,
+    "Kollmorgen Thermal Model": 0.31,
+    "THK SBN Ball Screw": 18.64,
+    "Rollvis RV Roller Screw": 16.98,
+    "CubeMars AK QDD (9:1)": 15.75
+  }
+}

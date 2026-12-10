@@ -1,0 +1,193 @@
+region,topology,annual_volume,driver_id,driver_label,nominal_usd,cost_at_low_param_usd,cost_at_high_param_usd,min_usd,max_usd,swing_usd,swing_pct_of_nominal,rank
+US,rotary_harmonic,100,precision_cycle_times,Precision Machining & Grinding Cycle Times,1585.36,1383.59,1883.37,1383.59,1883.37,499.78,31.52,1
+US,rotary_harmonic,100,equipment_capex,Machine Tool & Equipment CapEx,1585.36,1414.1,1887.81,1414.1,1887.81,473.71,29.88,2
+US,rotary_harmonic,100,machine_utilization,Equipment Uptime & Job-Shop Utilization,1585.36,1787.56,1492.69,1492.69,1787.56,294.87,18.6,3
+US,rotary_harmonic,100,program_horizon_years,Program Amortization Horizon (3-7 Years),1585.36,1728.01,1509.38,1509.38,1728.01,218.63,13.79,4
+US,rotary_harmonic,100,cots_wright_b,COTS Wright's Law Learning Rate (b = 0.80-0.90),1585.36,1505.63,1685.7,1505.63,1685.7,180.07,11.36,5
+US,rotary_harmonic,100,motor_laminations_winding,Stator Lamination Stamping & Winding Process,1585.36,1546.25,1647.29,1546.25,1647.29,101.04,6.37,6
+US,rotary_harmonic,100,precision_tooling_capex,"Precision Dies, Molds & Tooling CapEx",1585.36,1549.45,1639.54,1549.45,1639.54,90.09,5.68,7
+US,rotary_harmonic,100,assembly_and_eol,Assembly & EOL Dynamometer Test Cycle/Tooling,1585.36,1553.01,1636.2,1553.01,1636.2,83.19,5.25,8
+US,rotary_harmonic,100,precision_yields,Precision Machining / Grinding Yields,1585.36,1635.98,1554.6,1554.6,1635.98,81.38,5.13,9
+US,rotary_harmonic,100,output_and_thrust_bearings,Output / Thrust Bearings Pricing & OEM Floor,1585.36,1569.27,1605.89,1569.27,1605.89,36.62,2.31,10
+US,rotary_harmonic,100,holding_brake_pricing,Holding Brake Price Ladder & OEM Floor,1585.36,1570.89,1604.66,1570.89,1604.66,33.77,2.13,11
+US,rotary_harmonic,100,direct_labor_rates,Direct Labor Wages & Technician Rates,1585.36,1571.11,1599.61,1571.11,1599.61,28.5,1.8,12
+US,rotary_harmonic,100,metals_cu_and_steel,"Structural Al, Alloy Steel & Copper Prices",1585.36,1577.74,1595.56,1577.74,1595.56,17.82,1.12,13
+US,rotary_harmonic,100,ndfeb_magnet_price,Sintered NdFeB Magnet Price ($85-$230/kg),1585.36,1578.45,1595.16,1578.45,1595.16,16.72,1.05,14
+US,rotary_harmonic,100,foc_electronics_cots,48 V FOC Electronics PCBA & OEM Floor,1585.36,1579.18,1594.01,1579.18,1594.01,14.83,0.94,15
+US,rotary_harmonic,100,output_encoder_19bit,19-Bit Off-Axis Output Encoder OEM Floor,1585.36,1585.36,1585.36,1585.36,1585.36,0.0,0.0,16
+US,rotary_harmonic,10000,cots_wright_b,COTS Wright's Law Learning Rate (b = 0.80-0.90),354.38,292.71,476.8,292.71,476.8,184.09,51.95,1
+US,rotary_harmonic,10000,precision_cycle_times,Precision Machining & Grinding Cycle Times,354.38,321.92,409.95,321.92,409.95,88.03,24.84,2
+US,rotary_harmonic,10000,equipment_capex,Machine Tool & Equipment CapEx,354.38,326.63,403.71,326.63,403.71,77.08,21.75,3
+US,rotary_harmonic,10000,program_horizon_years,Program Amortization Horizon (3-7 Years),354.38,389.52,337.19,337.19,389.52,52.33,14.77,4
+US,rotary_harmonic,10000,machine_utilization,Equipment Uptime & Job-Shop Utilization,354.38,377.55,343.76,343.76,377.55,33.78,9.53,5
+US,rotary_harmonic,10000,motor_laminations_winding,Stator Lamination Stamping & Winding Process,354.38,348.24,364.22,348.24,364.22,15.98,4.51,6
+US,rotary_harmonic,10000,output_and_thrust_bearings,Output / Thrust Bearings Pricing & OEM Floor,354.38,348.84,362.72,348.84,362.72,13.88,3.92,7
+US,rotary_harmonic,10000,ndfeb_magnet_price,Sintered NdFeB Magnet Price ($85-$230/kg),354.38,348.82,362.26,348.82,362.26,13.45,3.79,8
+US,rotary_harmonic,10000,holding_brake_pricing,Holding Brake Price Ladder & OEM Floor,354.38,349.45,360.96,349.45,360.96,11.51,3.25,9
+US,rotary_harmonic,10000,foc_electronics_cots,48 V FOC Electronics PCBA & OEM Floor,354.38,352.28,361.2,352.28,361.2,8.92,2.52,10
+US,rotary_harmonic,10000,precision_tooling_capex,"Precision Dies, Molds & Tooling CapEx",354.38,351.14,359.27,351.14,359.27,8.12,2.29,11
+US,rotary_harmonic,10000,precision_yields,Precision Machining / Grinding Yields,354.38,359.66,351.81,351.81,359.66,7.85,2.21,12
+US,rotary_harmonic,10000,direct_labor_rates,Direct Labor Wages & Technician Rates,354.38,351.54,357.4,351.54,357.4,5.86,1.65,13
+US,rotary_harmonic,10000,assembly_and_eol,Assembly & EOL Dynamometer Test Cycle/Tooling,354.38,352.42,357.41,352.42,357.41,4.99,1.41,14
+US,rotary_harmonic,10000,metals_cu_and_steel,"Structural Al, Alloy Steel & Copper Prices",354.38,352.22,357.17,352.22,357.17,4.95,1.4,15
+US,rotary_harmonic,10000,output_encoder_19bit,19-Bit Off-Axis Output Encoder OEM Floor,354.38,354.38,354.38,354.38,354.38,0.0,0.0,16
+US,rotary_harmonic,1000000,precision_cycle_times,Precision Machining & Grinding Cycle Times,198.63,177.54,234.59,177.54,234.59,57.05,28.72,1
+US,rotary_harmonic,1000000,cots_wright_b,COTS Wright's Law Learning Rate (b = 0.80-0.90),198.63,197.78,253.39,197.78,253.39,55.61,27.99,2
+US,rotary_harmonic,1000000,output_and_thrust_bearings,Output / Thrust Bearings Pricing & OEM Floor,198.63,183.96,226.26,183.96,226.26,42.3,21.3,3
+US,rotary_harmonic,1000000,equipment_capex,Machine Tool & Equipment CapEx,198.63,185.52,221.91,185.52,221.91,36.39,18.32,4
+US,rotary_harmonic,1000000,foc_electronics_cots,48 V FOC Electronics PCBA & OEM Floor,198.63,191.86,210.5,191.86,210.5,18.63,9.38,5
+US,rotary_harmonic,1000000,holding_brake_pricing,Holding Brake Price Ladder & OEM Floor,198.63,193.53,210.23,193.53,210.23,16.7,8.41,6
+US,rotary_harmonic,1000000,output_encoder_19bit,19-Bit Off-Axis Output Encoder OEM Floor,198.63,198.63,213.48,198.63,213.48,14.85,7.48,7
+US,rotary_harmonic,1000000,ndfeb_magnet_price,Sintered NdFeB Magnet Price ($85-$230/kg),198.63,194.1,205.05,194.1,205.05,10.94,5.51,8
+US,rotary_harmonic,1000000,machine_utilization,Equipment Uptime & Job-Shop Utilization,198.63,204.33,195.23,195.23,204.33,9.09,4.58,9
+US,rotary_harmonic,1000000,assembly_and_eol,Assembly & EOL Dynamometer Test Cycle/Tooling,198.63,195.24,203.64,195.24,203.64,8.4,4.23,10
+US,rotary_harmonic,1000000,motor_laminations_winding,Stator Lamination Stamping & Winding Process,198.63,196.35,201.76,196.35,201.76,5.4,2.72,11
+US,rotary_harmonic,1000000,precision_yields,Precision Machining / Grinding Yields,198.63,201.91,196.58,196.58,201.91,5.33,2.68,12
+US,rotary_harmonic,1000000,direct_labor_rates,Direct Labor Wages & Technician Rates,198.63,196.39,201.06,196.39,201.06,4.67,2.35,13
+US,rotary_harmonic,1000000,precision_tooling_capex,"Precision Dies, Molds & Tooling CapEx",198.63,196.84,201.41,196.84,201.41,4.57,2.3,14
+US,rotary_harmonic,1000000,metals_cu_and_steel,"Structural Al, Alloy Steel & Copper Prices",198.63,196.68,201.15,196.68,201.15,4.47,2.25,15
+US,rotary_harmonic,1000000,program_horizon_years,Program Amortization Horizon (3-7 Years),198.63,201.66,197.76,197.76,201.66,3.9,1.96,16
+US,linear_ballscrew,100,precision_cycle_times,Precision Machining & Grinding Cycle Times,1448.9,1299.89,1629.69,1299.89,1629.69,329.8,22.76,1
+US,linear_ballscrew,100,equipment_capex,Machine Tool & Equipment CapEx,1448.9,1317.2,1643.81,1317.2,1643.81,326.61,22.54,2
+US,linear_ballscrew,100,cots_wright_b,COTS Wright's Law Learning Rate (b = 0.80-0.90),1448.9,1340.62,1594.81,1340.62,1594.81,254.19,17.54,3
+US,linear_ballscrew,100,program_horizon_years,Program Amortization Horizon (3-7 Years),1448.9,1581.94,1359.35,1359.35,1581.94,222.59,15.36,4
+US,linear_ballscrew,100,machine_utilization,Equipment Uptime & Job-Shop Utilization,1448.9,1587.39,1378.49,1378.49,1587.39,208.89,14.42,5
+US,linear_ballscrew,100,motor_laminations_winding,Stator Lamination Stamping & Winding Process,1448.9,1406.21,1516.17,1406.21,1516.17,109.96,7.59,6
+US,linear_ballscrew,100,assembly_and_eol,Assembly & EOL Dynamometer Test Cycle/Tooling,1448.9,1413.31,1506.05,1413.31,1506.05,92.75,6.4,7
+US,linear_ballscrew,100,precision_tooling_capex,"Precision Dies, Molds & Tooling CapEx",1448.9,1399.45,1477.0,1399.45,1477.0,77.55,5.35,8
+US,linear_ballscrew,100,holding_brake_pricing,Holding Brake Price Ladder & OEM Floor,1448.9,1425.87,1479.61,1425.87,1479.61,53.73,3.71,9
+US,linear_ballscrew,100,precision_yields,Precision Machining / Grinding Yields,1448.9,1472.17,1435.08,1435.08,1472.17,37.08,2.56,10
+US,linear_ballscrew,100,ndfeb_magnet_price,Sintered NdFeB Magnet Price ($85-$230/kg),1448.9,1438.9,1463.07,1438.9,1463.07,24.17,1.67,11
+US,linear_ballscrew,100,direct_labor_rates,Direct Labor Wages & Technician Rates,1448.9,1437.37,1460.43,1437.37,1460.43,23.06,1.59,12
+US,linear_ballscrew,100,metals_cu_and_steel,"Structural Al, Alloy Steel & Copper Prices",1448.9,1440.44,1460.82,1440.44,1460.82,20.38,1.41,13
+US,linear_ballscrew,100,foc_electronics_cots,48 V FOC Electronics PCBA & OEM Floor,1448.9,1440.93,1460.06,1440.93,1460.06,19.13,1.32,14
+US,linear_ballscrew,100,output_and_thrust_bearings,Output / Thrust Bearings Pricing & OEM Floor,1448.9,1442.54,1457.39,1442.54,1457.39,14.85,1.03,15
+US,linear_ballscrew,100,output_encoder_19bit,19-Bit Off-Axis Output Encoder OEM Floor,1448.9,1448.9,1448.9,1448.9,1448.9,0.0,0.0,16
+US,linear_ballscrew,10000,cots_wright_b,COTS Wright's Law Learning Rate (b = 0.80-0.90),365.9,298.92,523.1,298.92,523.1,224.17,61.27,1
+US,linear_ballscrew,10000,precision_cycle_times,Precision Machining & Grinding Cycle Times,365.9,341.9,407.77,341.9,407.77,65.87,18.0,2
+US,linear_ballscrew,10000,program_horizon_years,Program Amortization Horizon (3-7 Years),365.9,403.5,345.34,345.34,403.5,58.15,15.89,3
+US,linear_ballscrew,10000,equipment_capex,Machine Tool & Equipment CapEx,365.9,345.03,402.82,345.03,402.82,57.79,15.79,4
+US,linear_ballscrew,10000,machine_utilization,Equipment Uptime & Job-Shop Utilization,365.9,383.23,357.96,357.96,383.23,25.26,6.9,5
+US,linear_ballscrew,10000,ndfeb_magnet_price,Sintered NdFeB Magnet Price ($85-$230/kg),365.9,357.86,377.3,357.86,377.3,19.44,5.31,6
+US,linear_ballscrew,10000,holding_brake_pricing,Holding Brake Price Ladder & OEM Floor,365.9,358.04,376.39,358.04,376.39,18.34,5.01,7
+US,linear_ballscrew,10000,motor_laminations_winding,Stator Lamination Stamping & Winding Process,365.9,359.26,376.58,359.26,376.58,17.32,4.73,8
+US,linear_ballscrew,10000,output_and_thrust_bearings,Output / Thrust Bearings Pricing & OEM Floor,365.9,363.73,379.04,363.73,379.04,15.31,4.18,9
+US,linear_ballscrew,10000,foc_electronics_cots,48 V FOC Electronics PCBA & OEM Floor,365.9,363.19,374.4,363.19,374.4,11.21,3.06,10
+US,linear_ballscrew,10000,metals_cu_and_steel,"Structural Al, Alloy Steel & Copper Prices",365.9,363.16,369.54,363.16,369.54,6.38,1.74,11
+US,linear_ballscrew,10000,precision_tooling_capex,"Precision Dies, Molds & Tooling CapEx",365.9,363.49,369.38,363.49,369.38,5.89,1.61,12
+US,linear_ballscrew,10000,assembly_and_eol,Assembly & EOL Dynamometer Test Cycle/Tooling,365.9,363.69,369.1,363.69,369.1,5.41,1.48,13
+US,linear_ballscrew,10000,direct_labor_rates,Direct Labor Wages & Technician Rates,365.9,363.52,368.49,363.52,368.49,4.96,1.36,14
+US,linear_ballscrew,10000,precision_yields,Precision Machining / Grinding Yields,365.9,368.89,364.39,364.39,368.89,4.5,1.23,15
+US,linear_ballscrew,10000,output_encoder_19bit,19-Bit Off-Axis Output Encoder OEM Floor,365.9,365.9,365.9,365.9,365.9,0.0,0.0,16
+US,linear_ballscrew,1000000,cots_wright_b,COTS Wright's Law Learning Rate (b = 0.80-0.90),212.7,211.85,276.48,211.85,276.48,64.63,30.38,1
+US,linear_ballscrew,1000000,output_and_thrust_bearings,Output / Thrust Bearings Pricing & OEM Floor,212.7,195.71,245.78,195.71,245.78,50.07,23.54,2
+US,linear_ballscrew,1000000,precision_cycle_times,Precision Machining & Grinding Cycle Times,212.7,196.82,239.93,196.82,239.93,43.11,20.27,3
+US,linear_ballscrew,1000000,holding_brake_pricing,Holding Brake Price Ladder & OEM Floor,212.7,204.57,231.19,204.57,231.19,26.62,12.52,4
+US,linear_ballscrew,1000000,equipment_capex,Machine Tool & Equipment CapEx,212.7,203.08,229.65,203.08,229.65,26.57,12.49,5
+US,linear_ballscrew,1000000,foc_electronics_cots,48 V FOC Electronics PCBA & OEM Floor,212.7,203.39,228.87,203.39,228.87,25.48,11.98,6
+US,linear_ballscrew,1000000,ndfeb_magnet_price,Sintered NdFeB Magnet Price ($85-$230/kg),212.7,206.15,221.98,206.15,221.98,15.82,7.44,7
+US,linear_ballscrew,1000000,output_encoder_19bit,19-Bit Off-Axis Output Encoder OEM Floor,212.7,212.7,227.55,212.7,227.55,14.85,6.98,8
+US,linear_ballscrew,1000000,assembly_and_eol,Assembly & EOL Dynamometer Test Cycle/Tooling,212.7,208.72,218.27,208.72,218.27,9.55,4.49,9
+US,linear_ballscrew,1000000,machine_utilization,Equipment Uptime & Job-Shop Utilization,212.7,217.62,210.42,210.42,217.62,7.21,3.39,10
+US,linear_ballscrew,1000000,motor_laminations_winding,Stator Lamination Stamping & Winding Process,212.7,210.49,216.27,210.49,216.27,5.79,2.72,11
+US,linear_ballscrew,1000000,metals_cu_and_steel,"Structural Al, Alloy Steel & Copper Prices",212.7,210.22,215.98,210.22,215.98,5.76,2.71,12
+US,linear_ballscrew,1000000,direct_labor_rates,Direct Labor Wages & Technician Rates,212.7,210.87,214.74,210.87,214.74,3.87,1.82,13
+US,linear_ballscrew,1000000,program_horizon_years,Program Amortization Horizon (3-7 Years),212.7,215.7,211.84,211.84,215.7,3.86,1.82,14
+US,linear_ballscrew,1000000,precision_yields,Precision Machining / Grinding Yields,212.7,214.55,211.76,211.76,214.55,2.79,1.31,15
+US,linear_ballscrew,1000000,precision_tooling_capex,"Precision Dies, Molds & Tooling CapEx",212.7,211.63,214.25,211.63,214.25,2.62,1.23,16
+US,linear_roller_screw,100,equipment_capex,Machine Tool & Equipment CapEx,1947.58,1687.15,2347.13,1687.15,2347.13,659.98,33.89,1
+US,linear_roller_screw,100,precision_cycle_times,Precision Machining & Grinding Cycle Times,1947.58,1676.15,2265.68,1676.15,2265.68,589.54,30.27,2
+US,linear_roller_screw,100,machine_utilization,Equipment Uptime & Job-Shop Utilization,1947.58,2198.51,1830.6,1830.6,2198.51,367.91,18.89,3
+US,linear_roller_screw,100,program_horizon_years,Program Amortization Horizon (3-7 Years),1947.58,2116.34,1840.96,1840.96,2116.34,275.38,14.14,4
+US,linear_roller_screw,100,cots_wright_b,COTS Wright's Law Learning Rate (b = 0.80-0.90),1947.58,1838.48,2094.59,1838.48,2094.59,256.1,13.15,5
+US,linear_roller_screw,100,precision_yields,Precision Machining / Grinding Yields,1947.58,2030.46,1894.24,1894.24,2030.46,136.22,6.99,6
+US,linear_roller_screw,100,precision_tooling_capex,"Precision Dies, Molds & Tooling CapEx",1947.58,1875.01,1997.28,1875.01,1997.28,122.26,6.28,7
+US,linear_roller_screw,100,assembly_and_eol,Assembly & EOL Dynamometer Test Cycle/Tooling,1947.58,1901.12,2013.75,1901.12,2013.75,112.63,5.78,8
+US,linear_roller_screw,100,motor_laminations_winding,Stator Lamination Stamping & Winding Process,1947.58,1904.38,2015.63,1904.38,2015.63,111.26,5.71,9
+US,linear_roller_screw,100,holding_brake_pricing,Holding Brake Price Ladder & OEM Floor,1947.58,1924.43,1978.44,1924.43,1978.44,54.01,2.77,10
+US,linear_roller_screw,100,direct_labor_rates,Direct Labor Wages & Technician Rates,1947.58,1930.29,1964.86,1930.29,1964.86,34.57,1.77,11
+US,linear_roller_screw,100,ndfeb_magnet_price,Sintered NdFeB Magnet Price ($85-$230/kg),1947.58,1937.31,1962.12,1937.31,1962.12,24.8,1.27,12
+US,linear_roller_screw,100,foc_electronics_cots,48 V FOC Electronics PCBA & OEM Floor,1947.58,1939.46,1958.95,1939.46,1958.95,19.49,1.0,13
+US,linear_roller_screw,100,metals_cu_and_steel,"Structural Al, Alloy Steel & Copper Prices",1947.58,1940.13,1958.28,1940.13,1958.28,18.15,0.93,14
+US,linear_roller_screw,100,output_and_thrust_bearings,Output / Thrust Bearings Pricing & OEM Floor,1947.58,1941.16,1956.13,1941.16,1956.13,14.97,0.77,15
+US,linear_roller_screw,100,output_encoder_19bit,19-Bit Off-Axis Output Encoder OEM Floor,1947.58,1947.58,1947.58,1947.58,1947.58,0.0,0.0,16
+US,linear_roller_screw,10000,cots_wright_b,COTS Wright's Law Learning Rate (b = 0.80-0.90),472.59,404.49,631.52,404.49,631.52,227.03,48.04,1
+US,linear_roller_screw,10000,equipment_capex,Machine Tool & Equipment CapEx,472.59,424.43,558.72,424.43,558.72,134.3,28.42,2
+US,linear_roller_screw,10000,precision_cycle_times,Precision Machining & Grinding Cycle Times,472.59,404.9,530.31,404.9,530.31,125.41,26.54,3
+US,linear_roller_screw,10000,program_horizon_years,Program Amortization Horizon (3-7 Years),472.59,508.17,449.21,449.21,508.17,58.97,12.48,4
+US,linear_roller_screw,10000,machine_utilization,Equipment Uptime & Job-Shop Utilization,472.59,495.41,462.13,462.13,495.41,33.28,7.04,5
+US,linear_roller_screw,10000,assembly_and_eol,Assembly & EOL Dynamometer Test Cycle/Tooling,472.59,469.84,497.03,469.84,497.03,27.19,5.75,6
+US,linear_roller_screw,10000,ndfeb_magnet_price,Sintered NdFeB Magnet Price ($85-$230/kg),472.59,464.37,484.24,464.37,484.24,19.87,4.21,7
+US,linear_roller_screw,10000,holding_brake_pricing,Holding Brake Price Ladder & OEM Floor,472.59,464.69,483.13,464.69,483.13,18.44,3.9,8
+US,linear_roller_screw,10000,motor_laminations_winding,Stator Lamination Stamping & Winding Process,472.59,465.9,483.35,465.9,483.35,17.45,3.69,9
+US,linear_roller_screw,10000,output_and_thrust_bearings,Output / Thrust Bearings Pricing & OEM Floor,472.59,470.42,485.78,470.42,485.78,15.36,3.25,10
+US,linear_roller_screw,10000,precision_tooling_capex,"Precision Dies, Molds & Tooling CapEx",472.59,467.55,480.12,467.55,480.12,12.57,2.66,11
+US,linear_roller_screw,10000,foc_electronics_cots,48 V FOC Electronics PCBA & OEM Floor,472.59,469.84,481.21,469.84,481.21,11.36,2.4,12
+US,linear_roller_screw,10000,precision_yields,Precision Machining / Grinding Yields,472.59,478.77,469.15,469.15,478.77,9.62,2.04,13
+US,linear_roller_screw,10000,direct_labor_rates,Direct Labor Wages & Technician Rates,472.59,468.65,476.8,468.65,476.8,8.15,1.72,14
+US,linear_roller_screw,10000,metals_cu_and_steel,"Structural Al, Alloy Steel & Copper Prices",472.59,470.29,475.69,470.29,475.69,5.4,1.14,15
+US,linear_roller_screw,10000,output_encoder_19bit,19-Bit Off-Axis Output Encoder OEM Floor,472.59,472.59,472.59,472.59,472.59,0.0,0.0,16
+US,linear_roller_screw,1000000,precision_cycle_times,Precision Machining & Grinding Cycle Times,269.59,236.81,320.29,236.81,320.29,83.48,30.97,1
+US,linear_roller_screw,1000000,cots_wright_b,COTS Wright's Law Learning Rate (b = 0.80-0.90),269.59,268.74,333.76,268.74,333.76,65.02,24.12,2
+US,linear_roller_screw,1000000,equipment_capex,Machine Tool & Equipment CapEx,269.59,248.02,308.09,248.02,308.09,60.07,22.28,3
+US,linear_roller_screw,1000000,output_and_thrust_bearings,Output / Thrust Bearings Pricing & OEM Floor,269.59,252.54,302.79,252.54,302.79,50.25,18.64,4
+US,linear_roller_screw,1000000,holding_brake_pricing,Holding Brake Price Ladder & OEM Floor,269.59,261.42,288.18,261.42,288.18,26.76,9.93,5
+US,linear_roller_screw,1000000,foc_electronics_cots,48 V FOC Electronics PCBA & OEM Floor,269.59,260.11,286.05,260.11,286.05,25.94,9.62,6
+US,linear_roller_screw,1000000,ndfeb_magnet_price,Sintered NdFeB Magnet Price ($85-$230/kg),269.59,262.9,279.07,262.9,279.07,16.17,6.0,7
+US,linear_roller_screw,1000000,output_encoder_19bit,19-Bit Off-Axis Output Encoder OEM Floor,269.59,269.59,284.49,269.59,284.49,14.9,5.53,8
+US,linear_roller_screw,1000000,machine_utilization,Equipment Uptime & Job-Shop Utilization,269.59,278.25,264.88,264.88,278.25,13.37,4.96,9
+US,linear_roller_screw,1000000,assembly_and_eol,Assembly & EOL Dynamometer Test Cycle/Tooling,269.59,264.43,276.98,264.43,276.98,12.55,4.66,10
+US,linear_roller_screw,1000000,precision_yields,Precision Machining / Grinding Yields,269.59,275.52,266.01,266.01,275.52,9.51,3.53,11
+US,linear_roller_screw,1000000,direct_labor_rates,Direct Labor Wages & Technician Rates,269.59,266.27,273.19,266.27,273.19,6.92,2.57,12
+US,linear_roller_screw,1000000,precision_tooling_capex,"Precision Dies, Molds & Tooling CapEx",269.59,267.11,273.31,267.11,273.31,6.2,2.3,13
+US,linear_roller_screw,1000000,motor_laminations_winding,Stator Lamination Stamping & Winding Process,269.59,267.37,273.18,267.37,273.18,5.81,2.15,14
+US,linear_roller_screw,1000000,metals_cu_and_steel,"Structural Al, Alloy Steel & Copper Prices",269.59,267.51,272.39,267.51,272.39,4.88,1.81,15
+US,linear_roller_screw,1000000,program_horizon_years,Program Amortization Horizon (3-7 Years),269.59,272.66,268.72,268.72,272.66,3.94,1.46,16
+US,qdd_planetary,100,precision_cycle_times,Precision Machining & Grinding Cycle Times,1647.38,1419.68,1955.12,1419.68,1955.12,535.45,32.5,1
+US,qdd_planetary,100,equipment_capex,Machine Tool & Equipment CapEx,1647.38,1460.47,1980.49,1460.47,1980.49,520.02,31.57,2
+US,qdd_planetary,100,machine_utilization,Equipment Uptime & Job-Shop Utilization,1647.38,1857.73,1550.97,1550.97,1857.73,306.75,18.62,3
+US,qdd_planetary,100,cots_wright_b,COTS Wright's Law Learning Rate (b = 0.80-0.90),1647.38,1552.63,1771.42,1552.63,1771.42,218.79,13.28,4
+US,qdd_planetary,100,program_horizon_years,Program Amortization Horizon (3-7 Years),1647.38,1769.65,1584.05,1584.05,1769.65,185.6,11.27,5
+US,qdd_planetary,100,motor_laminations_winding,Stator Lamination Stamping & Winding Process,1647.38,1603.45,1716.44,1603.45,1716.44,112.99,6.86,6
+US,qdd_planetary,100,holding_brake_pricing,Holding Brake Price Ladder & OEM Floor,1647.38,1613.62,1692.4,1613.62,1692.4,78.79,4.78,7
+US,qdd_planetary,100,assembly_and_eol,Assembly & EOL Dynamometer Test Cycle/Tooling,1647.38,1624.56,1685.69,1624.56,1685.69,61.13,3.71,8
+US,qdd_planetary,100,precision_yields,Precision Machining / Grinding Yields,1647.38,1678.34,1628.45,1628.45,1678.34,49.89,3.03,9
+US,qdd_planetary,100,precision_tooling_capex,"Precision Dies, Molds & Tooling CapEx",1647.38,1631.47,1678.4,1631.47,1678.4,46.93,2.85,10
+US,qdd_planetary,100,ndfeb_magnet_price,Sintered NdFeB Magnet Price ($85-$230/kg),1647.38,1632.3,1668.75,1632.3,1668.75,36.46,2.21,11
+US,qdd_planetary,100,direct_labor_rates,Direct Labor Wages & Technician Rates,1647.38,1633.1,1661.67,1633.1,1661.67,28.57,1.73,12
+US,qdd_planetary,100,metals_cu_and_steel,"Structural Al, Alloy Steel & Copper Prices",1647.38,1637.27,1661.57,1637.27,1661.57,24.31,1.48,13
+US,qdd_planetary,100,foc_electronics_cots,48 V FOC Electronics PCBA & OEM Floor,1647.38,1641.68,1655.37,1641.68,1655.37,13.69,0.83,14
+US,qdd_planetary,100,output_and_thrust_bearings,Output / Thrust Bearings Pricing & OEM Floor,1647.38,1643.15,1652.32,1643.15,1652.32,9.16,0.56,15
+US,qdd_planetary,100,output_encoder_19bit,19-Bit Off-Axis Output Encoder OEM Floor,1647.38,1647.38,1647.38,1647.38,1647.38,0.0,0.0,16
+US,qdd_planetary,10000,cots_wright_b,COTS Wright's Law Learning Rate (b = 0.80-0.90),362.48,297.85,502.59,297.85,502.59,204.74,56.48,1
+US,qdd_planetary,10000,precision_cycle_times,Precision Machining & Grinding Cycle Times,362.48,340.48,401.97,340.48,401.97,61.49,16.96,2
+US,qdd_planetary,10000,equipment_capex,Machine Tool & Equipment CapEx,362.48,340.62,398.97,340.62,398.97,58.35,16.1,3
+US,qdd_planetary,10000,program_horizon_years,Program Amortization Horizon (3-7 Years),362.48,396.66,343.11,343.11,396.66,53.55,14.77,4
+US,qdd_planetary,10000,ndfeb_magnet_price,Sintered NdFeB Magnet Price ($85-$230/kg),362.48,350.33,379.7,350.33,379.7,29.38,8.1,5
+US,qdd_planetary,10000,holding_brake_pricing,Holding Brake Price Ladder & OEM Floor,362.48,350.94,377.87,350.94,377.87,26.93,7.43,6
+US,qdd_planetary,10000,machine_utilization,Equipment Uptime & Job-Shop Utilization,362.48,380.42,354.26,354.26,380.42,26.15,7.22,7
+US,qdd_planetary,10000,motor_laminations_winding,Stator Lamination Stamping & Winding Process,362.48,355.43,373.77,355.43,373.77,18.34,5.06,8
+US,qdd_planetary,10000,foc_electronics_cots,48 V FOC Electronics PCBA & OEM Floor,362.48,360.54,368.87,360.54,368.87,8.33,2.3,9
+US,qdd_planetary,10000,precision_tooling_capex,"Precision Dies, Molds & Tooling CapEx",362.48,359.43,366.92,359.43,366.92,7.49,2.07,10
+US,qdd_planetary,10000,output_and_thrust_bearings,Output / Thrust Bearings Pricing & OEM Floor,362.48,361.04,368.41,361.04,368.41,7.37,2.03,11
+US,qdd_planetary,10000,metals_cu_and_steel,"Structural Al, Alloy Steel & Copper Prices",362.48,359.38,366.58,359.38,366.58,7.2,1.99,12
+US,qdd_planetary,10000,direct_labor_rates,Direct Labor Wages & Technician Rates,362.48,360.08,365.01,360.08,365.01,4.92,1.36,13
+US,qdd_planetary,10000,assembly_and_eol,Assembly & EOL Dynamometer Test Cycle/Tooling,362.48,360.04,364.89,360.04,364.89,4.86,1.34,14
+US,qdd_planetary,10000,precision_yields,Precision Machining / Grinding Yields,362.48,365.07,361.33,361.33,365.07,3.74,1.03,15
+US,qdd_planetary,10000,output_encoder_19bit,19-Bit Off-Axis Output Encoder OEM Floor,362.48,362.48,362.48,362.48,362.48,0.0,0.0,16
+US,qdd_planetary,1000000,cots_wright_b,COTS Wright's Law Learning Rate (b = 0.80-0.90),200.13,199.29,260.33,199.29,260.33,61.05,30.5,1
+US,qdd_planetary,1000000,precision_cycle_times,Precision Machining & Grinding Cycle Times,200.13,185.15,226.08,185.15,226.08,40.92,20.45,2
+US,qdd_planetary,1000000,holding_brake_pricing,Holding Brake Price Ladder & OEM Floor,200.13,188.19,227.28,188.19,227.28,39.09,19.53,3
+US,qdd_planetary,1000000,output_and_thrust_bearings,Output / Thrust Bearings Pricing & OEM Floor,200.13,187.61,223.15,187.61,223.15,35.54,17.76,4
+US,qdd_planetary,1000000,ndfeb_magnet_price,Sintered NdFeB Magnet Price ($85-$230/kg),200.13,190.24,214.15,190.24,214.15,23.91,11.95,5
+US,qdd_planetary,1000000,equipment_capex,Machine Tool & Equipment CapEx,200.13,192.23,214.09,192.23,214.09,21.86,10.92,6
+US,qdd_planetary,1000000,foc_electronics_cots,48 V FOC Electronics PCBA & OEM Floor,200.13,193.95,210.98,193.95,210.98,17.03,8.51,7
+US,qdd_planetary,1000000,output_encoder_19bit,19-Bit Off-Axis Output Encoder OEM Floor,200.13,200.13,214.95,200.13,214.95,14.82,7.41,8
+US,qdd_planetary,1000000,metals_cu_and_steel,"Structural Al, Alloy Steel & Copper Prices",200.13,197.33,203.83,197.33,203.83,6.51,3.25,9
+US,qdd_planetary,1000000,assembly_and_eol,Assembly & EOL Dynamometer Test Cycle/Tooling,200.13,197.65,204.15,197.65,204.15,6.5,3.25,10
+US,qdd_planetary,1000000,machine_utilization,Equipment Uptime & Job-Shop Utilization,200.13,204.34,198.18,198.18,204.34,6.16,3.08,11
+US,qdd_planetary,1000000,motor_laminations_winding,Stator Lamination Stamping & Winding Process,200.13,197.85,203.92,197.85,203.92,6.07,3.03,12
+US,qdd_planetary,1000000,program_horizon_years,Program Amortization Horizon (3-7 Years),200.13,203.14,199.26,199.26,203.14,3.88,1.94,13
+US,qdd_planetary,1000000,precision_tooling_capex,"Precision Dies, Molds & Tooling CapEx",200.13,198.74,202.17,198.74,202.17,3.43,1.72,14
+US,qdd_planetary,1000000,direct_labor_rates,Direct Labor Wages & Technician Rates,200.13,198.59,201.82,198.59,201.82,3.23,1.62,15
+US,qdd_planetary,1000000,precision_yields,Precision Machining / Grinding Yields,200.13,201.52,199.78,199.78,201.52,1.74,0.87,16

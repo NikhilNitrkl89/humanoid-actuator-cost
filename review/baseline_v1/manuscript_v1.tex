@@ -1,0 +1,343 @@
+\documentclass[preprint,11pt]{elsarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{siunitx}
+\usepackage{caption}
+
+\journal{Mechatronics}
+
+% Programmatically generated macros — ZERO hand-typed numbers (Ground Rule 6)
+\input{generated_macros.tex}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Bottom-Up Should-Cost and Manufacturing Volume Scaling of Humanoid Robot Actuators: Rotary Strain-Wave, Linear Screw, and Quasi-Direct Drive Topologies}
+
+\author[aff1]{Nikhil Kumar\corref{cor1}}
+\cortext[cor1]{Corresponding author.}
+\ead{nikhil.shahi58@gmail.com}
+\author[aff2]{Nilesh Kumar}
+
+\affiliation[aff1]{organization={Independent Researcher}, city={Sunnyvale}, state={CA}, country={USA}}
+\affiliation[aff2]{organization={Independent Researcher}, city={San Jose}, state={CA}, country={USA}}
+
+\begin{abstract}
+Actuators represent the dominant bill-of-materials (BOM) expense of bipedal humanoid robots, yet no peer-reviewed, reproducible study quantifies how manufacturing should-cost scales across production volume for competing actuator topologies at equal mechanical and thermal requirements. Here we present an open-source, bottom-up process-based cost model (PBCM) comparing three adult humanoid knee-pitch actuator architectures---rotary frameless brushless DC (BLDC) with a 50:1 strain-wave (harmonic) reducer, coaxial linear BLDC with a 10\,mm-lead ball screw plus slider-crank linkage (with a planetary roller screw, PRS, as an explicit sensitivity case), and a 9:1 planetary quasi-direct drive (QDD)---normalized to identical adult knee specifications (250\,N$\cdot$m repeated peak torque, 90\,N$\cdot$m continuous thermal torque at $\Delta T_w \le 100^\circ$C, 12\,rad/s peak speed, and 130$^\circ$ range of motion) from $V = 100$ to $10^6$ actuators/yr. Custom components are modeled via machine-hour-rate PBCM with endogenous process switch-over (zero learning-curve double counting), while commercial off-the-shelf (COTS) components use published distributor price breaks with Wright's law applied strictly beyond published tiers. Across a 5-year amortization horizon in the United States, pure manufacturing should-cost drops \VPBS$\times$--\VPQDD$\times$ from $V=100$ to $10^6$/yr, converging to \$\CostBSOneM\ (linear ball screw), \$\CostQDDOneM\ (QDD), \$\CostRHOneM\ (rotary harmonic), and \$\CostPRSOneM\ (linear PRS) excluding the safety holding brake. An explicit markup model grounded in audited FY2024--FY2025 filings of four precision-motion OEMs ($M_{\text{direct}} = \MDirect\times$, $M_{\text{retail}} = \MRetail\times$) shows that pure manufacturing volume penalties explain \OEMGapVolPct\% of the low-volume OEM price gap (supporting the volume-penalty hypothesis at the factory gate), whereas combined OEM and distributor markups account for \RetGapMkpPct\% at single-unit retail. Frozen-model out-of-sample validation across seven commercial actuators and transmissions achieves \ValEnvHits\ uncertainty-envelope coverage (\ValMAPETwoFifty\% MAPE, \ValBiasTwoFifty\% bias at $V=250$/yr), and direct third-party Xometry US CNC quoting matches our billet housing estimate within \XometryUSErr\%. Across \NumMCDraws\ Monte Carlo draws over \NumMCPerturbed\ uncertain parameters, linear ball screws remain lowest-cost (\ProbBSCheapestNoBrk\%--\ProbBSCheapestBrk\% probability) and PRS highest-cost (\ProbRHltPRS\%), whereas QDD and rotary harmonic form a statistically tied mid-cost tier whose ordering flips under safety-brake inclusion, NdFeB magnet shocks, or China coastal production. ISO 3408 $L_{10}$ endurance analysis reveals why industrial humanoids accept the \$\PRSPremiumOverBS/unit PRS premium for extreme fatigue life (\LtenPRS\,h vs.\ \LtenBSdTwentyOne\,h) and landing-impact margin (\FoSPRS$\times$ vs.\ \FoSBSdTwentyOne$\times$).
+\end{abstract}
+
+\begin{highlights}
+\item Reproducible equal-requirement PBCM of rotary harmonic, linear screw, and QDD knees.
+\item Manufacturing should-cost drops 7.7--8.6$\times$ from 100 to 10$^6$ actuators/yr in US.
+\item Volume penalty drives 59\% of OEM price gap, while markups drive 57\% at retail.
+\item Ball screw is cheapest (97--100\% MC), PRS costliest (100\%), QDD/harmonic tied.
+\item Frozen model hits 7/7 unseen market prices and matches Xometry US CNC within +0.2\%.
+\end{highlights}
+
+\begin{keyword}
+Humanoid robot actuators \sep Process-based cost modeling \sep Quasi-direct drive \sep Strain-wave gear \sep Planetary roller screw \sep Design for manufacturing
+\end{keyword}
+
+\end{frontmatter}
+
+% ==========================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Full-size bipedal humanoid robots require 25--32 high-torque, compact electromechanical joint modules whose combined bill of materials (BOM) dominates overall robot hardware cost. Recent peer-reviewed syntheses and open-source hardware demonstrations confirm this concentration: Qiao et al.~\cite{qiao2026prsm} report investment-bank estimates attributing roughly 53\%--55\% of adult humanoid BOM value to actuation subsystems (screws, motors, and reducers), while Chi et al.~\cite{chi2025berkeley} document that 22 joint actuators account for 81.4\% (US) to 83.2\% (China) of total BOM cost even in a 3D-printed sub-scale humanoid. Despite rapid commercialization, the engineering literature lacks a transparent, bottom-up manufacturing cost study comparing the three dominant adult humanoid actuation topologies across production volume.
+
+Three distinct actuator architectures compete for high-load lower-limb joints such as the humanoid knee~\cite{ficht2021humanoid,qiao2026prsm}:
+\begin{enumerate}
+    \item \textbf{Rotary High-Ratio Strain-Wave (Harmonic):} a frameless brushless DC (BLDC) motor coupled to a zero-backlash strain-wave reducer (typically 50:1--160:1) with a crossed-roller output bearing;
+    \item \textbf{Linear Screw-Driven with Linkage:} a coaxial frameless BLDC motor driving a precision ball screw (or, as a high-load sensitivity case, a planetary roller screw, PRS) connected to the knee via a slider-crank linkage; and
+    \item \textbf{Quasi-Direct Drive (QDD):} a high-gap-radius outrunner BLDC motor paired with a single-stage low-ratio (6:1--10:1) planetary gearset prioritizing low reflected inertia and backdrivability~\cite{gealy2019qdd,kau2019doggo,chignoli2021mit}.
+\end{enumerate}
+
+A widely repeated industry claim---and the central hypothesis tested (not assumed) in this study---is that \emph{current commercial humanoid actuator prices primarily reflect a low-volume manufacturing penalty rather than inherent high-volume manufacturing cost}. Testing this hypothesis rigorously requires resolving four methodological pitfalls common in informal BOM tear-downs: (i) comparing topologies at unequal continuous thermal torque, speed, or linkage kinematics; (ii) conflating factory manufacturing should-cost with commercial selling prices that embed indirect factory overhead, SG\&A, R\&D amortization, operating profit, and distributor margins; (iii) double-counting scale effects by stacking heuristic learning curves on top of process-based tooling amortization; and (iv) relying on unvalidated, opaque proprietary assumptions.
+
+To address these gaps, this paper contributes:
+\begin{itemize}
+    \item \textbf{Equal-requirement multi-physics normalization:} All topologies are scaled from documented commercial baselines to identical adult humanoid knee specifications (250\,N$\cdot$m repeated peak torque, 350\,N$\cdot$m momentary impact, 90\,N$\cdot$m thermal continuous torque via a two-node thermal model, 12\,rad/s peak speed, 130$^\circ$ ROM, exact angle-dependent slider-crank linkage kinematics, and ISO 3408/281 $L_{10}$ fatigue verification).
+    \item \textbf{Endogenous zero-double-counting PBCM:} A fully parameterized machine-hour-rate process-based cost model (PBCM) covering four BOM buckets, explicit assembly/end-of-line (EOL) testing, explicit scrap, and an itemized optional electromagnetic holding brake, solving exact process switch-over volumes $V^*$ endogenously while restricting Wright's law strictly to COTS components beyond verified distributor tiers.
+    \item \textbf{Audited markup boundary and independent validation:} Cost-to-price multipliers are derived from FY2024--FY2025 audited public financial filings of four precision-motion manufacturers~\cite{filings_2025}, and the frozen PBCM is validated out-of-sample against seven commercial actuators/screws plus direct third-party Xometry CNC/SLS and JLCPCB shop-floor quotes.
+    \item \textbf{Probabilistic ranking survival and scenario analysis:} \NumMCDraws\ Latin Hypercube Monte Carlo draws over \NumMCPerturbed\ uncertain parameters quantify whether topology rankings and crossovers survive uncertainty across learning rates, rare-earth magnet shocks, US vs.\ China coastal manufacturing, and equal-$L_{10}$ screw durability.
+\end{itemize}
+
+% ==========================================================================
+\section{Related Work}
+\label{sec:related}
+
+Humanoid and legged-robot actuator design has been extensively reviewed from mechanical, dynamic, and energetic perspectives. Ficht and Behnke~\cite{ficht2021humanoid} survey bipedal structures, serial vs.\ closed-chain crank-lever knee linkages, and rigid, series-elastic, and proprioceptive drives. Kashiri et al.~\cite{kashiri2018energy} formalize Joule heating and drivetrain loss trade-offs governing locomotion energy efficiency. Semasinghe et al.~\cite{semasinghe2025mithra} present an adult-scale (1.75\,m, 75\,kg) running humanoid leg design using 7075-T6 aluminum structures and mid-thigh linkage kinematics.
+
+Proprioceptive QDD actuation has been demonstrated across manipulators~\cite{gealy2019qdd}, open-source quadrupeds~\cite{kau2019doggo,grimminger2020open}, wearable exoskeletons~\cite{yu2020qdd}, small-scale acrobatic humanoids~\cite{chignoli2021mit}, and cycloidal QDD variants~\cite{zhu2025cycloidal}. Gealy et al.~\cite{gealy2019qdd} explicitly motivate QDD as a low-cost alternative to harmonic-drive arms and report empirical passive QDD thermal conductance (0.30\,W/$^\circ$C), while Wolf and Iskandar~\cite{wolf2018harmonic} characterize nonlinear viscous and thermal friction in harmonic drives and Gopanunni et al.~\cite{muttathil2025rmact} highlight flexspline machining cost and fatigue limits. In \emph{Mechatronics}, Rico et al.~\cite{rico2026mechatronics} experimentally compare harmonic and planetary actuation units on transparency (abstract only). Most recently, Qiao et al.~\cite{qiao2026prsm} provide a comprehensive 44-page performance review of rotary and linear humanoid joints, identifying internal nut multi-start thread grinding and roller matching as primary manufacturing bottlenecks for planetary roller screws, yet explicitly warning that published equity-research BOM estimates are non-comparable and opaque.
+
+In manufacturing economics, Hemsen, Nowak, and Eckstein~\cite{hemsen2023pmsm} develop a transparent machine-hour-rate PBCM for automotive permanent-magnet synchronous motors (PMSMs), documenting equipment CapEx, cycle-time scaling, electrical-steel and NdFeB material pricing, and process switch-over (hairpin vs.\ round-wire winding near 150,000 units/yr), extending earlier motor cost decompositions by Cuenca~\cite{cuenca1995evmotor}. On empirical cost trajectories, Nagy et al.~\cite{nagy2013wright} and Farmer and Lafond~\cite{farmer2016predictable} mathematically distinguish Wright's cumulative-production learning law from annual-rate economies of scale (Goddard's law) and quantify forecast uncertainty across dozens of technologies.
+
+However, \emph{no prior study bridges these two literatures}: automotive motor PBCMs~\cite{hemsen2023pmsm} omit precision robotic transmissions (strain-wave flexsplines, ground/rolled screws, planetary gearsets), linkages, crossed-roller bearings, dual encoders, and integrated 48\,V drives, whereas robotics actuator comparisons~\cite{qiao2026prsm,semasinghe2025mithra,chi2025berkeley} lack equal-requirement multi-topology PBCM, endogenous process switch-overs, audited markup separation, and probabilistic sensitivity analysis.
+
+% ==========================================================================
+\section{Methods}
+\label{sec:methods}
+
+All data files carry strict provenance tags: \texttt{SOURCED} (extracted from an opened document, datasheet, financial filing, or direct distributor/shop-floor quote), \texttt{DERIVED} (computed via an explicit formula from tagged inputs), or \texttt{ASSUMED} (engineering judgment with explicit low/high bounds propagated through Monte Carlo sensitivity). Every table, figure, and numeric value in this manuscript is programmatically regenerated from repository configuration and specification files.
+
+\subsection{Common Adult Humanoid Knee Requirement and Normalization}
+\label{sec:norm}
+
+To compare topologies without artificial bias toward peak torque alone, all four variants are normalized to an identical adult humanoid sagittal knee-pitch joint ($\approx$1.70--1.75\,m, 70--75\,kg human scale~\cite{semasinghe2025mithra,qiao2026prsm}):
+\begin{itemize}
+    \item \textbf{Torque:} $T_{\text{peak}} = 250$\,N$\cdot$m repeated dynamic peak; $T_{\text{impact}} = 350$\,N$\cdot$m momentary landing impact; $T_{\text{cont}} = 90$\,N$\cdot$m continuous thermal torque (continuous-to-peak ratio 0.36).
+    \item \textbf{Kinematics:} $\omega_{\max} = 12$\,rad/s peak speed ($\omega_{\text{rated}} = 6$\,rad/s); 130$^\circ$ total ROM with full peak and continuous torque maintained across the active load-bearing flexion window $[10^\circ, 120^\circ]$.
+    \item \textbf{Thermal and Electrical Boundary:} Common 48\,V$_{\text{dc}}$ bus and steady-state winding rise $\Delta T_w \le 100^\circ$C above $25^\circ$C ambient ($T_w \le 125^\circ$C; copper resistivity coefficient $\alpha_{\text{Cu}} = 0.00393\,^\circ\text{C}^{-1}$).
+    \item \textbf{System Boundary:} Complete integrated mechatronic joint module comprising motor, transmission, output/support bearings, housing, dual absolute encoders (motor-side 14-bit + output-side 19-bit hollow-shaft for power-cycle zero retention), 48\,V field-oriented control (FOC) inverter PCB, fasteners/seals, and full linkage/clevis/pin hardware for linear drives. Because none of the normalized topologies is passively self-locking under 90\,N$\cdot$m static knee loads, an electromagnetic 48\,V holding brake is modeled as an \emph{explicit, itemized COTS add-on} (3\,N$\cdot$m motor-side for 50:1 harmonic and 42:1 linear; 10\,N$\cdot$m motor-side for 9:1 QDD), with total cost and mass reported both excluding and including the brake.
+\end{itemize}
+
+\subsubsection{Motor Thermal-Electromagnetic Scaling and Two-Node Coupling}
+Holding stator stack length $L$ fixed while scaling airgap diameter by factor $s_D$, frameless PMSM peak torque and motor constant scale as $T_p \propto s_D^{2.5}$ and $K_m \propto s_D^{2.5}$, electromagnetic mass scales as $m \propto s_D^2$, rotor inertia scales as $J_m \propto s_D^{3.5}$, and winding-to-ambient thermal resistance scales as $R_{\text{th}} \propto s_D^{-1}$. Steady-state continuous motor torque obeys a coupled two-node thermal circuit accounting for copper hot resistance $R_m(T_w) = R_{m,25}(1 + \alpha_{\text{Cu}}\Delta T_w)$ and transmission heat $P_{\text{gear}} = T_{\text{cont}}\omega_{\text{rated}}(1-\eta_f)/\eta_f$ entering the housing node (with housing thermal resistance $R_{\text{th},h\text{-}a} \approx 0.35 R_{\text{th},w\text{-}a}$ and 50\% heat split to housing, yielding $\Delta T_{\text{gear}} = 0.175\,P_{\text{gear}} R_{\text{th},w\text{-}a}$ for integrated rotary gearboxes and $0.10$ coupling for separated linear nuts):
+\begin{equation}
+    T_{c,\text{motor}} = K_{m,\text{hot}} \sqrt{\frac{\Delta T_w - \Delta T_{\text{gear}}}{R_{\text{th},w\text{-}a}}}, \qquad
+    K_{m,\text{hot}} = \frac{K_{m,25}}{\sqrt{1 + \alpha_{\text{Cu}}\Delta T_w}}.
+    \label{eq:thermal}
+\end{equation}
+Each topology's motor diameter scale $s_D$ is solved as $\max(s_{D,\text{peak}}, s_{D,\text{thermal}})$ so both peak and continuous thermal constraints are strictly met. Scaling laws were validated across 48 catalog sibling checks spanning five product families (Harmonic Drive SHG-20/25/32/40, Kollmorgen TBM2G-076/085/094/115, THK SBN1605/2010/2510, Rollvis RV 18/20/25, and CubeMars AK70-9/AK80-9/AK10-9; full table in Supplementary Section~S2), reproducing Kollmorgen thermal ratings within $\pm 0.3\%$.
+
+\subsubsection{Linear Slider-Crank Linkage Kinematics and Reflected Inertia}
+For linear actuators, effective moment arm varies strongly with knee angle $\phi = \phi_0 + \theta$ ($\phi \in [20^\circ, 150^\circ]$, thigh attachment $a = 0.280$\,m, crank radius $b = 0.068$\,m):
+\begin{equation}
+    \ell(\phi) = \sqrt{a^2 + b^2 - 2ab\cos\phi}, \qquad
+    d_{\text{eff}}(\phi) = \left|\frac{d\ell}{d\phi}\right| = \frac{ab\sin\phi}{\ell(\phi)}.
+    \label{eq:linkage}
+\end{equation}
+Over the active $[10^\circ, 120^\circ]$ window, $d_{\text{eff}}$ spans \LinkDeffMinMM--\LinkDeffMaxMM\,mm with total required stroke \LinkStrokeMM\,mm, demanding \LinkPeakForceN\,N peak axial thrust and \LinkContForceN\,N continuous thrust at the worst-case lever arm. Kinetic-energy equivalence yields the instantaneous equivalent transmission ratio and reflected joint inertia:
+\begin{equation}
+    N_{\text{eq}}(\phi) = \frac{2\pi\,d_{\text{eff}}(\phi)}{p_{\text{lead}}}, \qquad
+    I_{\text{ref}}(\phi) = (J_{\text{motor}} + J_{\text{screw}})\,N_{\text{eq}}(\phi)^2 + m_{\text{trans}}\,d_{\text{eff}}(\phi)^2,
+    \label{eq:linear_iref}
+\end{equation}
+where $p_{\text{lead}} = 10$\,mm keeps peak screw speed at 4,896\,rpm ($< 5{,}000$\,rpm THK SBN2010 limit~\cite{thk_bnk_sbn}). For the rotary strain-wave topology, 100:1 reduction violates speed limits at 12\,rad/s (11,460\,rpm), so the normalized harmonic joint uses a 50:1 ratio (5,730\,rpm input, within TBM2G 8,000\,rpm and SHG-32 oil-bath 7,000\,rpm limits; standard grease limit 4,800\,rpm = 10.1\,rad/s is noted in Section~\ref{sec:limitations}).
+
+\subsubsection{ISO 3408 / ISO 281 \texorpdfstring{$L_{10}$}{L10} Endurance and Shock Check}
+To avoid biasing the linear comparison toward an under-sized ball screw, we compute ISO 3408-5 dynamic fatigue life $L_{10h} = (C_a / F_m)^3 \times 10^6 / (60 n_m)$ at representative walking mean duty ($F_m = \LinkContForceN$\,N, $n_m = 500$\,rpm) and heavy duty ($900$\,rpm), alongside static safety factors $C_{0a} / F_{\text{impact}}$ under 350\,N$\cdot$m landing shocks (9,579\,N worst-ROM thrust), and compare directly against harmonic wave-generator bearing $L_{10h}$ and momentary torque limits~\cite{hd_shg_catalog,thk_bnk_sbn,rollvis_rv}.
+
+\subsection{Process-Based Cost Model (Zero Double Counting)}
+\label{sec:pbcm}
+
+Following Hemsen et al.~\cite{hemsen2023pmsm}, annual fixed cost for equipment $e$ with regionalized CapEx $I_e$, depreciation life $L_e$, imputed interest rate $r_{\text{int}}$, annual maintenance fraction $m_e$, footprint $A_e$, and floor-space rate $c_{\text{space}}$ is:
+\begin{equation}
+    C_{\text{fix},e} = \frac{I_e}{L_e} + \frac{I_e}{2}r_{\text{int}} + I_e m_e + A_e c_{\text{space}}.
+    \label{eq:cfix}
+\end{equation}
+Annual required machine hours $T_{\text{req}}$ account for subpart multiplicity $k$ (e.g., $k=3$ identical planet gears), yield $y$, mass-scaled cycle time $t_c(m/m_{\text{ref}})^{0.35}$, and lot setup time $t_s$ across $n_{\text{batches}} = \max(1, Vk/(yB))$. General-purpose equipment (CNC mills/lathes, grinders, shared forging/HPDC/molding suppliers, and manual assembly benches) operates at shared job-shop utilization ($u_{\text{shared}} = 0.70$) when $T_{\text{req}} < T_{\text{avail}}$, transitioning seamlessly to integer dedicated machines $\lceil T_{\text{req}}/T_{\text{avail}}\rceil$ as demand grows; dedicated automated assembly/EOL cells ($I_e = \$650{,}000$) always incur integer machine counts. Direct labor applies loaded wages (BLS base wage $\times 1.48$ ECEC benefits burden~\cite{bls_eia_2026}) with full operator attendance during setup and multi-machine tending ratios during steady run.
+
+Material cost incorporates buy-to-fly ratio ($\text{btf}$), Hemsen volume bulk discounts ($1.15\times$ at $V=100$ down to $0.84\times$ at $V=10^6$), and a 25\% scrap-metal recycle credit on metallic chips and rejected parts. Dedicated dies, molds, and fixtures amortize over cumulative program volume $N_{\text{cum}} = Y \cdot V$ ($Y = 5$\,yr) with explicit die replacement whenever started subparts exceed die life $N_{\text{die}}$:
+\begin{equation}
+    C_{\text{tool}} = \frac{\lceil N_{\text{cum}}\,k / (y N_{\text{die}}) \rceil \cdot I_{\text{tool}}}{N_{\text{cum}}}.
+    \label{eq:tooling}
+\end{equation}
+Every custom part and assembly stage has competing \texttt{low\_vol} and \texttt{high\_vol} routes; the engine evaluates both at every $V$ and selects $\min(C_{\text{low}}, C_{\text{high}})$, solving exact endogenous switch-over volumes $V^*$ by log-grid bracketing and bisection. Good-unit bucket cost ($y=1$) is separated strictly from explicit yield-loss and EOL-reject scrap cost so that all four BOM buckets plus Assembly/EOL plus Scrap reconcile identically to total manufacturing should-cost (excluding brake).
+
+\textbf{Zero-double-counting rule:} Wright's law is \emph{never} applied to PBCM-modeled custom parts or assembly (whose volume reductions arise solely from tooling amortization, shift/batch utilization, bulk material discounts, and endogenous process switch-over). For COTS components, pricing uses exact log-log interpolation across published distributor tiers for $N_{\text{cum}} \le Q_{\max}$, and applies Wright's law $C(N_{\text{cum}}) = \max\!\left[C(Q_{\max})(N_{\text{cum}}/Q_{\max})^{\log_2 b},\; f_{\text{floor}} C(Q_{\max})\right]$ ($b = 0.85$~\cite{nagy2013wright}) \emph{strictly beyond $Q_{\max}$}.
+
+\subsection{Markup Boundary, Volume Penalty Definition, and Uncertainty}
+\label{sec:markup_method}
+
+To distinguish manufacturing should-cost from market selling price, we bridge direct PBCM should-cost $C_{\text{mfg}}$ to audited GAAP Cost of Sales via an indirect factory overhead multiplier ($f_{\text{foh}} = 1.12$ [1.08--1.18]), apply the FY2025 mean GAAP COGS-to-revenue multiplier ($M_{\text{OEM,GAAP}} = \MGaapMean\times$) derived from audited filings of Harmonic Drive Systems, THK, HIWIN, and Leaderdrive~\cite{filings_2025} to obtain OEM factory-direct price $P_{\text{OEM}} = M_{\text{direct}} C_{\text{mfg}}$ ($M_{\text{direct}} = \MDirect\times$), and apply a single-unit industrial distributor margin ($f_{\text{dist}} = 1.35$ [1.20--1.50]) for retail catalog price $P_{\text{retail}} = M_{\text{retail}} C_{\text{mfg}}$ ($M_{\text{retail}} = \MRetail\times$).
+
+We define the \textbf{pure manufacturing volume penalty} once and use it consistently throughout as the dimensionless ratio $\text{VP}_{\text{mfg}}(V) = C_{\text{mfg}}(V)/C_{\text{mfg}}(10^6)$, and additively decompose the low-volume commercial price gap above the mass-production manufacturing floor into manufacturing volume and commercial markup components:
+\begin{equation}
+\begin{aligned}
+    P_{\text{retail}}(100) - C_{\text{mfg}}(10^6)
+    &= \underbrace{\left[C_{\text{mfg}}(100) - C_{\text{mfg}}(10^6)\right]}_{\Delta C_{\text{vol}}\text{ (Pure Volume Penalty)}}
+     + \underbrace{\left[P_{\text{OEM}}(100) - C_{\text{mfg}}(100)\right]}_{\Delta P_{\text{OEM}}\text{ (FOH+SG\&A+R\&D+Profit)}} \\
+    &\quad + \underbrace{\left[P_{\text{retail}}(100) - P_{\text{OEM}}(100)\right]}_{\Delta P_{\text{dist}}\text{ (Distributor Margin)}}.
+\end{aligned}
+\label{eq:vp_decomp}
+\end{equation}
+
+Global uncertainty is propagated via \NumMCDraws\ Latin Hypercube stratified triangular draws (fixed seed 42) across all \NumMCPerturbed\ \texttt{ASSUMED} PBCM/COTS parameters plus $\pm 10\%$ uncertainty on \texttt{SOURCED} US BLS wages and EIA electricity. Common random numbers are shared across all four topologies within each draw so pairwise ranking-survival probabilities isolate structural cost differences rather than shared macro noise.
+
+% ==========================================================================
+\section{Data and Commercial Baselines}
+\label{sec:data}
+
+Each topology is anchored to one thoroughly documented commercial product family using public datasheets archived in the repository (\NumSources\ total verified sources, full ledger in Supplementary Table~S1):
+\begin{enumerate}
+    \item \textbf{Rotary Harmonic:} Harmonic Drive \texttt{SHG-25-100-2A} / \texttt{SHG-32-50} strain-wave catalog~\cite{hd_shg_catalog} paired with a Kollmorgen \texttt{TBM2G-08526D} 48\,V frameless motor~\cite{kollmorgen_tbm2g} (2.253\,kg baseline; scaled to \MassRHNoBrk\,kg at knee requirements).
+    \item \textbf{Linear Ball Screw \& PRS Sensitivity:} THK \texttt{BNK2010-2.5} / \texttt{SBN2010} precision ball screw~\cite{thk_bnk_sbn} paired with Kollmorgen \texttt{TBM2G-08526D} plus a 7075-T6 housing, pushrod, angular-contact thrust bearing pair, and knee slider-crank linkage (3.008\,kg baseline; scaled to \MassBSNoBrk\,kg). The PRS sensitivity swaps the ball screw for a matched 10\,mm-lead Rollvis \texttt{RV 18$\times$10} planetary roller screw~\cite{rollvis_rv} (\MassPRSNoBrk\,kg).
+    \item \textbf{Quasi-Direct Drive:} CubeMars \texttt{AK10-9 V2.0 KV60} integrated 9:1 planetary actuator~\cite{cubemars_ak10} (0.960\,kg, 48\,N$\cdot$m peak, 18\,N$\cdot$m rated; scaled geometrically to $\varnothing 157$\,mm, \MassQDDNoBrk\,kg excl.\ brake, calibrated to Gealy et al.~\cite{gealy2019qdd} passive thermal conductance $R_{\text{th}} = 3.33^\circ$C/W which reproduces the printed 18.0\,N$\cdot$m continuous rating within 2\%).
+\end{enumerate}
+
+Integrated 48\,V FOC power electronics follow the exact printed BOM in the CubeMars \texttt{AK10-9} manual~\cite{cubemars_ak10} (12$\times$ Infineon \texttt{BSC026N08NS5} MOSFETs, scaled $1.5\times$ for 250\,N$\cdot$m QDD phase current, plus TI \texttt{DRV8353} gate driver and \texttt{STM32G474} MCU), priced via verified DigiKey/Mouser tiers up to quantity 5,000. Critical mechanical and encoder COTS anchors were directly account-verified on US industrial portals: THK crossed-roller rings on MISUMI USA (\texttt{RB7013UUC0} \$241.20; Size-32 \texttt{RB8016UUC0} \$296.29 flat qty 1--11+; QDD $\varnothing 110$\,mm \texttt{RB11015UUC0} \$439.59 flat qty 1--6+), McMaster-Carr sealed 40$^\circ$ angular-contact thrust bearings (\texttt{6680K36} 7202-2RS \$144.59 each = \$289.18/DB pair), and RLS Webshop \texttt{AksIM-2} 19-bit hollow-shaft magnetic encoder (\texttt{MB049DCC19BDNT00} readhead \$218.58 + \texttt{MRA049AF025EMH00} ring \$171.74 = \$390.32/set flat qty 1--25). US labor wages (BLS OEWS SOC 51-4041/9161/2022, 1.48$\times$ ECEC burden) and industrial electricity (\$0.092/kWh EIA) anchor the primary US region~\cite{bls_eia_2026}, with equipment CapEx/life/space/power drawn from Hemsen et al.~\cite{hemsen2023pmsm} Table~12.
+
+% ==========================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Equal-Requirement Normalized Performance and Endurance}
+Table~\ref{tab:normalized_metrics} summarizes the normalized adult knee performance metrics. Rotary harmonic achieves the highest peak torque density (\TDRH\,N$\cdot$m/kg) and lowest backlash (0.15\,arcmin) but highest reflected inertia (\IrefRH\,kg$\cdot$m$^2$), highest backdrive torque (\BDRH\,N$\cdot$m), and tightest 350\,N$\cdot$m momentary shock margin (\FoSRH$\times$). QDD achieves 4.5$\times$ lower reflected inertia (\IrefQDD\,kg$\cdot$m$^2$) and effortless backdrivability (\BDQDD\,N$\cdot$m), at the expense of a 157\,mm outer diameter, 19.8\,arcmin backlash, and a heavy 0.48\,kg holding brake (\MassQDDWithBrk\,kg with brake). Linear ball screw offers intermediate dynamic transparency (\IrefBS\,kg$\cdot$m$^2$, \BDBS\,N$\cdot$m backdrive) but only \LtenBSdTwentyOne\,h walking $L_{10}$ life at $\varnothing 21$\,mm, whereas heavy-duty $\varnothing 25$\,mm \texttt{SBN2510V-5} reaches \LtenBSdTwentyFive\,h and \texttt{RV 18$\times$10} PRS delivers \LtenPRS\,h (42$\times$ longer) with a \FoSPRS$\times$ worst-ROM landing-impact safety factor.
+
+\input{tables/tab1_normalized_metrics.tex}
+
+\subsection{Cost-vs-Volume Curves and Endogenous Process Switch-Overs}
+Figure~\ref{fig:cost_volume} and Table~\ref{tab:cost_vs_volume} present the US primary manufacturing should-cost curves from $V=100$ to $10^6$ actuators/yr. Every topology experiences a \VPBS$\times$--\VPQDD$\times$ manufacturing cost drop across four orders of magnitude in annual volume, with costs falling 77\%--79\% by $V=10{,}000$/yr (capturing 88\%--89\% of the total $V=100 \to 10^6$ dollar reduction). At $V=10^6$/yr (excluding brake), deterministic should-cost converges to \$\CostBSOneM\ for linear ball screw, \$\CostQDDOneM\ for QDD, \$\CostRHOneM\ for rotary harmonic, and \$\CostPRSOneM\ for linear PRS.
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/fig1_cost_vs_volume.pdf}
+    \caption{US primary manufacturing should-cost vs.\ annual production volume $V$ with Monte Carlo median curves and 5--95\% uncertainty bands ($N=\NumMCDraws$ draws across \NumMCPerturbed\ parameters): (a) excluding safety holding brake; (b) including itemized 48\,V electromagnetic holding brake. Vertical dotted lines denote representative endogenously solved process switch-over zones.}
+    \label{fig:cost_volume}
+\end{figure*}
+
+\input{tables/tab2_cost_vs_volume.tex}
+
+Crucially, adding the required safety holding brake alters the QDD--harmonic comparison: because QDD's 9:1 ratio requires a 10\,N$\cdot$m motor-side brake (\$22 at 1M/yr vs.\ \$13 for 3\,N$\cdot$m harmonic/linear brakes) alongside a costlier $\varnothing 110$\,mm output bearing (\$439.59 vs.\ \$296.29 list) and 2.4$\times$ larger NdFeB magnet mass, \textbf{rotary harmonic (\$\CostRHOneMBrk) becomes slightly cheaper than QDD (\$\CostQDDOneMBrk) across the entire volume range when unpowered holding safety is enforced}.
+
+Table~\ref{tab:switchovers} lists key endogenously solved switch-over volumes $V^*$. Precision steel transmission blanks (ball screw thread rolling, flexspline warm-cup forging, planetary gear cold forging) switch earliest at $V^* = 108$--$286$/yr ($N_{\text{cum}}^* = 538$--$1{,}427$), followed by SLS-to-injection molding ($V^* = 204$--$213$/yr), billet 5-axis CNC to HPDC + finish CNC ($V^* = 410$--$856$/yr), automated multi-spindle winding ($V^* = 559$--$700$/yr), laser cutting to carbide progressive lamination stamping ($V^* = 2{,}497$--$2{,}976$/yr), manual bench to semi-automated assembly/EOL cells ($V^* = 2{,}758$--$7{,}857$/yr), and wire-cut to near-net pressed/auto-inserted NdFeB magnets ($V^* = 23{,}548$--$41{,}511$/yr).
+
+\input{tables/tab3_switchovers.tex}
+
+\subsection{Manufacturing Bucket Breakdown and Performance-Cost Pareto Fronts}
+Figure~\ref{fig:breakdown} compares cost structure at $V=100$ vs.\ $V=10^6$/yr. At low volume, \texttt{precision\_machined} dominates every topology (41\%--52\% of should-cost), followed by COTS (20\%--29\%) and active motor laminations/magnets (11\%--17\%). At mass production ($V=10^6$/yr), precision machining compresses sharply for ball screw (30\%), QDD (28\%), and rotary harmonic (36\%), leaving \textbf{COTS components (40\%--45\%: bearings, encoders, 48\,V FOC electronics) as the single largest cost bucket}---whereas PRS remains precision-machining-dominated (46\%) with a persistent 4.7\% scrap floor driven by multi-start internal nut and five-roller CBN thread grinding.
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/fig2_cost_breakdown.pdf}
+    \caption{Stacked US manufacturing should-cost breakdown across the four BOM buckets, explicit assembly/EOL test, explicit scrap, and hatched optional holding brake add-on at (a) low volume ($V=100$/yr) and (b) mass production ($V=10^6$/yr). Internal percentages denote shares of brake-excluded should-cost.}
+    \label{fig:breakdown}
+\end{figure*}
+
+Figure~\ref{fig:pareto} maps the resulting mass-production performance-vs-cost Pareto fronts across three operational axes. No single topology dominates all objectives: linear ball screw anchors the minimum-cost extreme; rotary harmonic anchors peak torque density (\TDRH\,N$\cdot$m/kg); QDD anchors dynamic transparency (\IrefQDD\,kg$\cdot$m$^2$, \BDQDD\,N$\cdot$m backdrive); and PRS anchors extreme fatigue endurance (\LtenPRS\,h) and shock robustness (\FoSPRS$\times$). Notably, the equal-$L_{10}$ heavy-duty $\varnothing 25$\,mm ball screw (\texttt{SBN2510V-5}) occupies a compelling intermediate Pareto point (\$\ScenBSTwentyFiveOneM, \LtenBSdTwentyFive\,h, \FoSBSdTwentyFive$\times$ shock FoS) at +0.60\,kg mass.
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/fig3_pareto_fronts.pdf}
+    \caption{Mass-production ($V=10^6$/yr, US excl.\ brake) performance-vs-cost Pareto fronts: (a) peak torque density vs.\ cost; (b) reflected joint inertia and backdrive torque vs.\ cost; (c) ISO 3408/281 walking $L_{10}$ fatigue life and 350\,N$\cdot$m landing-impact safety factor vs.\ cost (including heavy-duty $\varnothing 25$\,mm THK SBN2510V-5 ball screw).}
+    \label{fig:pareto}
+\end{figure*}
+
+\subsection{Volume Penalty vs.\ Commercial Markup Decomposition}
+Table~\ref{tab:markup_filings} summarizes the eight audited FY2024--FY2025 company-years grounding our markup boundary. Gross margins cluster tightly at 26.7\%--30.6\% across mature Japanese/Taiwanese motion OEMs (Harmonic Drive Systems, THK, HIWIN) and 36.9\%--37.5\% at fast-growing Chinese robotics specialist Leaderdrive, yielding an FY2025 mean GAAP multiplier $M_{\text{OEM,GAAP}} = \MGaapMean\times$ ($M_{\text{direct}} = \MDirect\times$, $M_{\text{retail}} = \MRetail\times$).
+
+\input{tables/tab4_markup_filings.tex}
+
+Applying Equation~(\ref{eq:vp_decomp}) (Figure~\ref{fig:vp_val}a) delivers a nuanced verdict on the study hypothesis:
+\begin{itemize}
+    \item \textbf{At the OEM factory gate ($P_{\text{OEM}}(100)$ vs.\ $C_{\text{mfg}}(10^6)$):} The hypothesis is \emph{supported}---\textbf{\OEMGapVolPct\%} of the price premium above the mass-production manufacturing floor is pure manufacturing volume penalty (\VPBS$\times$--\VPQDD$\times$), while \OEMGapMkpPct\% is OEM overhead, SG\&A, R\&D, and profit.
+    \item \textbf{At single-unit distributor retail ($P_{\text{retail}}(100)$ vs.\ $C_{\text{mfg}}(10^6)$):} Commercial markups outweigh pure manufacturing scale---combined OEM and distributor channel markups account for \textbf{\RetGapMkpPct\%} of the gap (driving 16.7$\times$--18.7$\times$ total retail-to-floor ratios), while pure manufacturing volume penalty accounts for \textbf{\RetGapVolPct\%}.
+\end{itemize}
+
+% ==========================================================================
+\section{Calibration and Independent Validation}
+\label{sec:validation}
+
+Without tuning a single Phase~4 PBCM parameter, we evaluated two Phase~2 calibration baselines and seven strictly out-of-sample commercial benchmarks spanning all four topologies, alongside four direct third-party shop-floor quotes (Table~\ref{tab:validation} and Figure~\ref{fig:vp_val}b).
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/fig4_volume_penalty_and_validation.pdf}
+    \caption{(a) Additive decomposition of low-volume single-unit retail price ($V=100$/yr) into mass-production floor $C(1\text{M})$, pure manufacturing volume penalty, audited OEM markup, and distributor channel margin; (b) log-log parity validation of the frozen PBCM against 7 out-of-sample commercial benchmarks (error bars span volume+markup envelope; 7/7 overlap 1:1 parity) and 4 direct Xometry/JLCPCB shop-floor quotes.}
+    \label{fig:vp_val}
+\end{figure*}
+
+\input{tables/tab5_validation.tex}
+
+Three diagnostic conclusions emerge from this un-tuned validation:
+\begin{enumerate}
+    \item \textbf{Out-of-sample commercial coverage:} All \ValEnvHits\ unseen commercial products fall inside their predicted volume+markup envelopes. At \emph{a priori} SKU volume estimates ($500$--$2{,}000$/yr), out-of-sample MAPE is \ValMAPE\% with systematic negative bias because our PBCM switches to high-volume forging/thread-rolling below 1,000/yr, whereas single-configuration industrial catalog SKUs (e.g., C5 ground \texttt{BNK2010}, \texttt{SHG-25}, \texttt{Rollvis RV}) operate at lower per-SKU batch volumes. Solving each product's exact implied break-even volume yields $V_{\text{implied}} = 89$--$593$/yr across all nine benchmarks---matching real-world specialty robotics SKU volumes. Evaluated at a single uniform low-volume catalog rate ($V=250$/yr, zero per-item tuning), out-of-sample MAPE drops to \textbf{\ValMAPETwoFifty\%} with near-zero mean bias (\textbf{\ValBiasTwoFifty\%}), including $-11.8\%$ on the account-verified \texttt{MISUMI BSS2010-250} (Qty 38+) and $-13.9\%$ on both \texttt{ZeroErr eRob110I} and \texttt{CubeMars AK80-9}.
+    \item \textbf{Third-party shop-floor CNC confirmation:} Uploading our generic mass-matched 0.455\,kg 7075-T6 housing STEP model to Xometry returned \$\XometryUSQuote\ (USA Standard, Qty 100), matching our frozen US PBCM $\times$ OEM markup (\$\XometryUSPred) within \textbf{\XometryUSErr\%}, while China/Global Standard (\$70.02) matched our China PBCM within \XometryCNErr\%. Moreover, Xometry's A380 die-casting minimum order quantity (500 units) independently corroborates our endogenously solved CNC-to-HPDC crossover ($V^* = 518$/yr), and tightening one bearing bore to $\pm 0.001''$ added $+10.2\%$.
+    \item \textbf{Honest SLS bureau divergence:} Xometry's nested-bed SLS PA12 endcap quote (\$23.09 Standard / \$7.82 Global at Qty 100) sits well below our single-part PBCM SLS estimate (\$49.05 with OEM markup), documenting that commercial AM bureaus densely pack 40--80 flat covers per build box. Because molded/additive caps represent $<2.6\%$ of low-volume and $<0.4\%$ of high-volume actuator cost, this conservative SLS bias alters total actuator should-cost by $<1\%$.
+\end{enumerate}
+
+% ==========================================================================
+\section{Uncertainty and Sensitivity}
+\label{sec:sensitivity}
+
+\subsection{Monte Carlo Ranking Survival}
+Across \NumMCDraws\ common-random-number draws over \NumMCPerturbed\ parameters (Table~\ref{tab:ranking_scenarios}, Panel~A; Figure~\ref{fig:cost_volume}), Monte Carlo medians at $V=10^6$/yr (excl.\ brake) sit slightly above deterministic baselines due to right-skewed engineering uncertainty bounds: linear ball screw \$\MCBSOneM\ [\$\MCBSOneMLo--\$\MCBSOneMHi], QDD \$\MCQDDOneM\ [\$\MCQDDOneMLo--\$\MCQDDOneMHi], rotary harmonic \$\MCRHOneM\ [\$\MCRHOneMLo--\$\MCRHOneMHi], and linear PRS \$\MCPRSOneM\ [\$\MCPRSOneMLo--\$\MCPRSOneMHi].
+
+Two structural rankings survive full uncertainty with high confidence: \textbf{linear ball screw is lowest-cost (\ProbBSCheapestNoBrk\% excl.\ brake, \ProbBSCheapestBrk\% incl.\ brake at 1M/yr)} and \textbf{linear PRS is highest-cost (\ProbRHltPRS\% certainty at every volume)}. Conversely, \textbf{QDD and rotary harmonic do not achieve statistical separation}: $P(\text{QDD} < \text{Harmonic})$ is \ProbQDDltRHNoBrk\% without a brake and reverses to \ProbQDDltRHBrk\% (meaning harmonic wins 57.2\% of draws) when the safety brake is included.
+
+\input{tables/tab6_ranking_scenarios.tex}
+
+\subsection{Tornado Drivers and Scenario Cases}
+Figure~\ref{fig:tornado} displays the top eight cost drivers per topology at $V=10^6$/yr (low-volume $V=100$ tornado charts appear in Supplementary Figure~S1). At low volume ($V=100$), precision machining/grinding cycle times, machine-tool CapEx, and job-shop utilization dominate uncertainty across all four topologies (\$209--\$642 swings). At mass production ($V=10^6$), uncertainty shifts decisively to COTS Wright learning rate $b$ (\$49--\$59 swings), precision grinding/machining cycle times (\$39--\$94, ranked \#1 for harmonic and PRS), and output/thrust bearing OEM floors (\$26--\$42).
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/fig5_tornado_v1m.pdf}
+    \caption{One-at-a-time Tornado sensitivity showing the top 8 manufacturing cost drivers per topology at mass production ($V=10^6$/yr, US primary baseline, excl.\ brake). Blue bars indicate favorable lower-cost bounds; vermilion bars indicate unfavorable higher-cost bounds.}
+    \label{fig:tornado}
+\end{figure*}
+
+Figure~\ref{fig:scenarios} and Table~\ref{tab:ranking_scenarios} (Panel~B) evaluate four targeted scenarios:
+\begin{enumerate}
+    \item \textbf{Learning Rate ($b=0.80/0.85/0.90$):} Aggressive learning ($b=0.80$) yields minimal additional savings over $b=0.85$ at $10^6$/yr because most COTS items hit their physical OEM floors, whereas conservative learning ($b=0.90$) raises mass-production costs by +\$49--\$58/unit across all topologies.
+    \item \textbf{NdFeB Rare-Earth Supply Shock (\$85--\$230/kg):} Because QDD requires 2.4$\times$ more NdFeB mass (0.206\,kg vs.\ 0.086\,kg for 50:1 harmonic), a \$230/kg magnet shock adds +\$15.34 above the \$145/kg baseline to QDD (full \$85--\$230/kg swing \$26.16) vs.\ +\$6.41 to harmonic (full swing \$10.94), \textbf{flipping rotary harmonic (\$\ScenMagShockRH) cheaper than QDD (\$\ScenMagShockQDD) even without a brake}.
+    \item \textbf{China Tier-1 Coastal Manufacturing:} Swapping to Chinese coastal labor, tooling ($0.55\times$), equipment ($0.80\times$), and localized COTS ($0.80\times$) compresses costs to 0.70$\times$--0.78$\times$ of US levels (independently consistent with Berkeley Humanoid Lite's 0.75$\times$ China/US BOM ratio~\cite{chi2025berkeley}): ball screw \$\ScenCNBS, rotary harmonic \$\ScenCNRH, QDD \$\ScenCNQDD, and PRS \$\ScenCNPRS. Notably, \textbf{rotary harmonic again flips cheaper than QDD in China} because lower regional labor/machine rates compress flexspline machining faster than globally traded rare-earth magnets.
+    \item \textbf{Equal-$L_{10}$ Linear Screw Durability:} Upgrading the $\varnothing 21$\,mm ball screw (\LtenBSdTwentyOne\,h) to heavy-duty $\varnothing 25$\,mm \texttt{THK SBN2510V-5} (\LtenBSdTwentyFive\,h, clearing a 10,000\,h industrial target) adds only +\$9.85/unit at $10^6$/yr (\$\ScenBSTwentyFiveOneM), remaining \$58.49 cheaper than PRS (\$\CostPRSOneM) at a +0.60\,kg mass trade-off.
+\end{enumerate}
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/fig6_scenarios.pdf}
+    \caption{Scenario sensitivity suite: (a) COTS Wright learning rate $b=0.80/0.85/0.90$; (b) NdFeB magnet price swing showing harmonic flipping below QDD under supply shock; (c) US vs.\ China coastal manufacturing showing harmonic flipping below QDD in China; (d) linear screw durability across volume comparing $\varnothing 21$\,mm ball screw, equal-$L_{10}$ heavy $\varnothing 25$\,mm ball screw, and $\varnothing 18$\,mm PRS.}
+    \label{fig:scenarios}
+\end{figure*}
+
+% ==========================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+Three actionable engineering insights emerge for mechatronic system designers and humanoid robot OEMs:
+
+First, \textbf{scaling to 10,000 actuators/yr captures 88\%--89\% of the total manufacturing cost reduction.} Reaching automotive-class $10^6$/yr scale yields only an incremental \$123--\$173/unit beyond $10^4$/yr, because precision blank forging, HPDC, progressive lamination stamping, injection molding, and semi-automated EOL testing all cross over between $V^* = 108$ and $7{,}857$/yr. At $V \ge 10^5$/yr, further cost breakthroughs depend primarily on \emph{COTS integration}---replacing discrete crossed-roller rings and standalone off-axis encoders with integrated bearing races machined into housings and chip-on-PCB magnetic readheads.
+
+Second, \textbf{at high adult-knee torque (250\,N$\cdot$m), QDD is not inherently cheaper than rotary harmonic once equal thermal and functional boundaries are enforced.} Informal rules of thumb claiming QDD is ``a fraction of harmonic cost'' hold at low-torque quadruped scales (20--50\,N$\cdot$m) where standard thin-section ball bearings and small motors suffice, but break down at 250\,N$\cdot$m adult knees where QDD's low 9:1 ratio forces 2.4$\times$ more NdFeB magnet mass, a $\varnothing 157$\,mm frame requiring a costly $\varnothing 110$\,mm output bearing, 1.5$\times$ higher MOSFET current capacity, and a 3.3$\times$ higher-torque holding brake. Because QDD and rotary harmonic are statistically tied in manufacturing cost, designers should choose between them strictly on \emph{dynamic requirements}: QDD for impact-tolerant, backdrivable locomotion (\IrefQDD\,kg$\cdot$m$^2$), and rotary harmonic for compact, high-torque-density, zero-backlash packaging (\TDRH\,N$\cdot$m/kg).
+
+Third, \textbf{linear actuation offers the lowest manufacturing cost floor, with screw selection governed by fatigue and impact duty.} For light-duty or service humanoids, a $\varnothing 21$\,mm ball screw achieves the lowest should-cost (\$\CostBSOneM\ at $10^6$/yr); for 2-shift industrial humanoids targeting $>10{,}000$\,h $L_{10}$ life, an upsized $\varnothing 25$\,mm heavy-duty ball screw (\$\ScenBSTwentyFiveOneM) still undercuts every rotary and PRS competitor if +0.60\,kg distal mass is acceptable. Only when severe heel-strike landing shocks (\FoSPRS$\times$ static margin), compact nut packaging, and $>100{,}000$\,h endurance are simultaneously non-negotiable does the \$\PRSPremiumOverBS/unit planetary roller screw manufacturing premium pay for itself.
+
+% ==========================================================================
+\section{Limitations}
+\label{sec:limitations}
+
+Several important limitations bound the interpretation of these results:
+\begin{enumerate}
+    \item \textbf{Modeled rather than experimentally measured actuator performance:} Torque density, two-node continuous thermal torque, reflected inertia, backdrive torque, and $L_{10}$ endurance are derived analytically from catalog scaling laws rather than dynamometer tests on custom-built prototypes.
+    \item \textbf{Single representative commercial baselines:} Each topology scales from one well-documented commercial product family (\texttt{SHG}, \texttt{TBM2G}, \texttt{BNK/SBN}, \texttt{Rollvis RV}, \texttt{AK10-9}); alternative designs such as inverted planetary roller screws (IPRS), compound planetary drives, cycloidal QDDs~\cite{zhu2025cycloidal}, or axial-flux motors may shift absolute masses and costs.
+    \item \textbf{Unpublished proprietary process parameters and high-volume COTS contracts:} While equipment CapEx/life/power~\cite{hemsen2023pmsm}, US wages/electricity~\cite{bls_eia_2026}, semiconductor price breaks, distributor list prices, financial filings~\cite{filings_2025}, and Xometry/JLCPCB quotes are directly sourced, proprietary shop-floor cycle times and yields for thin-wall flexspline hobbing and internal PRS thread grinding, internal sub-part mass splits within sealed assemblies, and $10^5$--$10^6$/yr OEM bearing/encoder contract floors are \texttt{ASSUMED} (all 399 entries are explicitly tabulated with bounds in Supplementary Section~S4 and propagated in Monte Carlo).
+    \item \textbf{Harmonic reducer lubrication speed ceiling:} Meeting 12\,rad/s knee speed at 50:1 reduction requires 5,730\,rpm input, which satisfies Harmonic Drive's oil-bath speed limit (7,000\,rpm) but exceeds standard grease limits (4,800\,rpm = 10.1\,rad/s)~\cite{hd_shg_catalog}.
+    \item \textbf{Single joint class:} This study normalizes to a high-torque adult knee; upper-body joints (shoulders, elbows, wrists at 20--80\,N$\cdot$m) exhibit smaller QDD magnet/bearing penalties and merit separate scaling studies.
+\end{enumerate}
+
+% ==========================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented a transparent, reproducible bottom-up should-cost analysis comparing rotary strain-wave, linear ball-screw, linear planetary-roller-screw, and planetary QDD humanoid knee actuators from 100 to $10^6$ units/yr. Pure manufacturing should-cost declines \VPBS$\times$--\VPQDD$\times$ with volume, confirming that volume penalties account for roughly \OEMGapVolPct\% of the low-volume OEM price gap above high-volume manufacturing floors, whereas commercial OEM and distributor markups account for \RetGapMkpPct\% at single-unit retail. Across \NumMCDraws\ Monte Carlo simulations, linear ball screws remain the lowest-cost architecture (\ProbBSCheapestNoBrk\%--\ProbBSCheapestBrk\% probability, converging to \$\CostBSOneM\ deterministic / \$\MCBSOneM\ median at $10^6$/yr), planetary roller screws remain highest-cost (\ProbRHltPRS\%, \$\CostPRSOneM\ deterministic / \$\MCPRSOneM\ median) due to persistent precision thread-grinding and scrap floors justified by extreme $L_{10}$ endurance and shock tolerance, and QDD and rotary harmonic form a statistically tied mid-cost tier whose ranking hinges on holding-brake requirements, rare-earth magnet prices, and manufacturing region. By decoupling physical manufacturing economics from commercial margins and releasing all data, specs, and scripts openly, this framework establishes a quantitative baseline for humanoid actuator design-for-manufacturing decisions.
+
+% ==========================================================================
+\section*{CRediT Authorship Contribution Statement}
+\textbf{Nikhil Kumar:} Conceptualization, Methodology, Investigation, Data curation, Validation, Writing -- original draft, Writing -- review \& editing. \textbf{Nilesh Kumar:} Methodology, Formal analysis, Software verification, Visualization, Writing -- review \& editing.
+
+\section*{Declaration of Competing Interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper. All data used in this study are strictly from public sources.
+
+\section*{Declaration of Generative AI and AI-Assisted Technologies in the Writing Process}
+During the preparation of this work, the authors used an AI coding and writing assistant (Google Antigravity) to assist with Python code generation for the PBCM/Monte Carlo pipeline, LaTeX table/figure formatting, and language editing. After using this tool, the authors reviewed, verified, and audited all source data, mathematical derivations, simulation outputs, and manuscript text, and take full responsibility for the content of the publication.
+
+\section*{Data and Code Availability}
+All YAML baseline specifications, verified source ledgers, configuration files, normalization and PBCM Python source code, automated unit tests, generic benchmark CAD STEP models, generated CSV/JSON result tables, and figure-generation scripts are openly available in the project repository (\texttt{humanoid-actuator-cost/}) to enable full end-to-end reproduction from a clean clone.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}

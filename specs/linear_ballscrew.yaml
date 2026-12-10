@@ -1,0 +1,580 @@
+# Baseline Specification: Linear Screw-Driven Actuator (Ball Screw + Planetary Roller Screw Sensitivity)
+# Commercial Baseline: THK BNK2010-2.5 (with SBN2010V-5 sibling) + Kollmorgen TBM2G-08526D + Knee Slider-Crank Linkage
+# Planetary Roller Screw Sensitivity: Rollvis Type RV (RV 18x5 / RV 20x5)
+# Every numerical field carries tag: SOURCED | DERIVED | ASSUMED per Ground Rule 2.
+
+metadata:
+  topology: linear_ballscrew
+  baseline_name: "THK BNK2010-2.5 Ball Screw + Kollmorgen TBM2G-08526D (+ Knee Linkage)"
+  sensitivity_variant_name: "Rollvis RV 18x5 / RV 20x5 Planetary Roller Screw + Kollmorgen TBM2G-08526D"
+  architecture: "Coaxial frameless BLDC (TBM2G-08526D) + precision ball screw (Ø20 mm, 10 mm lead) + angular-contact thrust bearing pair + 7075-T6 cylinder housing & pushrod + slider-crank knee linkage (clevis, pins, spherical rod-ends) + dual encoders + 48 V FOC PCB"
+  system_boundary: "Complete integrated linear joint module INCLUDING mechanical linkage hardware (proximal/distal clevis, pushrod, hardened pins, spherical rod-end bearings, anti-rotation guide) required to produce rotary knee motion; excludes robot battery/compute/harness."
+  normalization_status: "unscaled_commercial_baseline"
+
+performance:
+  # --- Ball Screw (THK BNK2010-2.5, GT clearance grade) ---
+  screw_nominal_diameter_mm:
+    value: 20.0
+    units: "mm"
+    tag: "SOURCED"
+    source_id: "S05"
+    page_or_table: "p. 1 (BNK2010-2.5 footer)"
+    exact_printed_value: "20"
+  screw_lead_mm:
+    value: 10.0
+    units: "mm"
+    tag: "SOURCED"
+    source_id: "S05"
+    page_or_table: "p. 2 (Ball screw specifications)"
+    exact_printed_value: "10"
+  screw_minor_diameter_mm:
+    value: 16.4
+    units: "mm"
+    tag: "SOURCED"
+    source_id: "S05"
+    page_or_table: "p. 2 (Ball screw specifications)"
+    exact_printed_value: "16.4"
+  screw_dynamic_load_ca_kn:
+    value: 11.1
+    units: "kN"
+    tag: "SOURCED"
+    source_id: "S05"
+    page_or_table: "p. 2 (BNK2010-2.5, GT/G2 clearance; G0 preloaded = 7.0 kN)"
+    exact_printed_value: "11.1"
+  screw_static_load_c0a_kn:
+    value: 22.0
+    units: "kN"
+    tag: "SOURCED"
+    source_id: "S05"
+    page_or_table: "p. 2 (BNK2010-2.5, GT/G2 clearance; G0 preloaded = 11.0 kN)"
+    exact_printed_value: "22"
+  screw_axial_clearance_mm:
+    value: 0.005
+    units: "mm"
+    tag: "SOURCED"
+    source_id: "S05"
+    page_or_table: "p. 2 (GT clearance symbol)"
+    exact_printed_value: "0.005 or less"
+  screw_rigidity_n_per_um:
+    value: 210.0
+    units: "N/um"
+    tag: "SOURCED"
+    source_id: "S05"
+    page_or_table: "p. 2 (GT clearance; G0 = 110 N/um)"
+    exact_printed_value: "210"
+  screw_max_rpm:
+    value: 3330.0
+    units: "rpm"
+    tag: "SOURCED"
+    source_id: "S05"
+    page_or_table: "p. 2 (Permissible rotational speed)"
+    exact_printed_value: "3,330"
+  screw_nut_mass_kg:
+    value: 0.58
+    units: "kg"
+    tag: "SOURCED"
+    source_id: "S05"
+    page_or_table: "p. 2 (Nut mass)"
+    exact_printed_value: "0.58"
+  screw_shaft_mass_per_m_kg_m:
+    value: 1.81
+    units: "kg/m"
+    tag: "SOURCED"
+    source_id: "S05"
+    page_or_table: "p. 2 (Shaft mass)"
+    exact_printed_value: "1.81"
+  screw_shaft_inertia_per_mm_kg_m2_mm:
+    value: 1.23e-7
+    units: "kg*m^2/mm"
+    tag: "SOURCED"
+    source_id: "S06"
+    page_or_table: "p. 12 (THK SBN2010V-5, Ø20 mm shaft)"
+    exact_printed_value: "1.23 x 10^-7"
+  forward_efficiency:
+    value: 0.90
+    units: "fraction"
+    tag: "ASSUMED"
+    low: 0.85
+    high: 0.94
+    rationale: "Standard precision ball screw forward efficiency (85-94% for 10 mm lead / ~9 deg helix angle); includes seal & thrust bearing drag."
+  reverse_efficiency:
+    value: 0.85
+    units: "fraction"
+    tag: "ASSUMED"
+    low: 0.78
+    high: 0.90
+    rationale: "10 mm lead ball screw is backdrivable; reverse efficiency slightly lower than forward efficiency due to preload/seal friction."
+
+  # --- Motor (Kollmorgen TBM2G-08526D, 48 V — same baseline motor as Topology 1) ---
+  rated_voltage_v:
+    value: 48.0
+    units: "V"
+    tag: "SOURCED"
+    source_id: "S04"
+    page_or_table: "p. 34 (TBM2G-08526D)"
+    exact_printed_value: "48"
+  motor_cont_stall_torque_130C_nm:
+    value: 2.69
+    units: "N*m"
+    tag: "SOURCED"
+    source_id: "S04"
+    page_or_table: "p. 34 (TBM2G-08526D, dT=130 C)"
+    exact_printed_value: "2.69"
+  motor_peak_torque_nm:
+    value: 7.01
+    units: "N*m"
+    tag: "SOURCED"
+    source_id: "S04"
+    page_or_table: "p. 34 (TBM2G-08526D)"
+    exact_printed_value: "7.01"
+  motor_rated_speed_rpm:
+    value: 2600.0
+    units: "rpm"
+    tag: "SOURCED"
+    source_id: "S04"
+    page_or_table: "p. 34 (TBM2G-08526D, 48 V @ 155 C)"
+    exact_printed_value: "2600"
+  motor_kt_hot_nm_per_arms:
+    value: 0.166
+    units: "N*m/Arms"
+    tag: "SOURCED"
+    source_id: "S04"
+    page_or_table: "p. 35 (TBM2G-08526D)"
+    exact_printed_value: "0.166"
+  motor_km_nm_per_sqrt_w:
+    value: 0.419
+    units: "N*m/sqrt(W)"
+    tag: "SOURCED"
+    source_id: "S04"
+    page_or_table: "p. 35 (TBM2G-08526D)"
+    exact_printed_value: "0.419"
+  motor_line_to_line_resistance_ohm:
+    value: 0.132
+    units: "ohm"
+    tag: "SOURCED"
+    source_id: "S04"
+    page_or_table: "p. 35 (TBM2G-08526D, 25 C)"
+    exact_printed_value: "0.132"
+  motor_rotor_inertia_kg_m2:
+    value: 1.27e-4
+    units: "kg*m^2"
+    tag: "SOURCED"
+    source_id: "S04"
+    page_or_table: "p. 35 (TBM2G-08526)"
+    exact_printed_value: "1.27 kg-cm^2"
+  motor_thermal_resistance_c_per_w:
+    value: 1.67
+    units: "C/W"
+    tag: "SOURCED"
+    source_id: "S04"
+    page_or_table: "p. 35 (TBM2G-08526)"
+    exact_printed_value: "1.67"
+
+  # --- Derived Linear Thrust & Speed ---
+  linear_continuous_thrust_n:
+    value: 1521.2
+    units: "N"
+    tag: "DERIVED"
+    formula: "2 * pi * motor_cont_stall_torque_130C_nm * forward_efficiency / (screw_lead_mm / 1000)"
+    inputs:
+      motor_cont_stall_torque_130C_nm: 2.69
+      forward_efficiency: 0.90
+      screw_lead_mm: 10.0
+  linear_peak_thrust_n:
+    value: 3964.1
+    units: "N"
+    tag: "DERIVED"
+    formula: "2 * pi * motor_peak_torque_nm * forward_efficiency / (screw_lead_mm / 1000)"
+    inputs:
+      motor_peak_torque_nm: 7.01
+      forward_efficiency: 0.90
+      screw_lead_mm: 10.0
+    note: "Well below BNK2010-2.5 Ca=11.1 kN / C0a=22.0 kN; will be normalized in Phase 3 to meet full-ROM adult knee torque via motor + lead + linkage sizing."
+  linear_rated_velocity_m_s:
+    value: 0.433
+    units: "m/s"
+    tag: "DERIVED"
+    formula: "(motor_rated_speed_rpm / 60) * (screw_lead_mm / 1000)"
+    inputs:
+      motor_rated_speed_rpm: 2600.0
+      screw_lead_mm: 10.0
+  holding_brake_required:
+    value: 1
+    units: "boolean_int"
+    tag: "ASSUMED"
+    low: 0
+    high: 1
+    rationale: "10 mm lead ball screw has ~85% reverse efficiency and is NOT self-locking; unpowered standing hold requires an optional brake (evaluated in Phase 3/6)."
+
+# Baseline knee slider-crank linkage parameters (detailed angle-dependent kinematics solved in Phase 3)
+linkage_geometry:
+  active_stroke_mm:
+    value: 110.0
+    units: "mm"
+    tag: "ASSUMED"
+    low: 90.0
+    high: 140.0
+    rationale: "Required linear stroke for 120-135 deg knee ROM with ~50-60 mm nominal crank radius."
+  screw_shaft_cut_length_mm:
+    value: 220.0
+    units: "mm"
+    tag: "DERIVED"
+    formula: "active_stroke_mm + nut_length_mm + bearing_journal_allowance_mm"
+    inputs:
+      active_stroke_mm: 110.0
+      nut_length_mm: 54.0
+      bearing_journal_allowance_mm: 56.0
+    note: "Nut length 54 mm SOURCED from S05 p. 1; journal ends sized for Ø15 mm thrust bearings."
+  nominal_lever_arm_m:
+    value: 0.055
+    units: "m"
+    tag: "ASSUMED"
+    low: 0.045
+    high: 0.070
+    rationale: "Representative humanoid knee slider-crank effective moment arm (varies with knee flexion angle theta; full d_eff(theta) profile derived in Phase 3)."
+  equivalent_ratio_nominal:
+    value: 34.56
+    units: "ratio"
+    tag: "DERIVED"
+    formula: "2 * pi * nominal_lever_arm_m / (screw_lead_mm / 1000)"
+    inputs:
+      nominal_lever_arm_m: 0.055
+      screw_lead_mm: 10.0
+
+dimensions:
+  nut_od_mm:
+    value: 46.0
+    units: "mm"
+    tag: "SOURCED"
+    source_id: "S05"
+    page_or_table: "p. 1 (BNK2010-2.5 drawing)"
+    exact_printed_value: "46g6"
+  nut_flange_od_mm:
+    value: 74.0
+    units: "mm"
+    tag: "SOURCED"
+    source_id: "S05"
+    page_or_table: "p. 1 (BNK2010-2.5 drawing)"
+    exact_printed_value: "74"
+  nut_length_mm:
+    value: 54.0
+    units: "mm"
+    tag: "SOURCED"
+    source_id: "S05"
+    page_or_table: "p. 1 (BNK2010-2.5 drawing)"
+    exact_printed_value: "54"
+  shaft_bearing_journal_od_mm:
+    value: 15.0
+    units: "mm"
+    tag: "SOURCED"
+    source_id: "S05"
+    page_or_table: "p. 1 (BNK2010-2.5 drawing, M15x1 locknut)"
+    exact_printed_value: "15"
+  motor_stator_od_mm:
+    value: 85.0
+    units: "mm"
+    tag: "SOURCED"
+    source_id: "S04"
+    page_or_table: "p. 38 (TBM2G-085)"
+    exact_printed_value: "84.96 - 85.04"
+  motor_overall_length_mm:
+    value: 37.44
+    units: "mm"
+    tag: "SOURCED"
+    source_id: "S04"
+    page_or_table: "p. 38 (TBM2G-08526)"
+    exact_printed_value: "37.44"
+
+bom:
+  precision_machined:
+    - part_id: "lin_ball_screw_shaft"
+      name: "Precision ground ball screw shaft (THK BNK2010-2.5 class, 220 mm cut length)"
+      material: "52100 / SUJ2 / S55C Induction-Hardened Bearing Steel"
+      qty: 1
+      mass_kg:
+        value: 0.398
+        units: "kg"
+        tag: "DERIVED"
+        formula: "screw_shaft_mass_per_m_kg_m * (screw_shaft_cut_length_mm / 1000)"
+        inputs:
+          screw_shaft_mass_per_m_kg_m: 1.81
+          screw_shaft_cut_length_mm: 220.0
+      process_low_vol: "cnc_turn_ht_thread_grind"
+      process_high_vol: "precision_thread_roll_ht_finish_grind"
+    - part_id: "lin_ball_screw_nut_body"
+      name: "Precision ball screw nut body (THK BNK2010-2.5, excluding steel balls & return pipe)"
+      material: "SCM415 / 20MnCr5 Carburized Alloy Steel"
+      qty: 1
+      mass_kg:
+        value: 0.545
+        units: "kg"
+        tag: "DERIVED"
+        formula: "screw_nut_mass_kg - steel_balls_and_pipe_mass_kg"
+        inputs:
+          screw_nut_mass_kg: 0.580
+          steel_balls_and_pipe_mass_kg: 0.035
+        note: "Total nut mass 0.58 kg SOURCED from S05 p. 2; 0.035 kg separated for COTS steel balls & return pipe."
+      process_low_vol: "cnc_turn_internal_thread_grind"
+      process_high_vol: "forge_turn_internal_thread_grind"
+    - part_id: "lin_cylinder_housing"
+      name: "Coaxial motor housing + thrust-bearing cartridge + guide cylinder"
+      material: "7075-T6 Aluminum"
+      qty: 1
+      mass_kg:
+        value: 0.380
+        units: "kg"
+        tag: "ASSUMED"
+        low: 0.300
+        high: 0.480
+        rationale: "Integrated 7075-T6 linear actuator body housing Ø85 mm motor, thrust bearings, and anti-rotation guide slot over 110 mm stroke."
+      process_low_vol: "cnc_5axis_billet"
+      process_high_vol: "extrusion_or_hpdc_plus_cnc_finish"
+    - part_id: "lin_pushrod_tube"
+      name: "Actuator pushrod / translating sleeve (coupled to ball-screw nut)"
+      material: "7075-T6 Aluminum or 4130 Chromoly Tube"
+      qty: 1
+      mass_kg:
+        value: 0.140
+        units: "kg"
+        tag: "ASSUMED"
+        low: 0.105
+        high: 0.190
+        rationale: "Buckling-resistant translating output tube connecting nut flange to distal knee clevis."
+      process_low_vol: "cnc_lathe_turn"
+      process_high_vol: "drawn_tube_plus_cnc_finish"
+    - part_id: "lin_linkage_clevises_and_pins"
+      name: "Proximal/distal clevis yokes, knee crank lug, anti-rotation key, and hardened shear pins"
+      material: "7075-T6 Aluminum (yokes) + 4140 Hardened Steel (pins)"
+      qty: 1
+      mass_kg:
+        value: 0.210
+        units: "kg"
+        tag: "ASSUMED"
+        low: 0.160
+        high: 0.280
+        rationale: "Explicitly included per brief Phase 3 requirement to account for linkage parts and pins in linear actuator mass and cost."
+      process_low_vol: "cnc_5axis_billet"
+      process_high_vol: "forge_plus_cnc_finish"
+
+  extruded_sheet_laminations:
+    # --- Identical Kollmorgen TBM2G-08526D motor split (0.723 kg total, S04 p. 35) ---
+    - part_id: "lin_stator_laminations"
+      name: "TBM2G-08526 stator electrical-steel lamination stack"
+      material: "M19 / NO20 Silicon Electrical Steel (0.20-0.35 mm)"
+      qty: 1
+      mass_kg:
+        value: 0.325
+        units: "kg"
+        tag: "DERIVED"
+        formula: "tbm2g_08526_total_mass_kg * stator_core_mass_fraction"
+        inputs: {tbm2g_08526_total_mass_kg: 0.723, stator_core_mass_fraction: 0.45}
+      process_low_vol: "laser_cut_stack"
+      process_high_vol: "progressive_stamping_stack"
+    - part_id: "lin_copper_winding"
+      name: "TBM2G-08526 stator copper magnet-wire windings (Class H)"
+      material: "Enameled Copper Wire"
+      qty: 1
+      mass_kg:
+        value: 0.174
+        units: "kg"
+        tag: "DERIVED"
+        formula: "tbm2g_08526_total_mass_kg * copper_mass_fraction"
+        inputs: {tbm2g_08526_total_mass_kg: 0.723, copper_mass_fraction: 0.24}
+      process_low_vol: "manual_needle_wind"
+      process_high_vol: "automated_needle_wind"
+    - part_id: "lin_rotor_back_iron"
+      name: "TBM2G-08526 rotor magnetic back-iron ring"
+      material: "1018 / Electrical Steel Ring"
+      qty: 1
+      mass_kg:
+        value: 0.145
+        units: "kg"
+        tag: "DERIVED"
+        formula: "tbm2g_08526_total_mass_kg * rotor_iron_mass_fraction"
+        inputs: {tbm2g_08526_total_mass_kg: 0.723, rotor_iron_mass_fraction: 0.20}
+      process_low_vol: "cnc_lathe_turn"
+      process_high_vol: "extruded_tube_turn"
+    - part_id: "lin_ndfeb_magnets"
+      name: "TBM2G-08526 sintered NdFeB rotor magnets (20 poles)"
+      material: "NdFeB Sintered Magnet (High-Temp SH grade)"
+      qty: 20
+      mass_kg:
+        value: 0.079
+        units: "kg"
+        tag: "DERIVED"
+        formula: "tbm2g_08526_total_mass_kg * magnet_mass_fraction"
+        inputs: {tbm2g_08526_total_mass_kg: 0.723, magnet_mass_fraction: 0.11}
+      process_low_vol: "cots_custom_sintered"
+      process_high_vol: "cots_custom_sintered"
+
+  molded_additive:
+    - part_id: "lin_wipers_endcap_guides"
+      name: "Nut wipers, PTFE/Delrin anti-rotation guide pads, rear PCB cover & grommets"
+      material: "PA66-GF30 / PTFE-filled Acetal"
+      qty: 1
+      mass_kg:
+        value: 0.045
+        units: "kg"
+        tag: "ASSUMED"
+        low: 0.030
+        high: 0.065
+        rationale: "Contamination wipers, sliding anti-rotation wear pads, and rear electronics cap."
+      process_low_vol: "sla_or_sls_3dprint"
+      process_high_vol: "injection_molding"
+
+  cots:
+    - part_id: "lin_precision_balls_return_pipe"
+      name: "Grade G10 precision chrome-steel balls + return pipe (BNK2010-2.5)"
+      material: "52100 Bearing Steel"
+      qty: 1
+      mass_kg:
+        value: 0.035
+        units: "kg"
+        tag: "ASSUMED"
+        low: 0.025
+        high: 0.045
+        rationale: "Subtracted from S05 p. 2 verified 0.58 kg nut mass so total nut mass equals 0.580 kg exactly."
+    - part_id: "lin_thrust_bearings_pair"
+      name: "Back-to-back 60 deg angular-contact thrust bearing pair (NSK 15TAC47B class, Ø15 mm bore)"
+      material: "52100 Bearing Steel"
+      qty: 2
+      mass_kg:
+        value: 0.292
+        units: "kg"
+        tag: "ASSUMED"
+        low: 0.180
+        high: 0.340
+        rationale: "Sized to Ø15 mm BNK2010-2.5 shaft journal (S05 p. 1); 2x 0.146 kg (NSK 15TAC47B class) handles up to ~53 kN axial load; tagged ASSUMED pending local PDF archive."
+    - part_id: "lin_linkage_rod_end_bearings"
+      name: "2x spherical plain bearings / clevis pivot bearings (GE12/GE15 class) + knee joint pivot bearings"
+      material: "52100 Steel / PTFE liner"
+      qty: 2
+      mass_kg:
+        value: 0.110
+        units: "kg"
+        tag: "ASSUMED"
+        low: 0.080
+        high: 0.160
+        rationale: "Required to prevent off-axis bending moments on screw shaft per Rollvis/THK guidelines and Qiao et al. (2026, L17)."
+    - part_id: "lin_dual_encoders"
+      name: "Motor-side magnetic encoder + joint/linear position sensor (rotary joint encoder or linear Hall/magnetic strip)"
+      material: "Magnetic target + Silicon Hall/AMR IC"
+      qty: 2
+      mass_kg:
+        value: 0.040
+        units: "kg"
+        tag: "ASSUMED"
+        low: 0.028
+        high: 0.060
+        rationale: "Matches same dual-encoder system boundary as Topology 1."
+    - part_id: "lin_foc_pcb_bom"
+      name: "Integrated 48 V FOC Driver PCB (12x BSC026N08NS5 MOSFETs, gate driver, STM32G4 MCU, caps, thermistors, CAN/EtherCAT, connectors)"
+      material: "FR4 6L 2oz Cu PCB + Silicon ICs"
+      qty: 1
+      mass_kg:
+        value: 0.035
+        units: "kg"
+        tag: "ASSUMED"
+        low: 0.025
+        high: 0.050
+        rationale: "Identical 48 V FOC electronics class to Topology 1 & 3 (S10 p. 15)."
+    - part_id: "lin_fasteners_locknut_seals"
+      name: "M15x1 precision locknut (S05 p. 1), socket screws, shaft/rod seals, grease"
+      material: "Alloy Steel / NBR / Grease"
+      qty: 1
+      mass_kg:
+        value: 0.055
+        units: "kg"
+        tag: "ASSUMED"
+        low: 0.040
+        high: 0.075
+        rationale: "Includes M15x1 thrust-bearing preload locknut, mounting bolts, rod wiper seal, and lubrication."
+
+  reconciled_bom_mass_kg:
+    value: 3.008
+    units: "kg"
+    tag: "DERIVED"
+    formula: "sum(all bom part masses)"
+    inputs:
+      ball_screw_shaft_and_nut_kg: 0.978
+      frameless_motor_kg: 0.723
+      housing_pushrod_linkage_kg: 0.730
+      molded_wipers_guides_kg: 0.045
+      cots_bearings_electronics_hardware_kg: 0.532
+
+# Planetary Roller Screw Sensitivity Case (Rollvis Type RV 18x5 and RV 20x5, all specs SOURCED from S07)
+planetary_roller_screw_sensitivity:
+  baseline_model: "Rollvis RV 18x5 (single nut)"
+  higher_load_model: "Rollvis RV 20x5 (single nut)"
+  rv_18x5:
+    nominal_diameter_mm: {value: 18.0, units: "mm", tag: "SOURCED", source_id: "S07", page_or_table: "p. 3-4 (RV 18x5)", exact_printed_value: "18"}
+    lead_mm: {value: 5.0, units: "mm", tag: "SOURCED", source_id: "S07", page_or_table: "p. 3 (RV 18x5)", exact_printed_value: "5"}
+    num_rollers: {value: 5, units: "count", tag: "SOURCED", source_id: "S07", page_or_table: "p. 3 (RV 18x5)", exact_printed_value: "5"}
+    helix_angle_deg: {value: 5.05, units: "deg", tag: "SOURCED", source_id: "S07", page_or_table: "p. 3 (RV 18x5)", exact_printed_value: "5,05"}
+    dynamic_load_ca_kn: {value: 36.6, units: "kN", tag: "SOURCED", source_id: "S07", page_or_table: "p. 3 (RV 18x5)", exact_printed_value: "36,6"}
+    static_load_c0a_kn: {value: 68.1, units: "kN", tag: "SOURCED", source_id: "S07", page_or_table: "p. 3 (RV 18x5)", exact_printed_value: "68,1"}
+    max_backlash_mm: {value: 0.03, units: "mm", tag: "SOURCED", source_id: "S07", page_or_table: "p. 3 (RV 18x5)", exact_printed_value: "0,03"}
+    direct_efficiency: {value: 0.89, units: "fraction", tag: "SOURCED", source_id: "S07", page_or_table: "p. 3 (RV 18x5)", exact_printed_value: "0,89"}
+    indirect_backdrive_efficiency: {value: 0.87, units: "fraction", tag: "SOURCED", source_id: "S07", page_or_table: "p. 3 (RV 18x5)", exact_printed_value: "0,87"}
+    nut_od_mm: {value: 40.0, units: "mm", tag: "SOURCED", source_id: "S07", page_or_table: "p. 4 (RV 18x5, D1)", exact_printed_value: "40"}
+    nut_flange_od_mm: {value: 62.0, units: "mm", tag: "SOURCED", source_id: "S07", page_or_table: "p. 4 (RV 18x5, D2)", exact_printed_value: "62"}
+    nut_length_mm: {value: 51.0, units: "mm", tag: "SOURCED", source_id: "S07", page_or_table: "p. 4 (RV 18x5, L1)", exact_printed_value: "51"}
+    estimated_nut_assembly_mass_kg:
+      value: 0.42
+      units: "kg"
+      tag: "DERIVED"
+      formula: "0.75 * pi/4 * (nut_od_m^2 - nominal_dia_m^2) * nut_len_m * 7850 + flange_volume * 7850"
+      inputs: {nut_od_m: 0.040, nominal_dia_m: 0.018, nut_len_m: 0.051, steel_density_kg_m3: 7850}
+      note: "Rollvis RV product tables (S07) print complete geometry but omit nut mass; derived geometrically with ~75% fill factor for rollers/gears/cages and varied +/-20% in Phase 6."
+  bom_delta_vs_ballscrew:
+    replaces: ["lin_ball_screw_shaft", "lin_ball_screw_nut_body", "lin_precision_balls_return_pipe"]
+    adds:
+      - "prs_precision_ground_screw (multi-start precision thread-ground 100Cr6/52100 shaft)"
+      - "prs_internal_threaded_nut (long internal precision-ground threaded nut + timing gear rings, highlighted as key bottleneck in Qiao et al. 2026 L17 p. 12)"
+      - "prs_5x_threaded_planetary_rollers (5x matched precision-ground threaded rollers with gear ends)"
+      - "prs_retainer_cages_and_rings (2x precision machined brass/steel spacer rings + retaining clips)"
+
+catalog_siblings:
+  thk_ball_screws:
+    - model: "SBN 1605V-5"
+      diameter_mm: {value: 16.0, units: "mm", tag: "SOURCED", source_id: "S06", page_or_table: "p. 11", exact_printed_value: "16"}
+      lead_mm: {value: 5.0, units: "mm", tag: "SOURCED", source_id: "S06", page_or_table: "p. 11", exact_printed_value: "5"}
+      ca_kn: {value: 9.2, units: "kN", tag: "SOURCED", source_id: "S06", page_or_table: "p. 11", exact_printed_value: "9.2"}
+      c0a_kn: {value: 12.9, units: "kN", tag: "SOURCED", source_id: "S06", page_or_table: "p. 11", exact_printed_value: "12.9"}
+      nut_mass_kg: {value: 0.50, units: "kg", tag: "SOURCED", source_id: "S06", page_or_table: "p. 12", exact_printed_value: "0.5"}
+      shaft_mass_kg_m: {value: 1.37, units: "kg/m", tag: "SOURCED", source_id: "S06", page_or_table: "p. 12", exact_printed_value: "1.37"}
+    - model: "SBN 2010V-5"
+      diameter_mm: {value: 20.0, units: "mm", tag: "SOURCED", source_id: "S06", page_or_table: "p. 11", exact_printed_value: "20"}
+      lead_mm: {value: 10.0, units: "mm", tag: "SOURCED", source_id: "S06", page_or_table: "p. 11", exact_printed_value: "10"}
+      ca_kn: {value: 10.2, units: "kN", tag: "SOURCED", source_id: "S06", page_or_table: "p. 11", exact_printed_value: "10.2"}
+      c0a_kn: {value: 16.4, units: "kN", tag: "SOURCED", source_id: "S06", page_or_table: "p. 11", exact_printed_value: "16.4"}
+      nut_mass_kg: {value: 1.06, units: "kg", tag: "SOURCED", source_id: "S06", page_or_table: "p. 12", exact_printed_value: "1.06"}
+      shaft_mass_kg_m: {value: 2.33, units: "kg/m", tag: "SOURCED", source_id: "S06", page_or_table: "p. 12", exact_printed_value: "2.33"}
+    - model: "SBN 2510V-5"
+      diameter_mm: {value: 25.0, units: "mm", tag: "SOURCED", source_id: "S06", page_or_table: "p. 13", exact_printed_value: "25"}
+      lead_mm: {value: 10.0, units: "mm", tag: "SOURCED", source_id: "S06", page_or_table: "p. 13", exact_printed_value: "10"}
+      ca_kn: {value: 19.6, units: "kN", tag: "SOURCED", source_id: "S06", page_or_table: "p. 13", exact_printed_value: "19.6"}
+      c0a_kn: {value: 30.9, units: "kN", tag: "SOURCED", source_id: "S06", page_or_table: "p. 13", exact_printed_value: "30.9"}
+      nut_mass_kg: {value: 1.31, units: "kg", tag: "SOURCED", source_id: "S06", page_or_table: "p. 14", exact_printed_value: "1.31"}
+      shaft_mass_kg_m: {value: 3.50, units: "kg/m", tag: "SOURCED", source_id: "S06", page_or_table: "p. 14", exact_printed_value: "3.5"}
+  rollvis_roller_screws:
+    - model: "RV 18x5"
+      diameter_mm: {value: 18.0, units: "mm", tag: "SOURCED", source_id: "S07", page_or_table: "p. 3", exact_printed_value: "18"}
+      lead_mm: {value: 5.0, units: "mm", tag: "SOURCED", source_id: "S07", page_or_table: "p. 3", exact_printed_value: "5"}
+      ca_kn: {value: 36.6, units: "kN", tag: "SOURCED", source_id: "S07", page_or_table: "p. 3", exact_printed_value: "36,6"}
+      c0a_kn: {value: 68.1, units: "kN", tag: "SOURCED", source_id: "S07", page_or_table: "p. 3", exact_printed_value: "68,1"}
+    - model: "RV 20x5"
+      diameter_mm: {value: 20.0, units: "mm", tag: "SOURCED", source_id: "S07", page_or_table: "p. 3", exact_printed_value: "20"}
+      lead_mm: {value: 5.0, units: "mm", tag: "SOURCED", source_id: "S07", page_or_table: "p. 3", exact_printed_value: "5"}
+      ca_kn: {value: 48.0, units: "kN", tag: "SOURCED", source_id: "S07", page_or_table: "p. 3", exact_printed_value: "48,0"}
+      c0a_kn: {value: 100.2, units: "kN", tag: "SOURCED", source_id: "S07", page_or_table: "p. 3", exact_printed_value: "100,2"}
+
+bom_gaps:
+  - gap: "No commercial humanoid-specific linear ball-screw actuator publishes a complete exploded BOM (industrial rod actuators like Tolomatic/Ewellix CASM use heavy industrial frames unsuitable for humanoid mass)."
+    proposed_fill: "Constructed an engineering-integrated coaxial baseline from verified commercial core components (THK BNK2010-2.5 + Kollmorgen TBM2G-08526D) plus explicitly sized 7075-T6 housing, pushrod, thrust bearings, and knee linkage hardware; all non-catalog masses tagged ASSUMED with wide sensitivity ranges."
+  - gap: "Rollvis RV product tables (S07) print complete nut/screw geometry and efficiencies but do not print nut mass."
+    proposed_fill: "Derived nut mass geometrically from S07 p. 4 dimensions (D1, D2, L1, d0) with steel density and fill factor, cross-checked against Ewellix catalog (S08) in Phase 3/4."
+  - gap: "Standalone NSK 15TAC47B thrust bearing PDF timed out on download."
+    proposed_fill: "Mass (2x 0.146 kg) tagged ASSUMED with 0.18-0.34 kg range; will verify Misumi/distributor pricing and spec sheet in Phase 4."
+  - gap: "Exact knee slider-crank linkage geometry (offset, crank radius, rod length) depends on joint ROM and thigh packaging."
+    proposed_fill: "Locked as parametric ASSUMED starting values here and solved rigorously over the full 0-130 deg knee ROM in Phase 3."

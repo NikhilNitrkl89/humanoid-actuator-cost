@@ -1,0 +1,21 @@
+\begin{table*}[htbp]
+\centering
+\caption{Constraint-optimized knee actuator designs at the common requirement (250\,N$\cdot$m peak, 350\,N$\cdot$m impact, 90\,N$\cdot$m continuous, 12\,rad/s, 48\,V).}
+\label{tab:designs}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccccccc}
+\toprule
+Topology & Selected design & Binding & Feasible & Mass (kg) & Peak TD & $T_c$ & $I_{\text{ref}}$ & Backdrive & $I_{\text{pk}}$ & Brake & $L_{10}$ & Impact \\
+ & & constraints & /enum. & no / w.\ brake & (N$\cdot$m/kg) & (N$\cdot$m) & (kg$\cdot$m$^2$) & (N$\cdot$m) & (A$_{\text{rms}}$) & (N$\cdot$m) & (h) & margin \\
+\midrule
+Rotary strain-wave (RH) & 50:1, size 31, oil & peak, thermal & 1/10 & 3.41 / 3.56 & 73 & 90 & 0.69 & 61.5 & 73 & 1.8 & 29,070 & 1.36 \\
+Linear ball screw (BS) & $\varnothing$21$\times$10\,mm, $b$=68\,mm & peak, $L_{10}$ & 24/35 & 4.47 / 4.78 & 56 & 96 & 0.57 & 9.9 & 121 & 5.1 & 10,000 & 2.47 \\
+Quasi-direct drive (QDD) & 10:1, $\varnothing$170\,mm & peak, gear, ratio$\le$10 & 5/5 & 4.13 / 4.68 & 60 & 98 & 0.16 & 1.9 & 63 & 12.3 & -- & 1.14 \\
+Linear roller screw (PRS) & $\varnothing$15$\times$10\,mm, $b$=68\,mm & peak & 4/14 & 3.93 / 4.24 & 64 & 96 & 0.53 & 9.8 & 124 & 5.2 & 128,837 & 4.48 \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{2pt}\footnotesize\raggedright Selection rule: minimum unit cost including the holding brake at $V=\RefVolume$/yr among designs that meet every constraint (peak, thermal-continuous and momentary torque; 10{,}000\,h $L_{10}$ at the common duty; speed limits of reducer, screw and motor; 48\,V voltage limit). Impact margin: momentary rating / 350\,N$\cdot$m (RH, QDD) or $C_{0a}/F_{\text{impact}}$ (screws, required $\ge$2). QDD has no catalogue $L_{10}$ basis; its gear stage is sized by tooth capacity (Section~\ref{sec:design}).
+\end{table*}

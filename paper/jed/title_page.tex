@@ -1,0 +1,53 @@
+% JED title page (cover page): the only file of the JED submission that names the authors.
+% Compiled by src/build_jed_package.py from paper/ as: pdflatex -jobname=title_page_jed jed/title_page.tex
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\input{generated_macros.tex}
+\input{jed/front.tex}
+\input{jed/declarations.tex}
+\input{jed_counts.tex}
+\hypersetup{pdftitle={Title page: \JEDShortTitle}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\begin{document}
+
+{\Large\bfseries \JEDTitle\par}
+\vspace{1em}
+
+\textbf{Nikhil Kumar}$^{a,*}$ and \textbf{Nilesh Kumar}$^{b}$
+
+$^{a}$Independent Researcher, Sunnyvale, CA, USA\\
+$^{b}$Independent Researcher, San Jose, CA, USA
+
+$^{*}$Corresponding author: Nikhil Kumar, \href{mailto:nikhil.shahi58@gmail.com}{nikhil.shahi58@gmail.com}
+
+ORCID iDs: Nikhil Kumar \textbf{[to be added, optional]}; Nilesh Kumar \textbf{[to be added, optional]}
+
+\textbf{Article type:} Research Letter.\quad \textbf{Running title:} \JEDShortTitle.
+
+\textbf{Word count:} \JEDWordsTotal{} words in the anonymised manuscript, including tables, references, figure and table captions, appendix and statements (limit 10{,}000); abstract \JEDWordsAbstract{} words (limit 200); \JEDNumKeywords{} keywords (limit 2--5); \JEDNumFigures{} figures and \JEDNumTables{} tables.
+
+\textbf{Keywords:} \JEDKeywords
+
+\section*{Author contributions (CRediT)}
+\textbf{Nikhil Kumar:} Conceptualization, Methodology, Investigation, Data curation, Validation, Writing -- original draft, Writing -- review \& editing. \textbf{Nilesh Kumar:} Methodology, Formal analysis, Software, Visualization, Writing -- review \& editing.
+
+\section*{Funding}
+\JEDFunding
+
+\section*{Disclosure statement}
+\JEDDisclosure
+
+\section*{Declaration of generative AI use}
+\JEDAIStatement
+
+\section*{Data availability statement}
+\JEDDataFull
+
+\end{document}

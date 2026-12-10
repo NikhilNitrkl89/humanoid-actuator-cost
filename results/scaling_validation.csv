@@ -1,0 +1,49 @@
+product_family,scaling_law,baseline_model,validated_sibling,metric,catalog_value,predicted_value,error_pct,source
+Harmonic Drive SHG-2A,m ~ D^3 (geom. similarity),SHG-25-100-2A,SHG-20-100-2A,mass_kg,0.31,0.268089,-13.52,S01 p. 11
+Harmonic Drive SHG-2A,T_rated ~ D^3 (tooth shear volume),SHG-25-100-2A,SHG-20-100-2A,rated_torque_nm,52.0,48.591085,-6.56,S01 p. 8
+Harmonic Drive SHG-2A,T_peak ~ D^3 (tooth bending volume),SHG-25-100-2A,SHG-20-100-2A,repeated_peak_nm,107.0,113.937716,6.48,S01 p. 8
+Harmonic Drive SHG-2A,I_in ~ D^5 (m*D^2),SHG-25-100-2A,SHG-20-100-2A,input_inertia_kg_m2,1.93e-05,1.564e-05,-18.94,S01 p. 8
+Harmonic Drive SHG-2A,m ~ D^3 (geom. similarity),SHG-25-100-2A,SHG-32-100-2A,mass_kg,0.97,1.040309,7.25,S01 p. 11
+Harmonic Drive SHG-2A,T_rated ~ D^3 (tooth shear volume),SHG-25-100-2A,SHG-32-100-2A,rated_torque_nm,178.0,188.556076,5.93,S01 p. 8
+Harmonic Drive SHG-2A,T_peak ~ D^3 (tooth bending volume),SHG-25-100-2A,SHG-32-100-2A,repeated_peak_nm,433.0,442.131488,2.11,S01 p. 8
+Harmonic Drive SHG-2A,I_in ~ D^5 (m*D^2),SHG-25-100-2A,SHG-32-100-2A,input_inertia_kg_m2,0.000169,0.0001499,-11.3,S01 p. 8
+Harmonic Drive SHG-2A,m ~ D^3 (geom. similarity),SHG-25-100-2A,SHG-40-100-2A,mass_kg,1.87,1.923029,2.84,S01 p. 11
+Harmonic Drive SHG-2A,T_rated ~ D^3 (tooth shear volume),SHG-25-100-2A,SHG-40-100-2A,rated_torque_nm,345.0,348.548952,1.03,S01 p. 8
+Harmonic Drive SHG-2A,T_peak ~ D^3 (tooth bending volume),SHG-25-100-2A,SHG-40-100-2A,repeated_peak_nm,738.0,817.287197,10.74,S01 p. 8
+Harmonic Drive SHG-2A,I_in ~ D^5 (m*D^2),SHG-25-100-2A,SHG-40-100-2A,input_inertia_kg_m2,0.00045,0.0004174,-7.25,S01 p. 8
+Kollmorgen TBM2G (fixed L),m ~ D^2 (annulus area),TBM2G-08526D,TBM2G-07626D,mass_kg,0.596,0.578,-3.02,"S04 pp. 29,41,47"
+Kollmorgen TBM2G (fixed L),Km ~ D^2.5 (Seok/EM law),TBM2G-08526D,TBM2G-07626D,motor_const_nm_sqrtw,0.324,0.316738,-2.24,S04 p. 7
+Kollmorgen TBM2G (fixed L),Tp ~ D^2.5 (air-gap shear*slot),TBM2G-08526D,TBM2G-07626D,peak_torque_nm,5.67,5.299131,-6.54,"S04 pp. 28,40,7"
+Kollmorgen TBM2G (fixed L),Rth ~ D^-1 (housing area),TBM2G-08526D,TBM2G-07626D,thermal_res_c_per_w,1.71,1.867763,9.23,"S04 pp. 29,41,47"
+Kollmorgen TBM2G (fixed L),Tc = Km_hot*sqrt(dT/Rth),TBM2G-08526D,TBM2G-07626D,cont_torque_130C_nm,2.06,1.917817,-6.9,"S04 pp. 28,40,46"
+Kollmorgen TBM2G (fixed L),Jm ~ D^3.5 (rotor ring),TBM2G-08526D,TBM2G-07626D,rotor_inertia_kg_m2,9.72e-05,8.584e-05,-11.69,"S04 pp. 29,41,47"
+Kollmorgen TBM2G (fixed L),m ~ D^2 (annulus area),TBM2G-08526D,TBM2G-09426D,mass_kg,0.915,0.884211,-3.36,"S04 pp. 29,41,47"
+Kollmorgen TBM2G (fixed L),Km ~ D^2.5 (Seok/EM law),TBM2G-08526D,TBM2G-09426D,motor_const_nm_sqrtw,0.528,0.538873,2.06,S04 p. 7
+Kollmorgen TBM2G (fixed L),Tp ~ D^2.5 (air-gap shear*slot),TBM2G-08526D,TBM2G-09426D,peak_torque_nm,8.99,9.015511,0.28,"S04 pp. 28,40,7"
+Kollmorgen TBM2G (fixed L),Rth ~ D^-1 (housing area),TBM2G-08526D,TBM2G-09426D,thermal_res_c_per_w,1.48,1.510106,2.03,"S04 pp. 29,41,47"
+Kollmorgen TBM2G (fixed L),Tc = Km_hot*sqrt(dT/Rth),TBM2G-08526D,TBM2G-09426D,cont_torque_130C_nm,3.67,3.62869,-1.13,"S04 pp. 28,40,46"
+Kollmorgen TBM2G (fixed L),Jm ~ D^3.5 (rotor ring),TBM2G-08526D,TBM2G-09426D,rotor_inertia_kg_m2,0.00019,0.0001806,-4.93,"S04 pp. 29,41,47"
+Kollmorgen TBM2G (fixed L),m ~ D^2 (annulus area),TBM2G-08526D,TBM2G-11526D,mass_kg,1.43,1.323415,-7.45,"S04 pp. 29,41,47"
+Kollmorgen TBM2G (fixed L),Km ~ D^2.5 (Seok/EM law),TBM2G-08526D,TBM2G-11526D,motor_const_nm_sqrtw,0.802,0.892095,11.23,S04 p. 7
+Kollmorgen TBM2G (fixed L),Tp ~ D^2.5 (air-gap shear*slot),TBM2G-08526D,TBM2G-11526D,peak_torque_nm,15.3,14.925033,-2.45,"S04 pp. 28,40,7"
+Kollmorgen TBM2G (fixed L),Rth ~ D^-1 (housing area),TBM2G-08526D,TBM2G-11526D,thermal_res_c_per_w,1.21,1.234348,2.01,"S04 pp. 29,41,47"
+Kollmorgen TBM2G (fixed L),Tc = Km_hot*sqrt(dT/Rth),TBM2G-08526D,TBM2G-11526D,cont_torque_130C_nm,6.03,6.644463,10.19,"S04 pp. 28,40,46"
+Kollmorgen TBM2G (fixed L),Jm ~ D^3.5 (rotor ring),TBM2G-08526D,TBM2G-11526D,rotor_inertia_kg_m2,0.000355,0.0003658,3.05,"S04 pp. 29,41,47"
+Kollmorgen Thermal Model,Tc = Km_hot*sqrt(dT/Rth),TBM2G-08526D,TBM2G-08526D (dT=60C),cont_torque_nm,2.14,2.146705,0.31,S04 p. 34-35
+Kollmorgen Thermal Model,Tc = Km_hot*sqrt(dT/Rth),TBM2G-08526D,TBM2G-08526D (dT=130C),cont_torque_nm,2.69,2.683015,-0.26,S04 p. 34-35
+THK SBN Ball Screw,m_shaft/m ~ d^2,SBN 2010V-5,SBN 1605V-5,shaft_mass_kg_m,1.37,1.4912,8.85,"S06 pp. 12,14"
+THK SBN Ball Screw,J_shaft/mm ~ d^4,SBN 2010V-5,SBN 1605V-5,shaft_inertia_kg_m2_mm,5.05e-08,5.038e-08,-0.24,"S06 pp. 12,14"
+THK SBN Ball Screw,C0a ~ d^2 (Hertzian contact),SBN 2010V-5,SBN 1605V-5,static_load_c0a_kn,12.9,10.496,-18.64,"S06 pp. 11,13"
+THK SBN Ball Screw,m_shaft/m ~ d^2,SBN 2010V-5,SBN 2510V-5,shaft_mass_kg_m,3.5,3.640625,4.02,"S06 pp. 12,14"
+THK SBN Ball Screw,J_shaft/mm ~ d^4,SBN 2010V-5,SBN 2510V-5,shaft_inertia_kg_m2_mm,3.01e-07,3.003e-07,-0.23,"S06 pp. 12,14"
+THK SBN Ball Screw,C0a ~ d^2 (Hertzian contact),SBN 2010V-5,SBN 2510V-5,static_load_c0a_kn,30.9,25.625,-17.07,"S06 pp. 11,13"
+Rollvis RV Roller Screw,Ca ~ d^2.2 (multi-roller line contact),RV 18x5,RV 20x5,dynamic_load_ca_kn,48.0,43.647334,-9.07,"S07 pp. 3,5"
+Rollvis RV Roller Screw,C0a ~ d^2.5 (static line contact),RV 18x5,RV 20x5,static_load_c0a_kn,100.2,83.186409,-16.98,"S07 pp. 3,5"
+Rollvis RV Roller Screw,Ca ~ d^2.2 (multi-roller line contact),RV 18x5,RV 25x5,dynamic_load_ca_kn,81.3,75.396224,-7.26,"S07 pp. 3,5"
+Rollvis RV Roller Screw,C0a ~ d^2.5 (static line contact),RV 18x5,RV 25x5,static_load_c0a_kn,161.5,154.81601,-4.14,"S07 pp. 3,5"
+CubeMars AK QDD (9:1),m = m_fixed + m_act*(D^2*L_act),AK10-9 V2.0,AK70-9 V3.0,mass_kg,0.54,0.584746,8.29,S12
+CubeMars AK QDD (9:1),Tp ~ D^2.5 * L_act,AK10-9 V2.0,AK70-9 V3.0,peak_torque_nm,29.2,26.236929,-10.15,S12
+CubeMars AK QDD (9:1),Tr ~ D^2.5 * L_act,AK10-9 V2.0,AK70-9 V3.0,rated_torque_nm,8.5,9.838849,15.75,S12
+CubeMars AK QDD (9:1),m = m_fixed + m_act*(D^2*L_act),AK10-9 V2.0,AK80-9 V3.0,mass_kg,0.49,0.470408,-4.0,S12
+CubeMars AK QDD (9:1),Tp ~ D^2.5 * L_act,AK10-9 V2.0,AK80-9 V3.0,peak_torque_nm,22.0,21.294964,-3.2,S12
+CubeMars AK QDD (9:1),Tr ~ D^2.5 * L_act,AK10-9 V2.0,AK80-9 V3.0,rated_torque_nm,9.0,7.985612,-11.27,S12
