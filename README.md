@@ -43,7 +43,7 @@ The script runs the scaling validation, the design optimization and requirement 
 
 ## Data and code availability
 
-Code and data: https://github.com/NikhilNitrkl89/humanoid-actuator-cost, archived on Zenodo with each GitHub release: version 1.0.0 is https://doi.org/10.5281/zenodo.25072090, and https://doi.org/10.5281/zenodo.25072089 always resolves to the latest version. To cite it, use `CITATION.cff` or the Zenodo record.
+Code and data: https://github.com/NikhilNitrkl89/humanoid-actuator-cost, archived on Zenodo with each GitHub release under the DOI https://doi.org/10.5281/zenodo.25072089, which covers all versions and resolves to the latest (version-specific DOIs are listed on the Zenodo record). To cite it, use `CITATION.cff` or the Zenodo record.
 
 Archived third-party datasheets (`datasheets/`) and literature (`literature_pdfs/`) are not redistributed in the repository (copyright). `specs/sources.csv` lists every source with its URL; the tests and the audit skip the local-archive check when these folders are absent.
 
