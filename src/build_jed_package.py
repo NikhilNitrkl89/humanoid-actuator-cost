@@ -339,7 +339,7 @@ def cover_letter(m: dict[str, str], c: dict[str, int]) -> tuple[str, str]:
                f"anonymised, and the author details are on the separate title page. It has {c['Total']:,} words including "
                f"tables, references and captions (limit 10,000) and an abstract of {c['Abstract']} words. The authors report "
                f"no competing interests. The use of generative AI is declared in the manuscript in line with Taylor & Francis "
-               f"policy. The data and code will be archived with a DOI; an anonymised copy is provided for the reviewers.")
+               f"policy. The data and code are archived on Zenodo with a DOI (given on the title page); an anonymised copy is provided for the reviewers.")
 
     def tex_esc(s: str) -> str:
         return (s.replace("%", r"\%").replace("$", r"\$").replace("10^6", r"$10^6$").replace("&", r"\&")
@@ -605,7 +605,7 @@ authors (updated 7 December 2026).
 1. **Funding statement.** Done: "No funding was obtained for this work." (confirmed by the authors, 10 December 2026).
 2. **AI tool versions.** Taylor & Francis asks for the full tool name with version. Replace the two `[version: to be completed]` markers in `paper/jed/declarations.tex`.
 3. **ORCID iDs (optional).** Add them on the title page (`paper/jed/title_page.tex`) or in the portal.
-4. **Data deposit and anonymity.** The anonymised manuscript withholds the repository link; the title page links `github.com/NikhilNitrkl89/humanoid-actuator-cost` and still has the placeholder DOI `10.5281/zenodo.XXXXXXX`. The portal asks for a DOI, a pre-reserved DOI or a link. A reserved Zenodo DOI keeps the record private until you publish it. A public record or GitHub repository with your names can reveal your identity to reviewers. Nothing has been deposited.
+4. **Data deposit and anonymity.** Code and data are archived on Zenodo (release v1.0.0, `10.5281/zenodo.25072090`) and public on GitHub under your names; give this DOI in the portal's data-sharing step. The anonymised manuscript, supplement and code archive withhold the link, but a reviewer who searches could find the public repository (your decision of 10 December 2026). If the code changes during review, publish a new GitHub release and update the DOI.
 5. **Preprints.** Posting a preprint means the journal cannot guarantee anonymity.
 6. **One journal at a time.** Do not also submit the *Mechatronics* version (`submission_mechatronics/`). Submissions are screened with Crossref Similarity Check.
 7. **Read the references checked only by metadata.** 21 references were checked against OpenAlex metadata, not read in full: the ten added after the review and the eleven added for this version (Niazi 2006, Layer 2002, Ehrlenspiel 2007, Shehab 2001, Curran 2004, Johnson 2011, van der Laan 2008, Eddy 2020, Bertolini 2024, Zimmermann 2017, Juul-Nyholm 2024). Rico et al. (2026) is cited from its abstract.

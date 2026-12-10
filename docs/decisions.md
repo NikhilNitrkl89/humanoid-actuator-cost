@@ -187,3 +187,11 @@ Built for the Taylor & Francis *Journal of Engineering Design* as a Research Let
 5. **Limits checked at build time:** 10,000 words including tables, references and captions (texcount); abstract 200 words; 2–5 keywords. Figures also delivered as 600-dpi TIFF.
 6. **Submit to one journal at a time.** This package and `submission_mechatronics/` must not be submitted simultaneously.
 
+---
+
+## 2026-12-10 — Public repository and Zenodo archive
+
+- Code, data and manuscript sources are public at https://github.com/NikhilNitrkl89/humanoid-actuator-cost (the authors' choice, made knowing that it weakens double-anonymous review at the *Journal of Engineering Design*). Third-party datasheets, literature PDFs and the generated submission packages are git-ignored.
+- Licences: MIT for code and tests; CC BY 4.0 for configuration, specifications, results, figures and CAD benchmarks; manuscript sources and review notes shared but not licensed for redistribution (`LICENSE-DATA.md`).
+- Release v1.0.0 is archived on Zenodo: version DOI 10.5281/zenodo.25072090, concept DOI 10.5281/zenodo.25072089 (all versions). Both manuscripts cite the version DOI. The v1.0.0 archive itself still contains the placeholder DOI text, because the DOI is only issued after the release. A new release is needed if the code or results change during review.
+

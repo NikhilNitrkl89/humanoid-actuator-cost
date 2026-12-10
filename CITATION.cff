@@ -12,6 +12,14 @@ authors:
 version: 1.0.0
 date-released: 2026-12-10
 license: MIT
+doi: 10.5281/zenodo.25072089
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25072090
+    description: "Version 1.0.0"
+  - type: doi
+    value: 10.5281/zenodo.25072089
+    description: "All versions (concept DOI)"
 repository-code: "https://github.com/NikhilNitrkl89/humanoid-actuator-cost"
 keywords:
   - design to cost

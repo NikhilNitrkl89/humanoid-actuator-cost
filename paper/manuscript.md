@@ -359,7 +359,7 @@ During the preparation of this work the authors used AI coding and writing assis
 
 ## Data and code availability
 
-All specifications, the source ledger, configuration files, Python source code, automated tests, benchmark CAD models, result tables and figure scripts are archived at Zenodo (\url{https://doi.org/10.5281/zenodo.XXXXXXX}; DOI to be assigned on deposit) and mirrored at \url{https://github.com/NikhilNitrkl89/humanoid-actuator-cost}. A single script (`run_all.sh`) regenerates every number, table and figure from a clean copy.
+All specifications, the source ledger, configuration files, Python source code, automated tests, benchmark CAD models, result tables and figure scripts are archived at Zenodo (version 1.0.0, \url{https://doi.org/10.5281/zenodo.25072090}) and mirrored at \url{https://github.com/NikhilNitrkl89/humanoid-actuator-cost}. A single script (`run_all.sh`) regenerates every number, table and figure from a clean copy.
 
 ## References
 
